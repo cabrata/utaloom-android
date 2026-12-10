@@ -1,5 +1,10 @@
 # Changelog
 
+## [v1.10.0] - 2026-12-10
+
+### Added
+- **radio:** Personalize song recommendations (`bf0723a`)
+
 ## [v1.9.1] - 2026-11-27
 
 ### Fixed
