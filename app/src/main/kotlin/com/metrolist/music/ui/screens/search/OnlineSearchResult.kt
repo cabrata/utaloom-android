@@ -312,10 +312,7 @@ fun OnlineSearchResult(
                                     } else {
                                         playerConnection.playQueue(
                                             if (autoRadioQueue) {
-                                                YouTubeQueue(
-                                                    WatchEndpoint(videoId = item.id),
-                                                    item.toMediaMetadata(),
-                                                )
+                                                YouTubeQueue.radio(item.toMediaMetadata())
                                             } else {
                                                 ListQueue(
                                                     title = item.title,

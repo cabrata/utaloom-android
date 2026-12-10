@@ -838,6 +838,7 @@ constructor(
 
                     if(context.dataStore.get(AutoRadioQueueKey, true)) {
                         val radioQueue = YouTubeQueue.radio(selectedSong?.toMediaMetadata() ?: return@future defaultResult)
+                            .also(service::prepareSongRadio)
                         val radioStatus = runCatching {
                             withContext(Dispatchers.IO) {
                                 radioQueue

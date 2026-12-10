@@ -1505,6 +1505,17 @@ interface DatabaseDao {
     @Query("SELECT * FROM event ORDER BY rowId DESC LIMIT 1")
     fun latestEvent(): Flow<EventWithSong?>
 
+    @Transaction
+    @Query("SELECT * FROM event WHERE timestamp >= :since ORDER BY id DESC LIMIT 200")
+    suspend fun recentRadioEvents(since: LocalDateTime): List<EventWithSong>
+
+    @Query("SELECT id FROM song WHERE liked AND id IN (:ids)")
+    suspend fun likedRadioSongIds(ids: List<String>): List<String>
+
+    @Transaction
+    @Query("SELECT song.* FROM song WHERE id IN (SELECT relatedSongId FROM related_song_map WHERE songId = :seedId ORDER BY id LIMIT 40)")
+    suspend fun radioRelatedSongs(seedId: String): List<Song>
+
     @Query("SELECT COUNT(*) FROM event")
     fun eventCount(): Flow<Int>
 

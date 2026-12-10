@@ -366,6 +366,13 @@ class MusicService :
     private var offlineMode = false
 
     private var currentQueue: Queue = EmptyQueue
+    private val radioSkips = MutableStateFlow<Set<String>>(emptySet())
+
+    internal fun prepareSongRadio(queue: YouTubeQueue) {
+        queue.useRadioHistory(database) {
+            if (dataStore.get(PauseListenHistoryKey, false)) emptySet() else radioSkips.value
+        }
+    }
     var queueTitle: String? = null
 
     val currentMediaMetadata = MutableStateFlow<com.metrolist.music.models.MediaMetadata?>(null)
@@ -2374,6 +2381,7 @@ class MusicService :
             return
         }
 
+        if (queue is YouTubeQueue) prepareSongRadio(queue)
         currentQueue = queue
         queueTitle = null
         smartShuffleJob?.cancel()
@@ -2458,17 +2466,10 @@ class MusicService :
 
         val currentIndex = player.currentMediaItemIndex
         val currentMediaId = currentMediaMetadata.id
+        val previousQueue = currentQueue
+        val radioQueue = YouTubeQueue.radio(currentMediaMetadata, preload = false).also(::prepareSongRadio)
 
         scope.launch(SilentHandler) {
-            // Use simple videoId to let YouTube personalize recommendations
-            val radioQueue =
-                YouTubeQueue(
-                    endpoint =
-                        WatchEndpoint(
-                            videoId = currentMediaId,
-                        ),
-                )
-
             try {
                 val initialStatus =
                     withContext(Dispatchers.IO) {
@@ -2477,6 +2478,9 @@ class MusicService :
                             .filterExplicit(dataStore.get(HideExplicitKey, false))
                             .filterVideoSongs(dataStore.get(HideVideoSongsKey, false))
                     }
+                if (currentQueue !== previousQueue || player.currentMediaItem?.mediaId != currentMediaId ||
+                    player.currentMediaItemIndex != currentIndex
+                ) return@launch
 
                 if (initialStatus.title != null) {
                     queueTitle = initialStatus.title
@@ -2502,6 +2506,8 @@ class MusicService :
                 }
 
                 adoptQueue(radioQueue, queueTitle, radioItems.size)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 try {
                     val nextResult =
@@ -2514,6 +2520,9 @@ class MusicService :
                                 YouTube.related(relatedEndpoint).getOrNull()
                             }
                         relatedPage?.songs?.let { songs ->
+                            if (currentQueue !== previousQueue || player.currentMediaItem?.mediaId != currentMediaId ||
+                                player.currentMediaItemIndex != currentIndex
+                            ) return@launch
                             val radioItems =
                                 songs
                                     .filter { it.id != currentMediaId }
@@ -3202,15 +3211,16 @@ class MusicService :
             currentQueue.hasNextPage() &&
             !(cachedDisableLoadMoreWhenRepeatAll && player.repeatMode == REPEAT_MODE_ALL)
         ) {
+            val queue = currentQueue
             scope.launch(SilentHandler) {
                 val mediaItems =
                     withContext(Dispatchers.IO) {
-                        currentQueue
+                        queue
                             .nextPage()
                             .filterExplicit(cachedHideExplicit)
                             .filterVideoSongs(cachedHideVideoSongs)
                     }
-                if (player.playbackState != STATE_IDLE && mediaItems.isNotEmpty()) {
+                if (currentQueue === queue && player.playbackState != STATE_IDLE && mediaItems.isNotEmpty()) {
                     player.addMediaItems(mediaItems)
                     if (player.shuffleModeEnabled) {
                         applyShuffleOrder(player.currentMediaItemIndex, player.mediaItemCount, cachedShufflePlaylistFirst)
@@ -3507,7 +3517,7 @@ class MusicService :
         val seed = player.getMediaItemAt((0 until player.mediaItemCount).random()).metadata ?: return
         smartShuffleJob = scope.launch(SilentHandler) {
             val recs = withContext(Dispatchers.IO) {
-                YouTubeQueue.radio(seed).getInitialStatus()
+                YouTubeQueue.radio(seed).also(::prepareSongRadio).getInitialStatus()
                     .filterExplicit(cachedHideExplicit)
                     .filterVideoSongs(cachedHideVideoSongs)
                     .items
@@ -5595,6 +5605,14 @@ class MusicService :
         reason: Int,
     ) {
         if (reason == Player.DISCONTINUITY_REASON_SEEK) {
+            val oldTrack = oldPosition.mediaItem?.metadata
+            if (oldTrack != null && !oldTrack.isEpisode && newPosition.mediaItem != null &&
+                oldTrack.id != newPosition.mediaItem?.mediaId && oldPosition.positionMs in 1L..15_000L &&
+                newPosition.mediaItemIndex == oldPosition.mediaItemIndex + 1 &&
+                !dataStore.get(PauseListenHistoryKey, false)
+            ) {
+                radioSkips.value = ((radioSkips.value - oldTrack.id) + oldTrack.id).toList().takeLast(50).toSet()
+            }
             scheduleCrossfade()
         }
     }
