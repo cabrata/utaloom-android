@@ -1,0 +1,1724 @@
+diff --git a/app/src/main/res/values-af/metrolist_strings.xml b/app/src/main/res/values-af/metrolist_strings.xml
+--- a/app/src/main/res/values-af/metrolist_strings.xml
++++ b/app/src/main/res/values-af/metrolist_strings.xml
+@@ -1471,4 +1471,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s is gereed om af te laai.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-speellys</string>
++    <string name="quick_setup">Vinnige opstelling</string>
++    <string name="quick_setup_desc">Jou naam in Luister Saam en jou gunstelingkunstenaars op Tuis</string>
++    <string name="quick_setup_name_title">Wat moet ons jou noem?</string>
++    <string name="quick_setup_name_desc">Ons sal jou op Tuis met dié naam groet. Jou vriende sal dit in Luister Saam se kamers sien.</string>
++    <string name="quick_setup_account_title">Neem jou musiek saam</string>
++    <string name="quick_setup_account_desc">Meld met Google aan om jou YouTube Music-biblioteek te sinkroniseer en jou aanbevelings te sien.</string>
++    <string name="quick_setup_sign_in">Gaan voort met Google</string>
++    <string name="quick_setup_skip_sign_in">Slaan oor en kies kunstenaars</string>
++    <string name="quick_setup_open_home">Begin luister</string>
++    <string name="quick_setup_nickname">Jou naam (opsioneel)</string>
++    <string name="quick_setup_skip">Slaan opstelling oor</string>
++    <string name="quick_setup_artists_title">Kies jou kunstenaars</string>
++    <string name="quick_setup_artists_desc">Tik op jou gunstelinge om jou mengsel op Tuis aan te pas.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d kunstenaar gekies</item>
++        <item quantity="other">%1$d kunstenaars gekies</item>
++    </plurals>
++    <string name="quick_setup_search">Soek kunstenaars</string>
++    <string name="quick_setup_remove">Verwyder %1$s</string>
++    <string name="quick_setup_loading">Soek tans na kunstenaars…</string>
++    <string name="quick_setup_empty">Geen kunstenaars gevind nie. Probeer ’n ander naam.</string>
++    <string name="quick_setup_error">Kon nie kunstenaars laai nie. Gaan jou verbinding na of kies hulle later in Instellings.</string>
++    <string name="quick_setup_offline">Skakel vanlyn modus af om kunstenaars te vind. Jy kan hulle later in Instellings byvoeg.</string>
++    <string name="quick_setup_save_error">Kon nie jou veranderinge stoor nie. Probeer weer.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ar/metrolist_strings.xml b/app/src/main/res/values-ar/metrolist_strings.xml
+--- a/app/src/main/res/values-ar/metrolist_strings.xml
++++ b/app/src/main/res/values-ar/metrolist_strings.xml
+@@ -1272,4 +1272,32 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s جاهز للتنزيل.</string>
+ 
+     <string name="youtube_playlist_fallback">قائمة تشغيل YouTube</string>
++    <string name="quick_setup">الإعداد السريع</string>
++    <string name="quick_setup_desc">اسمك في «الاستماع معًا» وفنانوك المفضلون في الصفحة الرئيسية</string>
++    <string name="quick_setup_name_title">بأي اسم نناديك؟</string>
++    <string name="quick_setup_name_desc">سنرحّب بك بهذا الاسم في الصفحة الرئيسية. وسيراه أصدقاؤك في غرف «الاستماع معًا».</string>
++    <string name="quick_setup_account_title">خذ موسيقاك معك</string>
++    <string name="quick_setup_account_desc">سجّل الدخول بحساب Google لمزامنة مكتبتك على YouTube Music والاطّلاع على اقتراحاتك المخصّصة.</string>
++    <string name="quick_setup_sign_in">المتابعة باستخدام Google</string>
++    <string name="quick_setup_skip_sign_in">تخطّي تسجيل الدخول واختيار الفنانين</string>
++    <string name="quick_setup_open_home">بدء الاستماع</string>
++    <string name="quick_setup_nickname">اسمك (اختياري)</string>
++    <string name="quick_setup_skip">تخطّي الإعداد</string>
++    <string name="quick_setup_artists_title">اختر فنانيك المفضلين</string>
++    <string name="quick_setup_artists_desc">انقر على فنانيك المفضلين لتخصيص المزيج في الصفحة الرئيسية.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="zero">عدد الفنانين المختارين: %1$d</item>
++        <item quantity="one">عدد الفنانين المختارين: %1$d</item>
++        <item quantity="two">عدد الفنانين المختارين: %1$d</item>
++        <item quantity="few">تم اختيار %1$d فنانين</item>
++        <item quantity="many">تم اختيار %1$d فنانًا</item>
++        <item quantity="other">تم اختيار %1$d فنان</item>
++    </plurals>
++    <string name="quick_setup_search">البحث عن فنانين</string>
++    <string name="quick_setup_remove">إزالة %1$s</string>
++    <string name="quick_setup_loading">جارٍ البحث عن فنانين…</string>
++    <string name="quick_setup_empty">لم نعثر على أي فنان. جرّب اسمًا آخر.</string>
++    <string name="quick_setup_error">تعذّر تحميل قائمة الفنانين. تحقّق من اتصالك أو اختر الفنانين لاحقًا من الإعدادات.</string>
++    <string name="quick_setup_offline">أوقِف وضع عدم الاتصال للبحث عن فنانين. يمكنك إضافتهم لاحقًا من الإعدادات.</string>
++    <string name="quick_setup_save_error">تعذّر حفظ التغييرات. حاوِل مرة أخرى.</string>
+ </resources>
+diff --git a/app/src/main/res/values-az/metrolist_strings.xml b/app/src/main/res/values-az/metrolist_strings.xml
+--- a/app/src/main/res/values-az/metrolist_strings.xml
++++ b/app/src/main/res/values-az/metrolist_strings.xml
+@@ -1374,4 +1374,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s yükləməyə hazırdır.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube pleylisti</string>
++    <string name="quick_setup">Sürətli quraşdırma</string>
++    <string name="quick_setup_desc">«Birlikdə dinlə» bölməsində adınız və əsas səhifədə sevimli ifaçılarınız</string>
++    <string name="quick_setup_name_title">Sizə necə müraciət edək?</string>
++    <string name="quick_setup_name_desc">Əsas səhifədə sizi bu adla salamlayacağıq. Dostlarınız bu adı «Birlikdə dinlə» otaqlarında görəcəklər.</string>
++    <string name="quick_setup_account_title">Musiqiniz yanınızda olsun</string>
++    <string name="quick_setup_account_desc">YouTube Music kitabxananızı sinxronlaşdırmaq və sizə özəl tövsiyələri görmək üçün Google hesabınızla daxil olun.</string>
++    <string name="quick_setup_sign_in">Google ilə davam et</string>
++    <string name="quick_setup_skip_sign_in">Daxil olmadan ifaçıları seç</string>
++    <string name="quick_setup_open_home">Dinləməyə başla</string>
++    <string name="quick_setup_nickname">Adınız (istəyə bağlı)</string>
++    <string name="quick_setup_skip">Quraşdırmanı keç</string>
++    <string name="quick_setup_artists_title">İfaçılarınızı seçin</string>
++    <string name="quick_setup_artists_desc">Əsas səhifədəki miksi zövqünüzə uyğunlaşdırmaq üçün sevimli ifaçılarınıza toxunun.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d ifaçı seçildi</item>
++        <item quantity="other">%1$d ifaçı seçildi</item>
++    </plurals>
++    <string name="quick_setup_search">İfaçı axtar</string>
++    <string name="quick_setup_remove">%1$s adlı ifaçını sil</string>
++    <string name="quick_setup_loading">İfaçılar axtarılır…</string>
++    <string name="quick_setup_empty">İfaçı tapılmadı. Başqa ad sınayın.</string>
++    <string name="quick_setup_error">İfaçıları yükləmək mümkün olmadı. Bağlantınızı yoxlayın və ya ifaçıları daha sonra Ayarlardan seçin.</string>
++    <string name="quick_setup_offline">İfaçıları tapmaq üçün oflayn rejimi söndürün. Onları daha sonra Ayarlardan əlavə edə bilərsiniz.</string>
++    <string name="quick_setup_save_error">Dəyişiklikləri yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.</string>
+ </resources>
+diff --git a/app/src/main/res/values-b+sr+Latn/metrolist_strings.xml b/app/src/main/res/values-b+sr+Latn/metrolist_strings.xml
+--- a/app/src/main/res/values-b+sr+Latn/metrolist_strings.xml
++++ b/app/src/main/res/values-b+sr+Latn/metrolist_strings.xml
+@@ -1248,4 +1248,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je spreman za preuzimanje.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube plejlista</string>
++    <string name="quick_setup">Brzo podešavanje</string>
++    <string name="quick_setup_desc">Tvoje ime u sobama „Slušaj zajedno“ i omiljeni izvođači na početnoj stranici</string>
++    <string name="quick_setup_name_title">Kako da te zovemo?</string>
++    <string name="quick_setup_name_desc">Ovim imenom ćemo te pozdraviti na početnoj stranici. Prijatelji će ga videti u sobama „Slušaj zajedno“.</string>
++    <string name="quick_setup_account_title">Ponesi svoju muziku sa sobom</string>
++    <string name="quick_setup_account_desc">Prijavi se preko Google naloga da sinhronizuješ biblioteku sa YouTube Music-a i vidiš preporuke za sebe.</string>
++    <string name="quick_setup_sign_in">Nastavi preko Google naloga</string>
++    <string name="quick_setup_skip_sign_in">Preskoči i izaberi izvođače</string>
++    <string name="quick_setup_open_home">Počni da slušaš</string>
++    <string name="quick_setup_nickname">Tvoje ime (opciono)</string>
++    <string name="quick_setup_skip">Preskoči podešavanje</string>
++    <string name="quick_setup_artists_title">Izaberi izvođače</string>
++    <string name="quick_setup_artists_desc">Dodirni omiljene izvođače da prilagodiš miks na početnoj stranici.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Izabran je %1$d izvođač</item>
++        <item quantity="few">Izabrana su %1$d izvođača</item>
++        <item quantity="other">Izabrano je %1$d izvođača</item>
++    </plurals>
++    <string name="quick_setup_search">Pretraži izvođače</string>
++    <string name="quick_setup_remove">Ukloni %1$s</string>
++    <string name="quick_setup_loading">Tražimo izvođače…</string>
++    <string name="quick_setup_empty">Nema pronađenih izvođača. Pokušaj sa drugim imenom.</string>
++    <string name="quick_setup_error">Učitavanje izvođača nije uspelo. Proveri vezu ili ih izaberi kasnije u podešavanjima.</string>
++    <string name="quick_setup_offline">Isključi režim van mreže da pronađeš izvođače. Možeš da ih dodaš kasnije u podešavanjima.</string>
++    <string name="quick_setup_save_error">Čuvanje izmena nije uspelo. Pokušaj ponovo.</string>
+ </resources>
+diff --git a/app/src/main/res/values-be/metrolist_strings.xml b/app/src/main/res/values-be/metrolist_strings.xml
+--- a/app/src/main/res/values-be/metrolist_strings.xml
++++ b/app/src/main/res/values-be/metrolist_strings.xml
+@@ -1305,4 +1305,30 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s гатовы да спампоўкі.</string>
+ 
+     <string name="youtube_playlist_fallback">Плэйліст YouTube</string>
++    <string name="quick_setup">Хуткая наладка</string>
++    <string name="quick_setup_desc">Ваша імя ў рэжыме «Слухаць разам» і любімыя выканаўцы на галоўнай старонцы</string>
++    <string name="quick_setup_name_title">Як да вас звяртацца?</string>
++    <string name="quick_setup_name_desc">На галоўнай старонцы мы будзем вітаць вас па імені. Сябры ўбачаць гэтае імя ў пакоях для сумеснага праслухоўвання.</string>
++    <string name="quick_setup_account_title">Ваша музыка заўсёды з вамі</string>
++    <string name="quick_setup_account_desc">Увайдзіце праз Google, каб сінхранізаваць фанатэку YouTube Music і паглядзець свае рэкамендацыі.</string>
++    <string name="quick_setup_sign_in">Працягнуць з Google</string>
++    <string name="quick_setup_skip_sign_in">Прапусціць і выбраць выканаўцаў</string>
++    <string name="quick_setup_open_home">Пачаць слухаць</string>
++    <string name="quick_setup_nickname">Ваша імя (неабавязкова)</string>
++    <string name="quick_setup_skip">Прапусціць наладку</string>
++    <string name="quick_setup_artists_title">Выберыце выканаўцаў</string>
++    <string name="quick_setup_artists_desc">Націсніце на любімых выканаўцаў, каб наладзіць мікс на галоўнай старонцы.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Выбраны %1$d выканаўца</item>
++        <item quantity="few">Выбраны %1$d выканаўцы</item>
++        <item quantity="many">Выбрана %1$d выканаўцаў</item>
++        <item quantity="other">Выбрана %1$d выканаўцы</item>
++    </plurals>
++    <string name="quick_setup_search">Пошук выканаўцаў</string>
++    <string name="quick_setup_remove">Прыбраць %1$s</string>
++    <string name="quick_setup_loading">Шукаем выканаўцаў…</string>
++    <string name="quick_setup_empty">Выканаўцаў не знойдзена. Паспрабуйце іншае імя.</string>
++    <string name="quick_setup_error">Не ўдалося загрузіць спіс выканаўцаў. Праверце злучэнне з інтэрнэтам або выберыце выканаўцаў пазней у наладах.</string>
++    <string name="quick_setup_offline">Каб знайсці выканаўцаў, выключыце аўтаномны рэжым. Іх можна дадаць пазней у наладах.</string>
++    <string name="quick_setup_save_error">Не ўдалося захаваць змены. Паспрабуйце яшчэ раз.</string>
+ </resources>
+diff --git a/app/src/main/res/values-bg/metrolist_strings.xml b/app/src/main/res/values-bg/metrolist_strings.xml
+--- a/app/src/main/res/values-bg/metrolist_strings.xml
++++ b/app/src/main/res/values-bg/metrolist_strings.xml
+@@ -1234,4 +1234,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s е готов за изтегляне.</string>
+ 
+     <string name="youtube_playlist_fallback">Плейлист в YouTube</string>
++    <string name="quick_setup">Бърза настройка</string>
++    <string name="quick_setup_desc">Името ви в „Слушайте Заедно“ и любимите ви изпълнители на началния екран</string>
++    <string name="quick_setup_name_title">Как да се обръщаме към вас?</string>
++    <string name="quick_setup_name_desc">Ще ви поздравяваме с това име на началния екран. Приятелите ви ще го виждат в стаите на „Слушайте Заедно“.</string>
++    <string name="quick_setup_account_title">Вземете музиката си със себе си</string>
++    <string name="quick_setup_account_desc">Влезте с Google, за да синхронизирате библиотеката си в YouTube Music и да видите препоръките за вас.</string>
++    <string name="quick_setup_sign_in">Продължете с Google</string>
++    <string name="quick_setup_skip_sign_in">Пропуснете и изберете изпълнители</string>
++    <string name="quick_setup_open_home">Започнете да слушате</string>
++    <string name="quick_setup_nickname">Вашето име (по избор)</string>
++    <string name="quick_setup_skip">Пропуснете настройката</string>
++    <string name="quick_setup_artists_title">Изберете изпълнители</string>
++    <string name="quick_setup_artists_desc">Докоснете любимите си изпълнители, за да настроите микса на началния екран по ваш вкус.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Избран е %1$d изпълнител</item>
++        <item quantity="other">Избрани са %1$d изпълнители</item>
++    </plurals>
++    <string name="quick_setup_search">Търсене на изпълнители</string>
++    <string name="quick_setup_remove">Премахване на %1$s</string>
++    <string name="quick_setup_loading">Търсят се изпълнители…</string>
++    <string name="quick_setup_empty">Няма намерени изпълнители. Опитайте с друго име.</string>
++    <string name="quick_setup_error">Изпълнителите не можаха да се заредят. Проверете връзката си или ги изберете по-късно в настройките.</string>
++    <string name="quick_setup_offline">Изключете офлайн режима, за да намерите изпълнители. Можете да ги добавите по-късно в настройките.</string>
++    <string name="quick_setup_save_error">Промените не можаха да се запазят. Опитайте отново.</string>
+ </resources>
+diff --git a/app/src/main/res/values-bn/metrolist_strings.xml b/app/src/main/res/values-bn/metrolist_strings.xml
+--- a/app/src/main/res/values-bn/metrolist_strings.xml
++++ b/app/src/main/res/values-bn/metrolist_strings.xml
+@@ -1234,4 +1234,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s ডাউনলোডের জন্য প্রস্তুত।</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube প্লেলিস্ট</string>
++    <string name="quick_setup">দ্রুত সেটআপ</string>
++    <string name="quick_setup_desc">‘একসাথে শুনুন’-এ আপনার নাম আর হোমে পছন্দের শিল্পীরা</string>
++    <string name="quick_setup_name_title">আপনাকে কী নামে ডাকব?</string>
++    <string name="quick_setup_name_desc">হোমে আপনাকে এই নামেই স্বাগত জানাব। ‘একসাথে শুনুন’-এর রুমে বন্ধুরা এই নাম দেখতে পাবেন।</string>
++    <string name="quick_setup_account_title">আপনার গানগুলো সঙ্গে আনুন</string>
++    <string name="quick_setup_account_desc">আপনার YouTube Music লাইব্রেরি সিঙ্ক করতে আর আপনার জন্য বাছাই করা গান দেখতে Google দিয়ে সাইন ইন করুন।</string>
++    <string name="quick_setup_sign_in">Google দিয়ে এগিয়ে যান</string>
++    <string name="quick_setup_skip_sign_in">সাইন ইন না করে শিল্পী বেছে নিন</string>
++    <string name="quick_setup_open_home">শুনতে শুরু করুন</string>
++    <string name="quick_setup_nickname">আপনার নাম (ঐচ্ছিক)</string>
++    <string name="quick_setup_skip">সেটআপ এড়িয়ে যান</string>
++    <string name="quick_setup_artists_title">পছন্দের শিল্পী বেছে নিন</string>
++    <string name="quick_setup_artists_desc">হোমের মিক্স নিজের মতো সাজাতে পছন্দের শিল্পীদের নামে ট্যাপ করুন।</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d জন শিল্পী বেছে নেওয়া হয়েছে</item>
++        <item quantity="other">%1$d জন শিল্পী বেছে নেওয়া হয়েছে</item>
++    </plurals>
++    <string name="quick_setup_search">শিল্পী খুঁজুন</string>
++    <string name="quick_setup_remove">%1$s-কে সরান</string>
++    <string name="quick_setup_loading">শিল্পী খোঁজা হচ্ছে…</string>
++    <string name="quick_setup_empty">কোনো শিল্পী পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</string>
++    <string name="quick_setup_error">শিল্পীদের তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা পরে সেটিংস থেকে শিল্পী বেছে নিন।</string>
++    <string name="quick_setup_offline">শিল্পী খুঁজতে অফলাইন মোড বন্ধ করুন। পরেও সেটিংস থেকে শিল্পী যোগ করতে পারবেন।</string>
++    <string name="quick_setup_save_error">আপনার পরিবর্তনগুলো সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
+ </resources>
+diff --git a/app/src/main/res/values-bn-rIN/metrolist_strings.xml b/app/src/main/res/values-bn-rIN/metrolist_strings.xml
+--- a/app/src/main/res/values-bn-rIN/metrolist_strings.xml
++++ b/app/src/main/res/values-bn-rIN/metrolist_strings.xml
+@@ -1203,4 +1203,28 @@
+         <item>ভোকাল শুরু</item>
+         <item>প্রথম সুর শুরু</item>
+     </string-array>
++    <string name="quick_setup">দ্রুত সেটআপ</string>
++    <string name="quick_setup_desc">লিসেন টুগেদারে আপনার নাম আর হোমে পছন্দের শিল্পীরা</string>
++    <string name="quick_setup_name_title">আপনাকে কী নামে ডাকব?</string>
++    <string name="quick_setup_name_desc">হোমে আপনাকে এই নামেই স্বাগত জানাব। লিসেন টুগেদারের রুমে বন্ধুরা এই নাম দেখতে পাবেন।</string>
++    <string name="quick_setup_account_title">আপনার গানগুলি সঙ্গে আনুন</string>
++    <string name="quick_setup_account_desc">আপনার YouTube Music লাইব্রেরি সিঙ্ক করতে আর আপনার জন্য বাছাই করা গান দেখতে Google দিয়ে সাইন-ইন করুন।</string>
++    <string name="quick_setup_sign_in">Google দিয়ে এগিয়ে যান</string>
++    <string name="quick_setup_skip_sign_in">সাইন-ইন না করে শিল্পী বেছে নিন</string>
++    <string name="quick_setup_open_home">শুনতে শুরু করুন</string>
++    <string name="quick_setup_nickname">আপনার নাম (ঐচ্ছিক)</string>
++    <string name="quick_setup_skip">সেটআপ এড়িয়ে যান</string>
++    <string name="quick_setup_artists_title">পছন্দের শিল্পী বেছে নিন</string>
++    <string name="quick_setup_artists_desc">হোমের মিক্স নিজের মতো সাজাতে পছন্দের শিল্পীদের নামে ট্যাপ করুন।</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d জন শিল্পী বেছে নেওয়া হয়েছে</item>
++        <item quantity="other">%1$d জন শিল্পী বেছে নেওয়া হয়েছে</item>
++    </plurals>
++    <string name="quick_setup_search">শিল্পী খুঁজুন</string>
++    <string name="quick_setup_remove">%1$s-কে সরান</string>
++    <string name="quick_setup_loading">শিল্পী খোঁজা হচ্ছে…</string>
++    <string name="quick_setup_empty">কোনও শিল্পী পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</string>
++    <string name="quick_setup_error">শিল্পীদের তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা পরে সেটিংস থেকে শিল্পী বেছে নিন।</string>
++    <string name="quick_setup_offline">শিল্পী খুঁজতে অফলাইন মোড বন্ধ করুন। পরেও সেটিংস থেকে শিল্পী যোগ করতে পারবেন।</string>
++    <string name="quick_setup_save_error">আপনার পরিবর্তনগুলি সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
+ </resources>
+diff --git a/app/src/main/res/values-bs/metrolist_strings.xml b/app/src/main/res/values-bs/metrolist_strings.xml
+--- a/app/src/main/res/values-bs/metrolist_strings.xml
++++ b/app/src/main/res/values-bs/metrolist_strings.xml
+@@ -1205,4 +1205,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je spreman za preuzimanje.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube plejlista</string>
++    <string name="quick_setup">Brzo postavljanje</string>
++    <string name="quick_setup_desc">Tvoje ime u sobama „Slušaj zajedno“ i omiljeni izvođači na početnoj stranici</string>
++    <string name="quick_setup_name_title">Kako da te zovemo?</string>
++    <string name="quick_setup_name_desc">Ovim imenom ćemo te pozdraviti na početnoj stranici. Prijatelji će ga vidjeti u sobama „Slušaj zajedno“.</string>
++    <string name="quick_setup_account_title">Ponesi svoju muziku sa sobom</string>
++    <string name="quick_setup_account_desc">Prijavi se putem Google računa da sinhroniziraš biblioteku na YouTube Musicu i vidiš preporuke za sebe.</string>
++    <string name="quick_setup_sign_in">Nastavi putem Google računa</string>
++    <string name="quick_setup_skip_sign_in">Preskoči i odaberi izvođače</string>
++    <string name="quick_setup_open_home">Počni slušati</string>
++    <string name="quick_setup_nickname">Tvoje ime (nije obavezno)</string>
++    <string name="quick_setup_skip">Preskoči postavljanje</string>
++    <string name="quick_setup_artists_title">Odaberi izvođače</string>
++    <string name="quick_setup_artists_desc">Dodirni omiljene izvođače da prilagodiš miks na početnoj stranici.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Odabran je %1$d izvođač</item>
++        <item quantity="few">Odabrana su %1$d izvođača</item>
++        <item quantity="other">Odabrano je %1$d izvođača</item>
++    </plurals>
++    <string name="quick_setup_search">Pretraži izvođače</string>
++    <string name="quick_setup_remove">Ukloni %1$s</string>
++    <string name="quick_setup_loading">Tražimo izvođače…</string>
++    <string name="quick_setup_empty">Nema pronađenih izvođača. Pokušaj s drugim imenom.</string>
++    <string name="quick_setup_error">Učitavanje izvođača nije uspjelo. Provjeri vezu ili ih odaberi kasnije u postavkama.</string>
++    <string name="quick_setup_offline">Isključi vanmrežni način rada da pronađeš izvođače. Možeš ih dodati kasnije u postavkama.</string>
++    <string name="quick_setup_save_error">Spremanje promjena nije uspjelo. Pokušaj ponovo.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-ca/metrolist_strings.xml b/app/src/main/res/values-ca/metrolist_strings.xml
+--- a/app/src/main/res/values-ca/metrolist_strings.xml
++++ b/app/src/main/res/values-ca/metrolist_strings.xml
+@@ -1201,4 +1201,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s està a punt per descarregar-se.</string>
+ 
+     <string name="youtube_playlist_fallback">Llista de reproducció de YouTube</string>
++    <string name="quick_setup">Configuració ràpida</string>
++    <string name="quick_setup_desc">El teu nom a Escoltar Junts i els teus artistes preferits a Inici</string>
++    <string name="quick_setup_name_title">Com vols que et diguem?</string>
++    <string name="quick_setup_name_desc">Et saludarem amb aquest nom a Inici. Els teus amics el veuran a les sales d’Escoltar Junts.</string>
++    <string name="quick_setup_account_title">Porta la teva música amb tu</string>
++    <string name="quick_setup_account_desc">Inicia la sessió amb Google per sincronitzar la biblioteca de YouTube Music i veure les teves recomanacions.</string>
++    <string name="quick_setup_sign_in">Continua amb Google</string>
++    <string name="quick_setup_skip_sign_in">Omet aquest pas i tria artistes</string>
++    <string name="quick_setup_open_home">Comença a escoltar</string>
++    <string name="quick_setup_nickname">El teu nom (opcional)</string>
++    <string name="quick_setup_skip">Omet la configuració</string>
++    <string name="quick_setup_artists_title">Tria els teus artistes</string>
++    <string name="quick_setup_artists_desc">Toca els teus preferits per personalitzar la mescla d’Inici.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista seleccionat</item>
++        <item quantity="many">%1$d d’artistes seleccionats</item>
++        <item quantity="other">%1$d artistes seleccionats</item>
++    </plurals>
++    <string name="quick_setup_search">Cerca artistes</string>
++    <string name="quick_setup_remove">Treu %1$s</string>
++    <string name="quick_setup_loading">S’estan cercant artistes…</string>
++    <string name="quick_setup_empty">No s’ha trobat cap artista. Prova un altre nom.</string>
++    <string name="quick_setup_error">No s’han pogut carregar els artistes. Comprova la connexió o tria’ls més tard a Paràmetres.</string>
++    <string name="quick_setup_offline">Desactiva el mode sense connexió per cercar artistes. Pots afegir-los més tard a Paràmetres.</string>
++    <string name="quick_setup_save_error">No s’han pogut desar els canvis. Torna-ho a provar.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-cs/metrolist_strings.xml b/app/src/main/res/values-cs/metrolist_strings.xml
+--- a/app/src/main/res/values-cs/metrolist_strings.xml
++++ b/app/src/main/res/values-cs/metrolist_strings.xml
+@@ -1213,4 +1213,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je připraven ke stažení.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist YouTube</string>
++    <string name="quick_setup">Rychlé nastavení</string>
++    <string name="quick_setup_desc">Vaše jméno při společném poslechu a oblíbení interpreti na domovské obrazovce</string>
++    <string name="quick_setup_name_title">Jak vás máme oslovovat?</string>
++    <string name="quick_setup_name_desc">Tímto jménem vás budeme zdravit na domovské obrazovce. Přátelé ho uvidí v místnostech pro společný poslech.</string>
++    <string name="quick_setup_account_title">Vezměte si hudbu s sebou</string>
++    <string name="quick_setup_account_desc">Přihlaste se přes Google, abyste synchronizovali knihovnu YouTube Music a viděli svá doporučení.</string>
++    <string name="quick_setup_sign_in">Pokračovat přes Google</string>
++    <string name="quick_setup_skip_sign_in">Přeskočit a vybrat interprety</string>
++    <string name="quick_setup_open_home">Začít poslouchat</string>
++    <string name="quick_setup_nickname">Vaše jméno (nepovinné)</string>
++    <string name="quick_setup_skip">Přeskočit nastavení</string>
++    <string name="quick_setup_artists_title">Vyberte si interprety</string>
++    <string name="quick_setup_artists_desc">Klepnutím na oblíbené interprety si přizpůsobíte mix na domovské obrazovce.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Vybrán %1$d interpret</item>
++        <item quantity="few">Vybráni %1$d interpreti</item>
++        <item quantity="other">Vybráno %1$d interpretů</item>
++    </plurals>
++    <string name="quick_setup_search">Hledat interprety</string>
++    <string name="quick_setup_remove">Odebrat %1$s</string>
++    <string name="quick_setup_loading">Hledání interpretů…</string>
++    <string name="quick_setup_empty">Žádní interpreti nenalezeni. Zkuste jiné jméno.</string>
++    <string name="quick_setup_error">Interprety se nepodařilo načíst. Zkontrolujte připojení k internetu nebo si je vyberte později v nastavení.</string>
++    <string name="quick_setup_offline">Pokud chcete vyhledat interprety, vypněte režim offline. Můžete je přidat i později v nastavení.</string>
++    <string name="quick_setup_save_error">Změny se nepodařilo uložit. Zkuste to znovu.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-de/metrolist_strings.xml b/app/src/main/res/values-de/metrolist_strings.xml
+--- a/app/src/main/res/values-de/metrolist_strings.xml
++++ b/app/src/main/res/values-de/metrolist_strings.xml
+@@ -1193,4 +1193,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s ist bereit zum Herunterladen.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-Playlist</string>
++    <string name="quick_setup">Schnelleinrichtung</string>
++    <string name="quick_setup_desc">Dein Name bei „Gemeinsam hören“ und deine Lieblingskünstler auf der Startseite</string>
++    <string name="quick_setup_name_title">Wie sollen wir dich nennen?</string>
++    <string name="quick_setup_name_desc">Mit diesem Namen begrüßen wir dich auf der Startseite. Deine Freunde sehen ihn in den Räumen von „Gemeinsam hören“.</string>
++    <string name="quick_setup_account_title">Nimm deine Musik mit</string>
++    <string name="quick_setup_account_desc">Melde dich mit Google an, um deine YouTube Music-Mediathek zu synchronisieren und deine Empfehlungen zu sehen.</string>
++    <string name="quick_setup_sign_in">Mit Google fortfahren</string>
++    <string name="quick_setup_skip_sign_in">Überspringen und Künstler auswählen</string>
++    <string name="quick_setup_open_home">Jetzt Musik hören</string>
++    <string name="quick_setup_nickname">Dein Name (optional)</string>
++    <string name="quick_setup_skip">Einrichtung überspringen</string>
++    <string name="quick_setup_artists_title">Wähle deine Künstler aus</string>
++    <string name="quick_setup_artists_desc">Tippe auf deine Favoriten, um deinen Mix auf der Startseite anzupassen.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d Künstler ausgewählt</item>
++        <item quantity="other">%1$d Künstler ausgewählt</item>
++    </plurals>
++    <string name="quick_setup_search">Künstler suchen</string>
++    <string name="quick_setup_remove">%1$s entfernen</string>
++    <string name="quick_setup_loading">Künstler werden gesucht…</string>
++    <string name="quick_setup_empty">Keine Künstler gefunden. Versuche es mit einem anderen Namen.</string>
++    <string name="quick_setup_error">Künstler konnten nicht geladen werden. Prüfe deine Verbindung oder wähle sie später in den Einstellungen aus.</string>
++    <string name="quick_setup_offline">Deaktiviere den Offlinemodus, um Künstler zu finden. Du kannst sie später in den Einstellungen hinzufügen.</string>
++    <string name="quick_setup_save_error">Deine Änderungen konnten nicht gespeichert werden. Versuche es erneut.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-el/metrolist_strings.xml b/app/src/main/res/values-el/metrolist_strings.xml
+--- a/app/src/main/res/values-el/metrolist_strings.xml
++++ b/app/src/main/res/values-el/metrolist_strings.xml
+@@ -1191,4 +1191,28 @@
+     <string name="utaloom_update_available_message">Το Utaloom Android %s είναι έτοιμο για λήψη.</string>
+ 
+     <string name="youtube_playlist_fallback">Λίστα αναπαραγωγής YouTube</string>
++    <string name="quick_setup">Γρήγορη ρύθμιση</string>
++    <string name="quick_setup_desc">Το όνομά σου στην «Ακρόαση μαζί» και οι αγαπημένοι σου καλλιτέχνες στην Αρχική</string>
++    <string name="quick_setup_name_title">Πώς να σε φωνάζουμε;</string>
++    <string name="quick_setup_name_desc">Θα σε καλωσορίζουμε με αυτό το όνομα στην Αρχική. Οι φίλοι σου θα το βλέπουν στα δωμάτια της λειτουργίας «Ακρόαση μαζί».</string>
++    <string name="quick_setup_account_title">Πάρε τη μουσική σου μαζί σου</string>
++    <string name="quick_setup_account_desc">Συνδέσου με Google για να συγχρονίσεις τη βιβλιοθήκη σου στο YouTube Music και να δεις προτάσεις για σένα.</string>
++    <string name="quick_setup_sign_in">Συνέχεια με Google</string>
++    <string name="quick_setup_skip_sign_in">Παράλειψη και επιλογή καλλιτεχνών</string>
++    <string name="quick_setup_open_home">Ξεκίνα την ακρόαση</string>
++    <string name="quick_setup_nickname">Το όνομά σου (προαιρετικό)</string>
++    <string name="quick_setup_skip">Παράλειψη ρύθμισης</string>
++    <string name="quick_setup_artists_title">Διάλεξε καλλιτέχνες</string>
++    <string name="quick_setup_artists_desc">Πάτησε στους αγαπημένους σου καλλιτέχνες για να προσαρμόσεις τη μίξη στην Αρχική.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Επιλέχθηκε %1$d καλλιτέχνης</item>
++        <item quantity="other">Επιλέχθηκαν %1$d καλλιτέχνες</item>
++    </plurals>
++    <string name="quick_setup_search">Αναζήτηση καλλιτεχνών</string>
++    <string name="quick_setup_remove">Αφαίρεση: %1$s</string>
++    <string name="quick_setup_loading">Αναζήτηση καλλιτεχνών…</string>
++    <string name="quick_setup_empty">Δεν βρέθηκαν καλλιτέχνες. Δοκίμασε άλλο όνομα.</string>
++    <string name="quick_setup_error">Δεν ήταν δυνατή η φόρτωση των καλλιτεχνών. Έλεγξε τη σύνδεσή σου ή διάλεξέ τους αργότερα στις Ρυθμίσεις.</string>
++    <string name="quick_setup_offline">Απενεργοποίησε τη λειτουργία εκτός σύνδεσης για να βρεις καλλιτέχνες. Μπορείς να τους προσθέσεις αργότερα στις Ρυθμίσεις.</string>
++    <string name="quick_setup_save_error">Δεν ήταν δυνατή η αποθήκευση των αλλαγών σου. Δοκίμασε ξανά.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-es/metrolist_strings.xml b/app/src/main/res/values-es/metrolist_strings.xml
+--- a/app/src/main/res/values-es/metrolist_strings.xml
++++ b/app/src/main/res/values-es/metrolist_strings.xml
+@@ -1203,4 +1203,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s está listo para descargarse.</string>
+ 
+     <string name="youtube_playlist_fallback">Lista de reproducción de YouTube</string>
++    <string name="quick_setup">Configuración rápida</string>
++    <string name="quick_setup_desc">Tu nombre en Escuchar juntos y tus artistas favoritos en Inicio</string>
++    <string name="quick_setup_name_title">¿Cómo quieres que te llamemos?</string>
++    <string name="quick_setup_name_desc">Te saludaremos con este nombre en Inicio. Tus amigos lo verán en las salas de Escuchar juntos.</string>
++    <string name="quick_setup_account_title">Lleva tu música contigo</string>
++    <string name="quick_setup_account_desc">Inicia sesión con Google para sincronizar tu biblioteca de YouTube Music y ver tus recomendaciones.</string>
++    <string name="quick_setup_sign_in">Continuar con Google</string>
++    <string name="quick_setup_skip_sign_in">Saltar este paso y elegir artistas</string>
++    <string name="quick_setup_open_home">Empezar a escuchar</string>
++    <string name="quick_setup_nickname">Tu nombre (opcional)</string>
++    <string name="quick_setup_skip">Saltar la configuración</string>
++    <string name="quick_setup_artists_title">Elige tus artistas</string>
++    <string name="quick_setup_artists_desc">Toca tus favoritos para personalizar la mezcla de Inicio.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista seleccionado</item>
++        <item quantity="many">%1$d de artistas seleccionados</item>
++        <item quantity="other">%1$d artistas seleccionados</item>
++    </plurals>
++    <string name="quick_setup_search">Buscar artistas</string>
++    <string name="quick_setup_remove">Quitar a %1$s</string>
++    <string name="quick_setup_loading">Buscando artistas…</string>
++    <string name="quick_setup_empty">No se han encontrado artistas. Prueba con otro nombre.</string>
++    <string name="quick_setup_error">No se han podido cargar los artistas. Comprueba tu conexión o elígelos más tarde en Ajustes.</string>
++    <string name="quick_setup_offline">Desactiva el modo sin conexión para buscar artistas. Puedes añadirlos más tarde en Ajustes.</string>
++    <string name="quick_setup_save_error">No se han podido guardar los cambios. Vuelve a intentarlo.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-es-rUS/metrolist_strings.xml b/app/src/main/res/values-es-rUS/metrolist_strings.xml
+--- a/app/src/main/res/values-es-rUS/metrolist_strings.xml
++++ b/app/src/main/res/values-es-rUS/metrolist_strings.xml
+@@ -1201,4 +1201,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s está listo para descargarse.</string>
+ 
+     <string name="youtube_playlist_fallback">Lista de reproducción de YouTube</string>
++    <string name="quick_setup">Configuración rápida</string>
++    <string name="quick_setup_desc">Tu nombre en Escuchar juntos y tus artistas favoritos en Inicio</string>
++    <string name="quick_setup_name_title">¿Cómo quieres que te llamemos?</string>
++    <string name="quick_setup_name_desc">Te saludaremos con este nombre en Inicio. Tus amigos lo verán en las salas de Escuchar juntos.</string>
++    <string name="quick_setup_account_title">Lleva tu música contigo</string>
++    <string name="quick_setup_account_desc">Inicia sesión con Google para sincronizar tu biblioteca de YouTube Music y ver tus recomendaciones.</string>
++    <string name="quick_setup_sign_in">Continuar con Google</string>
++    <string name="quick_setup_skip_sign_in">Omitir este paso y elegir artistas</string>
++    <string name="quick_setup_open_home">Empezar a escuchar</string>
++    <string name="quick_setup_nickname">Tu nombre (opcional)</string>
++    <string name="quick_setup_skip">Omitir la configuración</string>
++    <string name="quick_setup_artists_title">Elige tus artistas</string>
++    <string name="quick_setup_artists_desc">Toca tus favoritos para personalizar la mezcla de Inicio.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista seleccionado</item>
++        <item quantity="many">%1$d de artistas seleccionados</item>
++        <item quantity="other">%1$d artistas seleccionados</item>
++    </plurals>
++    <string name="quick_setup_search">Buscar artistas</string>
++    <string name="quick_setup_remove">Quitar a %1$s</string>
++    <string name="quick_setup_loading">Buscando artistas…</string>
++    <string name="quick_setup_empty">No se encontraron artistas. Prueba con otro nombre.</string>
++    <string name="quick_setup_error">No se pudieron cargar los artistas. Revisa tu conexión o elígelos más tarde en Configuración.</string>
++    <string name="quick_setup_offline">Desactiva el modo sin conexión para buscar artistas. Puedes agregarlos más tarde en Configuración.</string>
++    <string name="quick_setup_save_error">No se pudieron guardar los cambios. Inténtalo de nuevo.</string>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-et/metrolist_strings.xml b/app/src/main/res/values-et/metrolist_strings.xml
+--- a/app/src/main/res/values-et/metrolist_strings.xml
++++ b/app/src/main/res/values-et/metrolist_strings.xml
+@@ -1234,4 +1234,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s on allalaadimiseks valmis.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube\'i esitusloend</string>
++    <string name="quick_setup">Kiirseadistus</string>
++    <string name="quick_setup_desc">Sinu nimi funktsiooni „Kuula koos“ tubades ja lemmikartistid avalehel</string>
++    <string name="quick_setup_name_title">Kuidas peaksime sind kutsuma?</string>
++    <string name="quick_setup_name_desc">Tervitame sind avalehel selle nimega. Sõbrad näevad seda funktsiooni „Kuula koos“ tubades.</string>
++    <string name="quick_setup_account_title">Võta oma muusika kaasa</string>
++    <string name="quick_setup_account_desc">Logi Google’i kontoga sisse, et sünkroonida oma YouTube Musicu kogu ja näha soovitusi.</string>
++    <string name="quick_setup_sign_in">Jätka Google’i kontoga</string>
++    <string name="quick_setup_skip_sign_in">Jäta vahele ja vali artistid</string>
++    <string name="quick_setup_open_home">Alusta kuulamist</string>
++    <string name="quick_setup_nickname">Sinu nimi (valikuline)</string>
++    <string name="quick_setup_skip">Jäta seadistus vahele</string>
++    <string name="quick_setup_artists_title">Vali oma artistid</string>
++    <string name="quick_setup_artists_desc">Puuduta lemmikuid, et kohandada avalehe miksi.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Valitud on %1$d artist</item>
++        <item quantity="other">Valitud on %1$d artisti</item>
++    </plurals>
++    <string name="quick_setup_search">Otsi artiste</string>
++    <string name="quick_setup_remove">Eemalda %1$s</string>
++    <string name="quick_setup_loading">Artistide otsimine…</string>
++    <string name="quick_setup_empty">Artiste ei leitud. Proovi teist nime.</string>
++    <string name="quick_setup_error">Artiste ei saanud laadida. Kontrolli ühendust või vali artistid hiljem seadetes.</string>
++    <string name="quick_setup_offline">Artistide leidmiseks lülita võrguühenduseta režiim välja. Saad artistid hiljem seadetes lisada.</string>
++    <string name="quick_setup_save_error">Muudatusi ei saanud salvestada. Proovi uuesti.</string>
+ </resources>
+diff --git a/app/src/main/res/values-eu/metrolist_strings.xml b/app/src/main/res/values-eu/metrolist_strings.xml
+--- a/app/src/main/res/values-eu/metrolist_strings.xml
++++ b/app/src/main/res/values-eu/metrolist_strings.xml
+@@ -1471,4 +1471,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s deskargatzeko prest dago.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube erreprodukzio-zerrenda</string>
++    <string name="quick_setup">Konfigurazio azkarra</string>
++    <string name="quick_setup_desc">Zure izena Entzun Batera ataleko geletan eta gogoko artistak hasierako orrian</string>
++    <string name="quick_setup_name_title">Nola deitzea nahi duzu?</string>
++    <string name="quick_setup_name_desc">Izen horrekin agurtuko zaitugu hasierako orrian. Lagunek Entzun Batera ataleko geletan ikusiko dute.</string>
++    <string name="quick_setup_account_title">Eraman musika zurekin</string>
++    <string name="quick_setup_account_desc">Hasi saioa Google kontuarekin YouTube Music-eko liburutegia sinkronizatzeko eta gomendioak ikusteko.</string>
++    <string name="quick_setup_sign_in">Jarraitu Google kontuarekin</string>
++    <string name="quick_setup_skip_sign_in">Saltatu eta aukeratu artistak</string>
++    <string name="quick_setup_open_home">Hasi entzuten</string>
++    <string name="quick_setup_nickname">Zure izena (aukerakoa)</string>
++    <string name="quick_setup_skip">Saltatu konfigurazioa</string>
++    <string name="quick_setup_artists_title">Aukeratu zure artistak</string>
++    <string name="quick_setup_artists_desc">Sakatu gogoko artistak hasierako orriko nahasketa pertsonalizatzeko.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Artista %1$d hautatuta</item>
++        <item quantity="other">%1$d artista hautatuta</item>
++    </plurals>
++    <string name="quick_setup_search">Bilatu artistak</string>
++    <string name="quick_setup_remove">Kendu %1$s</string>
++    <string name="quick_setup_loading">Artistak bilatzen…</string>
++    <string name="quick_setup_empty">Ez da artistarik aurkitu. Probatu beste izen batekin.</string>
++    <string name="quick_setup_error">Ezin izan dira artistak kargatu. Egiaztatu konexioa edo aukeratu artistak gero ezarpenetan.</string>
++    <string name="quick_setup_offline">Desaktibatu lineaz kanpoko modua artistak aurkitzeko. Gero ere gehi ditzakezu ezarpenetan.</string>
++    <string name="quick_setup_save_error">Ezin izan dira aldaketak gorde. Saiatu berriro.</string>
+ </resources>
+diff --git a/app/src/main/res/values-fa/metrolist_strings.xml b/app/src/main/res/values-fa/metrolist_strings.xml
+--- a/app/src/main/res/values-fa/metrolist_strings.xml
++++ b/app/src/main/res/values-fa/metrolist_strings.xml
+@@ -1250,4 +1250,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s آماده دانلود است.</string>
+ 
+     <string name="youtube_playlist_fallback">لیست پخش یوتیوب</string>
++    <string name="quick_setup">راه‌اندازی سریع</string>
++    <string name="quick_setup_desc">نامتان در «با هم گوش کنیم» و هنرمندان موردعلاقه‌تان در صفحهٔ اصلی</string>
++    <string name="quick_setup_name_title">شما را چه صدا کنیم؟</string>
++    <string name="quick_setup_name_desc">در صفحهٔ اصلی با این نام به شما خوشامد می‌گوییم. دوستانتان هم این نام را در اتاق‌های «با هم گوش کنیم» می‌بینند.</string>
++    <string name="quick_setup_account_title">موسیقی‌تان را با خود بیاورید</string>
++    <string name="quick_setup_account_desc">با حساب Google وارد شوید تا کتابخانهٔ YouTube Music خود را همگام‌سازی کنید و پیشنهادهای ویژهٔ خود را ببینید.</string>
++    <string name="quick_setup_sign_in">ادامه با Google</string>
++    <string name="quick_setup_skip_sign_in">انتخاب هنرمندان بدون ورود به حساب</string>
++    <string name="quick_setup_open_home">شروع گوش دادن</string>
++    <string name="quick_setup_nickname">نام شما (اختیاری)</string>
++    <string name="quick_setup_skip">رد کردن راه‌اندازی</string>
++    <string name="quick_setup_artists_title">هنرمندان موردعلاقه‌تان را انتخاب کنید</string>
++    <string name="quick_setup_artists_desc">روی هنرمندان موردعلاقه‌تان بزنید تا میکس صفحهٔ اصلی با سلیقه‌تان هماهنگ شود.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d هنرمند انتخاب شد</item>
++        <item quantity="other">%1$d هنرمند انتخاب شد</item>
++    </plurals>
++    <string name="quick_setup_search">جستجوی هنرمندان</string>
++    <string name="quick_setup_remove">حذف %1$s</string>
++    <string name="quick_setup_loading">در حال جستجوی هنرمندان…</string>
++    <string name="quick_setup_empty">هنرمندی پیدا نشد. نام دیگری را امتحان کنید.</string>
++    <string name="quick_setup_error">فهرست هنرمندان بارگیری نشد. اتصالتان را بررسی کنید یا بعداً هنرمندان را در تنظیمات انتخاب کنید.</string>
++    <string name="quick_setup_offline">برای پیدا کردن هنرمندان، حالت آفلاین را خاموش کنید. می‌توانید بعداً آن‌ها را در تنظیمات اضافه کنید.</string>
++    <string name="quick_setup_save_error">تغییرات ذخیره نشد. دوباره امتحان کنید.</string>
+ </resources>
+diff --git a/app/src/main/res/values-fi/metrolist_strings.xml b/app/src/main/res/values-fi/metrolist_strings.xml
+--- a/app/src/main/res/values-fi/metrolist_strings.xml
++++ b/app/src/main/res/values-fi/metrolist_strings.xml
+@@ -1210,4 +1210,28 @@
+         <item>Laulu vuorossa</item>
+         <item>Ensimmäiset nuotit</item>
+     </string-array>
++    <string name="quick_setup">Pika-asetukset</string>
++    <string name="quick_setup_desc">Nimesi Kuuntele Yhdessä -huoneissa ja lempiartistisi etusivulla</string>
++    <string name="quick_setup_name_title">Millä nimellä kutsumme sinua?</string>
++    <string name="quick_setup_name_desc">Tervehdimme sinua tällä nimellä etusivulla. Ystäväsi näkevät sen Kuuntele Yhdessä -huoneissa.</string>
++    <string name="quick_setup_account_title">Ota musiikkisi mukaan</string>
++    <string name="quick_setup_account_desc">Kirjaudu Google-tililläsi, niin voit synkronoida YouTube Music ‑kirjastosi ja nähdä suosituksesi.</string>
++    <string name="quick_setup_sign_in">Jatka Google-tilillä</string>
++    <string name="quick_setup_skip_sign_in">Ohita ja valitse artistit</string>
++    <string name="quick_setup_open_home">Aloita kuuntelu</string>
++    <string name="quick_setup_nickname">Nimesi (valinnainen)</string>
++    <string name="quick_setup_skip">Ohita määritys</string>
++    <string name="quick_setup_artists_title">Valitse artistisi</string>
++    <string name="quick_setup_artists_desc">Muokkaa etusivun miksausta napauttamalla suosikkejasi.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artisti valittu</item>
++        <item quantity="other">%1$d artistia valittu</item>
++    </plurals>
++    <string name="quick_setup_search">Hae artisteja</string>
++    <string name="quick_setup_remove">Poista %1$s</string>
++    <string name="quick_setup_loading">Haetaan artisteja…</string>
++    <string name="quick_setup_empty">Artisteja ei löytynyt. Kokeile toista nimeä.</string>
++    <string name="quick_setup_error">Artistien lataaminen epäonnistui. Tarkista yhteytesi tai valitse artistit myöhemmin asetuksissa.</string>
++    <string name="quick_setup_offline">Poista offline-tila käytöstä, jotta voit hakea artisteja. Voit lisätä heidät myöhemmin asetuksissa.</string>
++    <string name="quick_setup_save_error">Muutosten tallentaminen epäonnistui. Yritä uudelleen.</string>
+ </resources>
+diff --git a/app/src/main/res/values-fil/metrolist_strings.xml b/app/src/main/res/values-fil/metrolist_strings.xml
+--- a/app/src/main/res/values-fil/metrolist_strings.xml
++++ b/app/src/main/res/values-fil/metrolist_strings.xml
+@@ -1237,4 +1237,28 @@
+     <string name="utaloom_update_available_message">Handa nang i-download ang Utaloom Android %s.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist ng YouTube</string>
++    <string name="quick_setup">Mabilisang pag-set up</string>
++    <string name="quick_setup_desc">Pangalan mo sa Listen Together at mga paborito mong artist sa Home</string>
++    <string name="quick_setup_name_title">Ano’ng gusto mong itawag namin sa iyo?</string>
++    <string name="quick_setup_name_desc">Ito ang pangalang gagamitin namin sa pagbati sa iyo sa Home. Makikita ito ng mga kaibigan mo sa mga kuwarto ng Listen Together.</string>
++    <string name="quick_setup_account_title">Dalhin ang musika mo rito</string>
++    <string name="quick_setup_account_desc">Mag-sign in gamit ang Google para i-sync ang library mo sa YouTube Music at makita ang mga rekomendasyon para sa iyo.</string>
++    <string name="quick_setup_sign_in">Magpatuloy gamit ang Google</string>
++    <string name="quick_setup_skip_sign_in">Laktawan at pumili ng mga artist</string>
++    <string name="quick_setup_open_home">Simulang makinig</string>
++    <string name="quick_setup_nickname">Pangalan mo (opsyonal)</string>
++    <string name="quick_setup_skip">Laktawan ang pag-set up</string>
++    <string name="quick_setup_artists_title">Piliin ang mga paborito mong artist</string>
++    <string name="quick_setup_artists_desc">I-tap ang mga paborito mong artist para bumagay sa panlasa mo ang mix sa Home.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artist ang napili</item>
++        <item quantity="other">%1$d na artist ang napili</item>
++    </plurals>
++    <string name="quick_setup_search">Maghanap ng mga artist</string>
++    <string name="quick_setup_remove">Alisin si %1$s</string>
++    <string name="quick_setup_loading">Naghahanap ng mga artist…</string>
++    <string name="quick_setup_empty">Walang nahanap na artist. Sumubok ng ibang pangalan.</string>
++    <string name="quick_setup_error">Hindi ma-load ang mga artist. Tingnan ang koneksyon mo o pumili ng mga artist sa ibang pagkakataon sa Mga Setting.</string>
++    <string name="quick_setup_offline">I-off ang offline mode para maghanap ng mga artist. Puwede kang magdagdag ng mga artist sa ibang pagkakataon sa Mga Setting.</string>
++    <string name="quick_setup_save_error">Hindi na-save ang mga pagbabago mo. Subukan ulit.</string>
+ </resources>
+diff --git a/app/src/main/res/values-fr/metrolist_strings.xml b/app/src/main/res/values-fr/metrolist_strings.xml
+--- a/app/src/main/res/values-fr/metrolist_strings.xml
++++ b/app/src/main/res/values-fr/metrolist_strings.xml
+@@ -1245,4 +1245,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s est prêt à être téléchargé.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist YouTube</string>
++    <string name="quick_setup">Configuration rapide</string>
++    <string name="quick_setup_desc">Votre nom dans Écouter ensemble et vos artistes préférés sur l’écran d’accueil</string>
++    <string name="quick_setup_name_title">Comment souhaitez-vous qu’on vous appelle ?</string>
++    <string name="quick_setup_name_desc">Nous vous saluerons par ce nom sur l’écran d’accueil. Vos amis le verront dans les salons d’Écouter ensemble.</string>
++    <string name="quick_setup_account_title">Emportez votre musique partout</string>
++    <string name="quick_setup_account_desc">Connectez-vous avec Google pour synchroniser votre bibliothèque YouTube Music et voir vos recommandations.</string>
++    <string name="quick_setup_sign_in">Continuer avec Google</string>
++    <string name="quick_setup_skip_sign_in">Passer et choisir des artistes</string>
++    <string name="quick_setup_open_home">Commencer l’écoute</string>
++    <string name="quick_setup_nickname">Votre nom (facultatif)</string>
++    <string name="quick_setup_skip">Passer la configuration</string>
++    <string name="quick_setup_artists_title">Choisissez vos artistes</string>
++    <string name="quick_setup_artists_desc">Appuyez sur vos favoris pour personnaliser le mix de l’écran d’accueil.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artiste sélectionné</item>
++        <item quantity="many">%1$d d’artistes sélectionnés</item>
++        <item quantity="other">%1$d artistes sélectionnés</item>
++    </plurals>
++    <string name="quick_setup_search">Rechercher des artistes</string>
++    <string name="quick_setup_remove">Retirer %1$s</string>
++    <string name="quick_setup_loading">Recherche d’artistes…</string>
++    <string name="quick_setup_empty">Aucun artiste trouvé. Essayez un autre nom.</string>
++    <string name="quick_setup_error">Impossible de charger les artistes. Vérifiez votre connexion ou choisissez-les plus tard dans les paramètres.</string>
++    <string name="quick_setup_offline">Désactivez le mode hors connexion pour rechercher des artistes. Vous pourrez les ajouter plus tard dans les paramètres.</string>
++    <string name="quick_setup_save_error">Impossible d’enregistrer vos modifications. Réessayez.</string>
+ </resources>
+diff --git a/app/src/main/res/values-gl/metrolist_strings.xml b/app/src/main/res/values-gl/metrolist_strings.xml
+--- a/app/src/main/res/values-gl/metrolist_strings.xml
++++ b/app/src/main/res/values-gl/metrolist_strings.xml
+@@ -1289,4 +1289,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s está preparado para descargarse.</string>
+ 
+     <string name="youtube_playlist_fallback">Lista de reprodución de YouTube</string>
++    <string name="quick_setup">Configuración rápida</string>
++    <string name="quick_setup_desc">O teu nome en Escoitar xuntos e os teus artistas favoritos en Inicio</string>
++    <string name="quick_setup_name_title">Como queres que te chamemos?</string>
++    <string name="quick_setup_name_desc">Saudarémoste con este nome en Inicio. As túas amizades verano nas salas de Escoitar xuntos.</string>
++    <string name="quick_setup_account_title">Leva a túa música contigo</string>
++    <string name="quick_setup_account_desc">Inicia sesión con Google para sincronizar a túa biblioteca de YouTube Music e ver as túas recomendacións.</string>
++    <string name="quick_setup_sign_in">Continuar con Google</string>
++    <string name="quick_setup_skip_sign_in">Omitir este paso e escoller artistas</string>
++    <string name="quick_setup_open_home">Comezar a escoitar</string>
++    <string name="quick_setup_nickname">O teu nome (opcional)</string>
++    <string name="quick_setup_skip">Omitir a configuración</string>
++    <string name="quick_setup_artists_title">Escolle os teus artistas</string>
++    <string name="quick_setup_artists_desc">Toca os teus favoritos para personalizar a mestura de Inicio.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista seleccionado</item>
++        <item quantity="other">%1$d artistas seleccionados</item>
++    </plurals>
++    <string name="quick_setup_search">Buscar artistas</string>
++    <string name="quick_setup_remove">Quitar a %1$s</string>
++    <string name="quick_setup_loading">Buscando artistas…</string>
++    <string name="quick_setup_empty">Non se atoparon artistas. Proba con outro nome.</string>
++    <string name="quick_setup_error">Non se puideron cargar os artistas. Comproba a conexión ou escólleos máis tarde en Axustes.</string>
++    <string name="quick_setup_offline">Desactiva o modo sen conexión para buscar artistas. Podes engadilos máis tarde en Axustes.</string>
++    <string name="quick_setup_save_error">Non se puideron gardar os cambios. Téntao de novo.</string>
+ </resources>
+diff --git a/app/src/main/res/values-hi/metrolist_strings.xml b/app/src/main/res/values-hi/metrolist_strings.xml
+--- a/app/src/main/res/values-hi/metrolist_strings.xml
++++ b/app/src/main/res/values-hi/metrolist_strings.xml
+@@ -1292,4 +1292,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s डाउनलोड के लिए तैयार है।</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube प्लेलिस्ट</string>
++    <string name="quick_setup">झटपट सेटअप</string>
++    <string name="quick_setup_desc">‘एक साथ सुनें’ में आपका नाम और होम पर आपके पसंदीदा कलाकार</string>
++    <string name="quick_setup_name_title">हम आपको किस नाम से बुलाएँ?</string>
++    <string name="quick_setup_name_desc">होम पर हम इसी नाम से आपका स्वागत करेंगे। ‘एक साथ सुनें’ के रूम में दोस्तों को यही नाम दिखेगा।</string>
++    <string name="quick_setup_account_title">अपने गाने साथ लाएँ</string>
++    <string name="quick_setup_account_desc">अपनी YouTube Music लाइब्रेरी सिंक करने और अपने लिए सुझाए गए गाने देखने के लिए Google से साइन इन करें।</string>
++    <string name="quick_setup_sign_in">Google से आगे बढ़ें</string>
++    <string name="quick_setup_skip_sign_in">साइन इन किए बिना कलाकार चुनें</string>
++    <string name="quick_setup_open_home">सुनना शुरू करें</string>
++    <string name="quick_setup_nickname">आपका नाम (ज़रूरी नहीं)</string>
++    <string name="quick_setup_skip">सेटअप छोड़ें</string>
++    <string name="quick_setup_artists_title">अपने पसंदीदा कलाकार चुनें</string>
++    <string name="quick_setup_artists_desc">होम पर अपनी पसंद का मिक्स पाने के लिए पसंदीदा कलाकारों पर टैप करें।</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d कलाकार चुना गया</item>
++        <item quantity="other">%1$d कलाकार चुने गए</item>
++    </plurals>
++    <string name="quick_setup_search">कलाकार खोजें</string>
++    <string name="quick_setup_remove">%1$s को हटाएँ</string>
++    <string name="quick_setup_loading">कलाकार खोजे जा रहे हैं…</string>
++    <string name="quick_setup_empty">कोई कलाकार नहीं मिला। किसी और नाम से खोजें।</string>
++    <string name="quick_setup_error">कलाकारों की सूची लोड नहीं हो सकी। अपना इंटरनेट कनेक्शन जाँचें या बाद में सेटिंग में जाकर कलाकार चुनें।</string>
++    <string name="quick_setup_offline">कलाकार खोजने के लिए ऑफ़लाइन मोड बंद करें। आप बाद में सेटिंग में जाकर भी कलाकार जोड़ सकते हैं।</string>
++    <string name="quick_setup_save_error">आपके बदलाव सेव नहीं हो सके। फिर से कोशिश करें।</string>
+ </resources>
+diff --git a/app/src/main/res/values-hr/metrolist_strings.xml b/app/src/main/res/values-hr/metrolist_strings.xml
+--- a/app/src/main/res/values-hr/metrolist_strings.xml
++++ b/app/src/main/res/values-hr/metrolist_strings.xml
+@@ -1247,4 +1247,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je spreman za preuzimanje.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube playlista</string>
++    <string name="quick_setup">Brzo postavljanje</string>
++    <string name="quick_setup_desc">Tvoje ime u sobama „Slušaj zajedno” i omiljeni izvođači na početnoj stranici</string>
++    <string name="quick_setup_name_title">Kako da te zovemo?</string>
++    <string name="quick_setup_name_desc">Tim ćemo te imenom pozdraviti na početnoj stranici. Prijatelji će ga vidjeti u sobama „Slušaj zajedno”.</string>
++    <string name="quick_setup_account_title">Ponesi svoju glazbu sa sobom</string>
++    <string name="quick_setup_account_desc">Prijavi se Google računom za sinkronizaciju svoje zbirke na YouTube Musicu i prikaz preporuka za tebe.</string>
++    <string name="quick_setup_sign_in">Nastavi s Google računom</string>
++    <string name="quick_setup_skip_sign_in">Preskoči i odaberi izvođače</string>
++    <string name="quick_setup_open_home">Počni slušati</string>
++    <string name="quick_setup_nickname">Tvoje ime (nije obavezno)</string>
++    <string name="quick_setup_skip">Preskoči postavljanje</string>
++    <string name="quick_setup_artists_title">Odaberi izvođače</string>
++    <string name="quick_setup_artists_desc">Dodirni omiljene izvođače za prilagodbu miksa na početnoj stranici.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Odabran je %1$d izvođač</item>
++        <item quantity="few">Odabrana su %1$d izvođača</item>
++        <item quantity="other">Odabrano je %1$d izvođača</item>
++    </plurals>
++    <string name="quick_setup_search">Pretraži izvođače</string>
++    <string name="quick_setup_remove">Ukloni %1$s</string>
++    <string name="quick_setup_loading">Tražimo izvođače…</string>
++    <string name="quick_setup_empty">Nema pronađenih izvođača. Pokušaj s drugim imenom.</string>
++    <string name="quick_setup_error">Učitavanje izvođača nije uspjelo. Provjeri vezu ili ih odaberi poslije u postavkama.</string>
++    <string name="quick_setup_offline">Isključi izvanmrežni način rada za pretraživanje izvođača. Možeš ih dodati poslije u postavkama.</string>
++    <string name="quick_setup_save_error">Spremanje promjena nije uspjelo. Pokušaj ponovno.</string>
+ </resources>
+diff --git a/app/src/main/res/values-hu/metrolist_strings.xml b/app/src/main/res/values-hu/metrolist_strings.xml
+--- a/app/src/main/res/values-hu/metrolist_strings.xml
++++ b/app/src/main/res/values-hu/metrolist_strings.xml
+@@ -1233,4 +1233,28 @@
+     <string name="utaloom_update_available_message">Az Utaloom Android %s letöltésre kész.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-lejátszási lista</string>
++    <string name="quick_setup">Gyors beállítás</string>
++    <string name="quick_setup_desc">A neved a Közös Hallgatás szobáiban és kedvenc előadóid a kezdőlapon</string>
++    <string name="quick_setup_name_title">Hogyan szólítsunk?</string>
++    <string name="quick_setup_name_desc">Ezen a néven köszöntünk a kezdőlapon. A barátaid is ezt a nevet látják a Közös Hallgatás szobáiban.</string>
++    <string name="quick_setup_account_title">Hozd magaddal a zenéidet</string>
++    <string name="quick_setup_account_desc">Jelentkezz be Google-fiókoddal a YouTube Music-könyvtárad szinkronizálásához és a neked szóló ajánlások megtekintéséhez.</string>
++    <string name="quick_setup_sign_in">Folytatás Google-fiókkal</string>
++    <string name="quick_setup_skip_sign_in">Kihagyás és előadók kiválasztása</string>
++    <string name="quick_setup_open_home">Zenehallgatás indítása</string>
++    <string name="quick_setup_nickname">A neved (nem kötelező)</string>
++    <string name="quick_setup_skip">Beállítás kihagyása</string>
++    <string name="quick_setup_artists_title">Válaszd ki az előadókat</string>
++    <string name="quick_setup_artists_desc">Koppints a kedvenceidre a kezdőlapon megjelenő mix személyre szabásához.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d előadó kiválasztva</item>
++        <item quantity="other">%1$d előadó kiválasztva</item>
++    </plurals>
++    <string name="quick_setup_search">Előadók keresése</string>
++    <string name="quick_setup_remove">%1$s eltávolítása</string>
++    <string name="quick_setup_loading">Előadók keresése…</string>
++    <string name="quick_setup_empty">Nincs ilyen előadó. Próbálkozz másik névvel.</string>
++    <string name="quick_setup_error">Nem sikerült betölteni az előadókat. Ellenőrizd az internetkapcsolatot, vagy válaszd ki őket később a beállításokban.</string>
++    <string name="quick_setup_offline">Az előadók kereséséhez kapcsold ki az offline módot. Később is hozzáadhatod őket a beállításokban.</string>
++    <string name="quick_setup_save_error">Nem sikerült menteni a módosításokat. Próbáld újra.</string>
+ </resources>
+diff --git a/app/src/main/res/values-in/metrolist_strings.xml b/app/src/main/res/values-in/metrolist_strings.xml
+--- a/app/src/main/res/values-in/metrolist_strings.xml
++++ b/app/src/main/res/values-in/metrolist_strings.xml
+@@ -1225,4 +1225,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s siap diunduh.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist YouTube</string>
++    <string name="quick_setup">Penyiapan cepat</string>
++    <string name="quick_setup_desc">Nama Anda di Dengar bersama dan artis favorit di Beranda</string>
++    <string name="quick_setup_name_title">Anda ingin dipanggil apa?</string>
++    <string name="quick_setup_name_desc">Kami akan menyapa Anda dengan nama ini di Beranda. Teman Anda akan melihatnya di ruang Dengar bersama.</string>
++    <string name="quick_setup_account_title">Bawa musik Anda ke sini</string>
++    <string name="quick_setup_account_desc">Login dengan Google untuk menyinkronkan koleksi YouTube Music dan melihat rekomendasi untuk Anda.</string>
++    <string name="quick_setup_sign_in">Lanjutkan dengan Google</string>
++    <string name="quick_setup_skip_sign_in">Lewati dan pilih artis</string>
++    <string name="quick_setup_open_home">Mulai dengarkan musik</string>
++    <string name="quick_setup_nickname">Nama Anda (opsional)</string>
++    <string name="quick_setup_skip">Lewati penyiapan</string>
++    <string name="quick_setup_artists_title">Pilih artis favorit Anda</string>
++    <string name="quick_setup_artists_desc">Ketuk artis favorit untuk menyesuaikan mix di Beranda.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">%1$d artis dipilih</item>
++    </plurals>
++    <string name="quick_setup_search">Cari artis</string>
++    <string name="quick_setup_remove">Hapus %1$s</string>
++    <string name="quick_setup_loading">Mencari artis…</string>
++    <string name="quick_setup_empty">Artis tidak ditemukan. Coba nama lain.</string>
++    <string name="quick_setup_error">Gagal memuat artis. Periksa koneksi Anda atau pilih artis nanti di Setelan.</string>
++    <string name="quick_setup_offline">Nonaktifkan mode offline untuk mencari artis. Anda bisa menambahkannya nanti di Setelan.</string>
++    <string name="quick_setup_save_error">Gagal menyimpan perubahan. Coba lagi.</string>
+ </resources>
+diff --git a/app/src/main/res/values-it/metrolist_strings.xml b/app/src/main/res/values-it/metrolist_strings.xml
+--- a/app/src/main/res/values-it/metrolist_strings.xml
++++ b/app/src/main/res/values-it/metrolist_strings.xml
+@@ -1245,4 +1245,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s è pronto per il download.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist YouTube</string>
++    <string name="quick_setup">Configurazione rapida</string>
++    <string name="quick_setup_desc">Il tuo nome in Ascolta insieme e i tuoi artisti preferiti nella Home</string>
++    <string name="quick_setup_name_title">Come vuoi che ti chiamiamo?</string>
++    <string name="quick_setup_name_desc">Ti saluteremo con questo nome nella Home. I tuoi amici lo vedranno nelle stanze di Ascolta insieme.</string>
++    <string name="quick_setup_account_title">Porta la tua musica con te</string>
++    <string name="quick_setup_account_desc">Accedi con Google per sincronizzare la tua raccolta di YouTube Music e vedere i brani consigliati per te.</string>
++    <string name="quick_setup_sign_in">Continua con Google</string>
++    <string name="quick_setup_skip_sign_in">Salta e scegli gli artisti</string>
++    <string name="quick_setup_open_home">Inizia ad ascoltare</string>
++    <string name="quick_setup_nickname">Il tuo nome (facoltativo)</string>
++    <string name="quick_setup_skip">Salta la configurazione</string>
++    <string name="quick_setup_artists_title">Scegli i tuoi artisti</string>
++    <string name="quick_setup_artists_desc">Tocca i tuoi preferiti per personalizzare il mix nella Home.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista selezionato</item>
++        <item quantity="many">%1$d di artisti selezionati</item>
++        <item quantity="other">%1$d artisti selezionati</item>
++    </plurals>
++    <string name="quick_setup_search">Cerca artisti</string>
++    <string name="quick_setup_remove">Rimuovi %1$s</string>
++    <string name="quick_setup_loading">Ricerca artisti in corso…</string>
++    <string name="quick_setup_empty">Nessun artista trovato. Prova con un altro nome.</string>
++    <string name="quick_setup_error">Impossibile caricare gli artisti. Controlla la connessione o sceglili più tardi nelle Impostazioni.</string>
++    <string name="quick_setup_offline">Disattiva la modalità offline per cercare artisti. Puoi aggiungerli più tardi nelle Impostazioni.</string>
++    <string name="quick_setup_save_error">Impossibile salvare le modifiche. Riprova.</string>
+ </resources>
+diff --git a/app/src/main/res/values-iw/metrolist_strings.xml b/app/src/main/res/values-iw/metrolist_strings.xml
+--- a/app/src/main/res/values-iw/metrolist_strings.xml
++++ b/app/src/main/res/values-iw/metrolist_strings.xml
+@@ -1243,4 +1243,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s מוכן להורדה.</string>
+ 
+     <string name="youtube_playlist_fallback">רשימת השמעה של YouTube</string>
++    <string name="quick_setup">הגדרה מהירה</string>
++    <string name="quick_setup_desc">השם שלך ב״האזנה משותפת״ והאמנים האהובים עליך בדף הבית</string>
++    <string name="quick_setup_name_title">איך לקרוא לך?</string>
++    <string name="quick_setup_name_desc">בדף הבית נברך אותך בשם הזה. החברים שלך יראו אותו בחדרי ההאזנה המשותפת.</string>
++    <string name="quick_setup_account_title">המוזיקה שלך באה איתך</string>
++    <string name="quick_setup_account_desc">כדי לסנכרן את ספריית YouTube Music שלך ולראות המלצות אישיות, יש להיכנס עם חשבון Google.</string>
++    <string name="quick_setup_sign_in">המשך עם Google</string>
++    <string name="quick_setup_skip_sign_in">דילוג לבחירת אמנים</string>
++    <string name="quick_setup_open_home">התחלת ההאזנה</string>
++    <string name="quick_setup_nickname">השם שלך (לא חובה)</string>
++    <string name="quick_setup_skip">דילוג על ההגדרה</string>
++    <string name="quick_setup_artists_title">בחירת האמנים שלך</string>
++    <string name="quick_setup_artists_desc">כדי להתאים את המיקס בדף הבית לטעמך, אפשר להקיש על האמנים האהובים עליך.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">נבחר אמן %1$d</item>
++        <item quantity="two">נבחרו %1$d אמנים</item>
++        <item quantity="other">נבחרו %1$d אמנים</item>
++    </plurals>
++    <string name="quick_setup_search">חיפוש אמנים</string>
++    <string name="quick_setup_remove">הסרת %1$s</string>
++    <string name="quick_setup_loading">מחפש אמנים…</string>
++    <string name="quick_setup_empty">לא נמצאו אמנים. אפשר לנסות שם אחר.</string>
++    <string name="quick_setup_error">לא ניתן לטעון את רשימת האמנים. כדאי לבדוק את החיבור לאינטרנט או לבחור אמנים בהמשך בהגדרות.</string>
++    <string name="quick_setup_offline">כדי למצוא אמנים, צריך לכבות את מצב אופליין. אפשר להוסיף אותם בהמשך בהגדרות.</string>
++    <string name="quick_setup_save_error">לא ניתן לשמור את השינויים. כדאי לנסות שוב.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ja/metrolist_strings.xml b/app/src/main/res/values-ja/metrolist_strings.xml
+--- a/app/src/main/res/values-ja/metrolist_strings.xml
++++ b/app/src/main/res/values-ja/metrolist_strings.xml
+@@ -1225,4 +1225,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s がダウンロード可能です。</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube プレイリスト</string>
++    <string name="quick_setup">かんたん設定</string>
++    <string name="quick_setup_desc">Listen Together で使う名前とホームに表示するお気に入りのアーティスト</string>
++    <string name="quick_setup_name_title">何とお呼びすればいいですか？</string>
++    <string name="quick_setup_name_desc">ホームでのごあいさつにこの名前を使います。Listen Together のルームでは友だちにも表示されます。</string>
++    <string name="quick_setup_account_title">いつもの音楽をここでも</string>
++    <string name="quick_setup_account_desc">Google でログインすると、YouTube Music のライブラリが同期され、あなたへのおすすめが表示されます。</string>
++    <string name="quick_setup_sign_in">Google で続行</string>
++    <string name="quick_setup_skip_sign_in">スキップしてアーティストを選ぶ</string>
++    <string name="quick_setup_open_home">音楽を聴く</string>
++    <string name="quick_setup_nickname">名前（任意）</string>
++    <string name="quick_setup_skip">設定をスキップ</string>
++    <string name="quick_setup_artists_title">好きなアーティストを選んでください</string>
++    <string name="quick_setup_artists_desc">好きなアーティストをタップすると、ホームのミックスに好みが反映されます。</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">アーティストを%1$d組選択中</item>
++    </plurals>
++    <string name="quick_setup_search">アーティストを検索</string>
++    <string name="quick_setup_remove">%1$s を削除</string>
++    <string name="quick_setup_loading">アーティストを検索中…</string>
++    <string name="quick_setup_empty">アーティストが見つかりません。別の名前で検索してください。</string>
++    <string name="quick_setup_error">アーティストを読み込めませんでした。接続を確認するか、後で「設定」から選んでください。</string>
++    <string name="quick_setup_offline">アーティストを検索するにはオフラインモードをオフにしてください。後で「設定」から追加することもできます。</string>
++    <string name="quick_setup_save_error">変更を保存できませんでした。もう一度お試しください。</string>
+ </resources>
+diff --git a/app/src/main/res/values-ko/metrolist_strings.xml b/app/src/main/res/values-ko/metrolist_strings.xml
+--- a/app/src/main/res/values-ko/metrolist_strings.xml
++++ b/app/src/main/res/values-ko/metrolist_strings.xml
+@@ -1223,4 +1223,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s 다운로드 준비 완료.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube 재생목록</string>
++    <string name="quick_setup">빠른 설정</string>
++    <string name="quick_setup_desc">Listen Together에서 사용할 이름과 홈에 표시할 좋아하는 아티스트</string>
++    <string name="quick_setup_name_title">어떻게 불러 드릴까요?</string>
++    <string name="quick_setup_name_desc">홈에서 인사할 때 이 이름을 사용해요. Listen Together 방에서는 친구들에게도 이 이름이 보여요.</string>
++    <string name="quick_setup_account_title">즐겨 듣던 음악을 여기서도 만나세요</string>
++    <string name="quick_setup_account_desc">Google로 로그인하면 YouTube Music 보관함을 동기화하고 맞춤 추천을 볼 수 있어요.</string>
++    <string name="quick_setup_sign_in">Google로 계속하기</string>
++    <string name="quick_setup_skip_sign_in">건너뛰고 아티스트 선택</string>
++    <string name="quick_setup_open_home">음악 듣기 시작</string>
++    <string name="quick_setup_nickname">이름(선택사항)</string>
++    <string name="quick_setup_skip">설정 건너뛰기</string>
++    <string name="quick_setup_artists_title">좋아하는 아티스트를 선택하세요</string>
++    <string name="quick_setup_artists_desc">좋아하는 아티스트를 탭하면 홈의 믹스에 취향이 반영돼요.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">아티스트 %1$d명 선택됨</item>
++    </plurals>
++    <string name="quick_setup_search">아티스트 검색</string>
++    <string name="quick_setup_remove">%1$s 삭제</string>
++    <string name="quick_setup_loading">아티스트 검색 중…</string>
++    <string name="quick_setup_empty">아티스트를 찾을 수 없어요. 다른 이름으로 검색해 보세요.</string>
++    <string name="quick_setup_error">아티스트를 불러올 수 없어요. 연결 상태를 확인하거나 나중에 설정에서 선택하세요.</string>
++    <string name="quick_setup_offline">아티스트를 검색하려면 오프라인 모드를 끄세요. 나중에 설정에서 추가할 수도 있어요.</string>
++    <string name="quick_setup_save_error">변경사항을 저장할 수 없어요. 다시 시도하세요.</string>
+ </resources>
+diff --git a/app/src/main/res/values-lt/metrolist_strings.xml b/app/src/main/res/values-lt/metrolist_strings.xml
+--- a/app/src/main/res/values-lt/metrolist_strings.xml
++++ b/app/src/main/res/values-lt/metrolist_strings.xml
+@@ -1508,4 +1508,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s paruoštas atsisiųsti.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube grojaraštis</string>
++    <string name="quick_setup">Greitoji sąranka</string>
++    <string name="quick_setup_desc">Jūsų vardas režime „Klausytis kartu“ ir mėgstami atlikėjai pradžios ekrane</string>
++    <string name="quick_setup_name_title">Kaip į jus kreiptis?</string>
++    <string name="quick_setup_name_desc">Šiuo vardu jus pasveikinsime pradžios ekrane. Draugai jį matys „Klausytis kartu“ kambariuose.</string>
++    <string name="quick_setup_account_title">Pasiimkite muziką su savimi</string>
++    <string name="quick_setup_account_desc">Prisijunkite naudodami „Google“ paskyrą, kad sinchronizuotumėte „YouTube Music“ biblioteką ir matytumėte jums skirtas rekomendacijas.</string>
++    <string name="quick_setup_sign_in">Tęsti su „Google“</string>
++    <string name="quick_setup_skip_sign_in">Praleisti ir pasirinkti atlikėjus</string>
++    <string name="quick_setup_open_home">Pradėti klausytis</string>
++    <string name="quick_setup_nickname">Jūsų vardas (nebūtina)</string>
++    <string name="quick_setup_skip">Praleisti sąranką</string>
++    <string name="quick_setup_artists_title">Pasirinkite atlikėjus</string>
++    <string name="quick_setup_artists_desc">Palieskite mėgstamus atlikėjus, kad pritaikytumėte pradžios ekrano muzikos rinkinį savo skoniui.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Pasirinktas %1$d atlikėjas</item>
++        <item quantity="few">Pasirinkti %1$d atlikėjai</item>
++        <item quantity="other">Pasirinkta %1$d atlikėjų</item>
++    </plurals>
++    <string name="quick_setup_search">Ieškoti atlikėjų</string>
++    <string name="quick_setup_remove">Pašalinti %1$s</string>
++    <string name="quick_setup_loading">Ieškoma atlikėjų…</string>
++    <string name="quick_setup_empty">Atlikėjų nerasta. Išbandykite kitą vardą.</string>
++    <string name="quick_setup_error">Nepavyko įkelti atlikėjų sąrašo. Patikrinkite interneto ryšį arba pasirinkite atlikėjus vėliau nustatymuose.</string>
++    <string name="quick_setup_offline">Norėdami rasti atlikėjų, išjunkite režimą neprisijungus. Atlikėjus galėsite pridėti ir vėliau nustatymuose.</string>
++    <string name="quick_setup_save_error">Nepavyko išsaugoti pakeitimų. Bandykite dar kartą.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ml/metrolist_strings.xml b/app/src/main/res/values-ml/metrolist_strings.xml
+--- a/app/src/main/res/values-ml/metrolist_strings.xml
++++ b/app/src/main/res/values-ml/metrolist_strings.xml
+@@ -1210,4 +1210,28 @@
+         <item>പാട്ട് തയ്യാർ</item>
+         <item>ആദ്യ സ്വരങ്ങൾ</item>
+     </string-array>
++    <string name="quick_setup">ദ്രുത സജ്ജീകരണം</string>
++    <string name="quick_setup_desc">‘ഒരുമിച്ച് കേൾക്കുക’ എന്നതിൽ നിങ്ങളുടെ പേരും ഹോമിൽ പ്രിയപ്പെട്ട കലാകാരന്മാരും</string>
++    <string name="quick_setup_name_title">നിങ്ങളെ എന്ത് പേരിൽ വിളിക്കണം?</string>
++    <string name="quick_setup_name_desc">ഹോമിൽ ഈ പേരിൽ നിങ്ങളെ സ്വാഗതം ചെയ്യും. ‘ഒരുമിച്ച് കേൾക്കുക’ റൂമുകളിൽ സുഹൃത്തുക്കൾ ഈ പേര് കാണും.</string>
++    <string name="quick_setup_account_title">നിങ്ങളുടെ പാട്ടുകൾ ഒപ്പം കൊണ്ടുവരൂ</string>
++    <string name="quick_setup_account_desc">നിങ്ങളുടെ YouTube Music ലൈബ്രറി സമന്വയിപ്പിക്കാനും നിങ്ങൾക്കായി നിർദേശിച്ച പാട്ടുകൾ കാണാനും Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
++    <string name="quick_setup_sign_in">Google ഉപയോഗിച്ച് തുടരുക</string>
++    <string name="quick_setup_skip_sign_in">സൈൻ ഇൻ ചെയ്യാതെ കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക</string>
++    <string name="quick_setup_open_home">കേട്ടുതുടങ്ങുക</string>
++    <string name="quick_setup_nickname">നിങ്ങളുടെ പേര് (നിർബന്ധമില്ല)</string>
++    <string name="quick_setup_skip">സജ്ജീകരണം ഒഴിവാക്കുക</string>
++    <string name="quick_setup_artists_title">പ്രിയപ്പെട്ട കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക</string>
++    <string name="quick_setup_artists_desc">ഹോമിലെ മിക്സ് നിങ്ങളുടെ ഇഷ്ടത്തിനനുസരിച്ച് ഒരുക്കാൻ പ്രിയപ്പെട്ട കലാകാരന്മാരുടെ പേരിൽ ടാപ്പ് ചെയ്യുക.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d കലാകാരനെ തിരഞ്ഞെടുത്തു</item>
++        <item quantity="other">%1$d കലാകാരന്മാരെ തിരഞ്ഞെടുത്തു</item>
++    </plurals>
++    <string name="quick_setup_search">കലാകാരന്മാരെ തിരയുക</string>
++    <string name="quick_setup_remove">%1$s നീക്കം ചെയ്യുക</string>
++    <string name="quick_setup_loading">കലാകാരന്മാരെ തിരയുന്നു…</string>
++    <string name="quick_setup_empty">കലാകാരന്മാരെ കണ്ടെത്തിയില്ല. മറ്റൊരു പേര് ഉപയോഗിച്ച് തിരയുക.</string>
++    <string name="quick_setup_error">കലാകാരന്മാരുടെ പട്ടിക ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക അല്ലെങ്കിൽ പിന്നീട് ക്രമീകരണങ്ങളിൽ നിന്ന് കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക.</string>
++    <string name="quick_setup_offline">കലാകാരന്മാരെ കണ്ടെത്താൻ ഓഫ്‌ലൈൻ മോഡ് ഓഫാക്കുക. പിന്നീട് ക്രമീകരണങ്ങളിൽ നിന്നും അവരെ ചേർക്കാം.</string>
++    <string name="quick_setup_save_error">മാറ്റങ്ങൾ സംരക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ms/metrolist_strings.xml b/app/src/main/res/values-ms/metrolist_strings.xml
+--- a/app/src/main/res/values-ms/metrolist_strings.xml
++++ b/app/src/main/res/values-ms/metrolist_strings.xml
+@@ -1227,4 +1227,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s sedia untuk dimuat turun.</string>
+ 
+     <string name="youtube_playlist_fallback">Senarai main YouTube</string>
++    <string name="quick_setup">Persediaan pantas</string>
++    <string name="quick_setup_desc">Nama anda dalam Dengarkan Bersama dan artis kegemaran di Laman Utama</string>
++    <string name="quick_setup_name_title">Apa nama panggilan anda?</string>
++    <string name="quick_setup_name_desc">Kami akan menyapa anda dengan nama ini di Laman Utama. Rakan anda akan melihatnya dalam bilik Dengarkan Bersama.</string>
++    <string name="quick_setup_account_title">Bawa muzik anda bersama</string>
++    <string name="quick_setup_account_desc">Log masuk dengan Google untuk menyegerakkan pustaka YouTube Music anda dan melihat cadangan untuk anda.</string>
++    <string name="quick_setup_sign_in">Teruskan dengan Google</string>
++    <string name="quick_setup_skip_sign_in">Langkau dan pilih artis</string>
++    <string name="quick_setup_open_home">Mula mendengar</string>
++    <string name="quick_setup_nickname">Nama anda (pilihan)</string>
++    <string name="quick_setup_skip">Langkau persediaan</string>
++    <string name="quick_setup_artists_title">Pilih artis kegemaran anda</string>
++    <string name="quick_setup_artists_desc">Ketik artis kegemaran untuk menyesuaikan adunan muzik di Laman Utama.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">%1$d artis dipilih</item>
++    </plurals>
++    <string name="quick_setup_search">Cari artis</string>
++    <string name="quick_setup_remove">Alih keluar %1$s</string>
++    <string name="quick_setup_loading">Mencari artis…</string>
++    <string name="quick_setup_empty">Tiada artis ditemukan. Cuba nama lain.</string>
++    <string name="quick_setup_error">Artis tidak dapat dimuatkan. Semak sambungan anda atau pilih artis kemudian dalam Tetapan.</string>
++    <string name="quick_setup_offline">Matikan mod luar talian untuk mencari artis. Anda boleh menambah artis kemudian dalam Tetapan.</string>
++    <string name="quick_setup_save_error">Perubahan tidak dapat disimpan. Cuba lagi.</string>
+ </resources>
+diff --git a/app/src/main/res/values-nb-rNO/metrolist_strings.xml b/app/src/main/res/values-nb-rNO/metrolist_strings.xml
+--- a/app/src/main/res/values-nb-rNO/metrolist_strings.xml
++++ b/app/src/main/res/values-nb-rNO/metrolist_strings.xml
+@@ -1234,4 +1234,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s er klar til nedlasting.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-spilleliste</string>
++    <string name="quick_setup">Hurtigoppsett</string>
++    <string name="quick_setup_desc">Navnet ditt i Lytt sammen og favorittartistene dine på startsiden</string>
++    <string name="quick_setup_name_title">Hva skal vi kalle deg?</string>
++    <string name="quick_setup_name_desc">Vi hilser på deg med dette navnet på startsiden. Vennene dine ser det i rommene i Lytt sammen.</string>
++    <string name="quick_setup_account_title">Ta med deg musikken din</string>
++    <string name="quick_setup_account_desc">Logg på med Google for å synkronisere YouTube Music-biblioteket ditt og se anbefalingene dine.</string>
++    <string name="quick_setup_sign_in">Fortsett med Google</string>
++    <string name="quick_setup_skip_sign_in">Hopp over og velg artister</string>
++    <string name="quick_setup_open_home">Begynn å lytte</string>
++    <string name="quick_setup_nickname">Navnet ditt (valgfritt)</string>
++    <string name="quick_setup_skip">Hopp over oppsettet</string>
++    <string name="quick_setup_artists_title">Velg artistene dine</string>
++    <string name="quick_setup_artists_desc">Trykk på favorittene dine for å tilpasse miksen på startsiden.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artist valgt</item>
++        <item quantity="other">%1$d artister valgt</item>
++    </plurals>
++    <string name="quick_setup_search">Søk etter artister</string>
++    <string name="quick_setup_remove">Fjern %1$s</string>
++    <string name="quick_setup_loading">Søker etter artister…</string>
++    <string name="quick_setup_empty">Fant ingen artister. Prøv et annet navn.</string>
++    <string name="quick_setup_error">Kunne ikke laste inn artister. Sjekk tilkoblingen eller velg artister senere i Innstillinger.</string>
++    <string name="quick_setup_offline">Slå av frakoblet modus for å finne artister. Du kan legge dem til senere i Innstillinger.</string>
++    <string name="quick_setup_save_error">Kunne ikke lagre endringene dine. Prøv igjen.</string>
+ </resources>
+diff --git a/app/src/main/res/values-nl/metrolist_strings.xml b/app/src/main/res/values-nl/metrolist_strings.xml
+--- a/app/src/main/res/values-nl/metrolist_strings.xml
++++ b/app/src/main/res/values-nl/metrolist_strings.xml
+@@ -1233,4 +1233,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s is klaar om te downloaden.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-afspeellijst</string>
++    <string name="quick_setup">Snel instellen</string>
++    <string name="quick_setup_desc">Je naam in Samen luisteren en je favoriete artiesten op de startpagina</string>
++    <string name="quick_setup_name_title">Hoe mogen we je noemen?</string>
++    <string name="quick_setup_name_desc">Op de startpagina begroeten we je met deze naam. Je vrienden zien hem in de kamers van Samen luisteren.</string>
++    <string name="quick_setup_account_title">Neem je muziek mee</string>
++    <string name="quick_setup_account_desc">Log in met Google om je YouTube Music-bibliotheek te synchroniseren en je aanbevelingen te bekijken.</string>
++    <string name="quick_setup_sign_in">Doorgaan met Google</string>
++    <string name="quick_setup_skip_sign_in">Overslaan en artiesten kiezen</string>
++    <string name="quick_setup_open_home">Beginnen met luisteren</string>
++    <string name="quick_setup_nickname">Je naam (optioneel)</string>
++    <string name="quick_setup_skip">Instellen overslaan</string>
++    <string name="quick_setup_artists_title">Kies je artiesten</string>
++    <string name="quick_setup_artists_desc">Tik op je favorieten om je mix op de startpagina aan te passen.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artiest geselecteerd</item>
++        <item quantity="other">%1$d artiesten geselecteerd</item>
++    </plurals>
++    <string name="quick_setup_search">Artiesten zoeken</string>
++    <string name="quick_setup_remove">%1$s verwijderen</string>
++    <string name="quick_setup_loading">Artiesten zoeken…</string>
++    <string name="quick_setup_empty">Geen artiesten gevonden. Probeer een andere naam.</string>
++    <string name="quick_setup_error">Kan artiesten niet laden. Controleer je verbinding of kies ze later in de instellingen.</string>
++    <string name="quick_setup_offline">Schakel de offlinemodus uit om artiesten te vinden. Je kunt ze later toevoegen in de instellingen.</string>
++    <string name="quick_setup_save_error">Kan je wijzigingen niet opslaan. Probeer het opnieuw.</string>
+ </resources>
+diff --git a/app/src/main/res/values-nn/metrolist_strings.xml b/app/src/main/res/values-nn/metrolist_strings.xml
+--- a/app/src/main/res/values-nn/metrolist_strings.xml
++++ b/app/src/main/res/values-nn/metrolist_strings.xml
+@@ -1233,4 +1233,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s er klar til nedlasting.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube-speleliste</string>
++    <string name="quick_setup">Snøggoppsett</string>
++    <string name="quick_setup_desc">Namnet ditt i Lytt Saman og favorittartistane dine på startsida</string>
++    <string name="quick_setup_name_title">Kva skal vi kalle deg?</string>
++    <string name="quick_setup_name_desc">Vi helsar på deg med dette namnet på startsida. Venene dine ser det i romma i Lytt Saman.</string>
++    <string name="quick_setup_account_title">Ta med deg musikken din</string>
++    <string name="quick_setup_account_desc">Logg inn med Google for å synkronisere YouTube Music-biblioteket ditt og sjå tilrådingane dine.</string>
++    <string name="quick_setup_sign_in">Hald fram med Google</string>
++    <string name="quick_setup_skip_sign_in">Hopp over og vel artistar</string>
++    <string name="quick_setup_open_home">Byrj å lytte</string>
++    <string name="quick_setup_nickname">Namnet ditt (valfritt)</string>
++    <string name="quick_setup_skip">Hopp over oppsettet</string>
++    <string name="quick_setup_artists_title">Vel artistane dine</string>
++    <string name="quick_setup_artists_desc">Trykk på favorittane dine for å tilpasse miksen på startsida.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artist vald</item>
++        <item quantity="other">%1$d artistar valde</item>
++    </plurals>
++    <string name="quick_setup_search">Søk etter artistar</string>
++    <string name="quick_setup_remove">Fjern %1$s</string>
++    <string name="quick_setup_loading">Søkjer etter artistar…</string>
++    <string name="quick_setup_empty">Fann ingen artistar. Prøv eit anna namn.</string>
++    <string name="quick_setup_error">Klarte ikkje å laste inn artistar. Sjekk tilkoplinga eller vel artistar seinare i Innstillingar.</string>
++    <string name="quick_setup_offline">Slå av fråkopla modus for å finne artistar. Du kan leggje dei til seinare i Innstillingar.</string>
++    <string name="quick_setup_save_error">Klarte ikkje å lagre endringane dine. Prøv på nytt.</string>
+ </resources>
+diff --git a/app/src/main/res/values-pa/metrolist_strings.xml b/app/src/main/res/values-pa/metrolist_strings.xml
+--- a/app/src/main/res/values-pa/metrolist_strings.xml
++++ b/app/src/main/res/values-pa/metrolist_strings.xml
+@@ -1203,4 +1203,28 @@
+     <string name="listen_together_server_error">ਗੜਬੜ: %1$s</string>
+     <string name="unknown_podcast">ਅਣਜਾਣ ਪੋਡਕਾਸਟ</string>
+     <string name="youtube_playlist_fallback">YouTube ਪਲੇਲਿਸਟ</string>
++    <string name="quick_setup">ਫਟਾਫਟ ਸੈੱਟਅੱਪ</string>
++    <string name="quick_setup_desc">‘ਇਕੱਠੇ ਸੁਣੋ’ ਵਿੱਚ ਤੁਹਾਡਾ ਨਾਮ ਅਤੇ ਹੋਮ ’ਤੇ ਤੁਹਾਡੇ ਮਨਪਸੰਦ ਕਲਾਕਾਰ</string>
++    <string name="quick_setup_name_title">ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਿਸ ਨਾਮ ਨਾਲ ਬੁਲਾਈਏ?</string>
++    <string name="quick_setup_name_desc">ਹੋਮ ’ਤੇ ਅਸੀਂ ਇਸੇ ਨਾਮ ਨਾਲ ਤੁਹਾਡਾ ਸਵਾਗਤ ਕਰਾਂਗੇ। ‘ਇਕੱਠੇ ਸੁਣੋ’ ਦੇ ਰੂਮਾਂ ਵਿੱਚ ਦੋਸਤਾਂ ਨੂੰ ਇਹੀ ਨਾਮ ਦਿਸੇਗਾ।</string>
++    <string name="quick_setup_account_title">ਆਪਣੇ ਗੀਤ ਨਾਲ ਲਿਆਓ</string>
++    <string name="quick_setup_account_desc">ਆਪਣੀ YouTube Music ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ ਕਰਨ ਅਤੇ ਤੁਹਾਡੇ ਲਈ ਸੁਝਾਏ ਗੀਤ ਦੇਖਣ ਲਈ Google ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
++    <string name="quick_setup_sign_in">Google ਨਾਲ ਅੱਗੇ ਵਧੋ</string>
++    <string name="quick_setup_skip_sign_in">ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਕਲਾਕਾਰ ਚੁਣੋ</string>
++    <string name="quick_setup_open_home">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
++    <string name="quick_setup_nickname">ਤੁਹਾਡਾ ਨਾਮ (ਲਾਜ਼ਮੀ ਨਹੀਂ)</string>
++    <string name="quick_setup_skip">ਸੈੱਟਅੱਪ ਛੱਡੋ</string>
++    <string name="quick_setup_artists_title">ਆਪਣੇ ਮਨਪਸੰਦ ਕਲਾਕਾਰ ਚੁਣੋ</string>
++    <string name="quick_setup_artists_desc">ਹੋਮ ’ਤੇ ਆਪਣੀ ਪਸੰਦ ਦਾ ਮਿਕਸ ਬਣਾਉਣ ਲਈ ਮਨਪਸੰਦ ਕਲਾਕਾਰਾਂ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d ਕਲਾਕਾਰ ਚੁਣਿਆ ਗਿਆ</item>
++        <item quantity="other">%1$d ਕਲਾਕਾਰ ਚੁਣੇ ਗਏ</item>
++    </plurals>
++    <string name="quick_setup_search">ਕਲਾਕਾਰ ਖੋਜੋ</string>
++    <string name="quick_setup_remove">%1$s ਨੂੰ ਹਟਾਓ</string>
++    <string name="quick_setup_loading">ਕਲਾਕਾਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…</string>
++    <string name="quick_setup_empty">ਕੋਈ ਕਲਾਕਾਰ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਸੇ ਹੋਰ ਨਾਮ ਨਾਲ ਖੋਜੋ।</string>
++    <string name="quick_setup_error">ਕਲਾਕਾਰਾਂ ਦੀ ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਜਾਂ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਕਲਾਕਾਰ ਚੁਣੋ।</string>
++    <string name="quick_setup_offline">ਕਲਾਕਾਰ ਲੱਭਣ ਲਈ ਆਫ਼ਲਾਈਨ ਮੋਡ ਬੰਦ ਕਰੋ। ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਵੀ ਕਲਾਕਾਰ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
++    <string name="quick_setup_save_error">ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+ </resources>
+diff --git a/app/src/main/res/values-pl/metrolist_strings.xml b/app/src/main/res/values-pl/metrolist_strings.xml
+--- a/app/src/main/res/values-pl/metrolist_strings.xml
++++ b/app/src/main/res/values-pl/metrolist_strings.xml
+@@ -1253,4 +1253,30 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s jest gotowy do pobrania.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlista YouTube</string>
++    <string name="quick_setup">Szybka konfiguracja</string>
++    <string name="quick_setup_desc">Twoje imię w trybie Słuchaj Razem i ulubieni wykonawcy na stronie głównej</string>
++    <string name="quick_setup_name_title">Jak się do Ciebie zwracać?</string>
++    <string name="quick_setup_name_desc">Na stronie głównej powitamy Cię tym imieniem. Znajomi zobaczą je w pokojach Słuchaj Razem.</string>
++    <string name="quick_setup_account_title">Zabierz swoją muzykę ze sobą</string>
++    <string name="quick_setup_account_desc">Zaloguj się przez Google, aby zsynchronizować bibliotekę YouTube Music i zobaczyć swoje rekomendacje.</string>
++    <string name="quick_setup_sign_in">Kontynuuj z Google</string>
++    <string name="quick_setup_skip_sign_in">Pomiń i wybierz wykonawców</string>
++    <string name="quick_setup_open_home">Zacznij słuchać</string>
++    <string name="quick_setup_nickname">Twoje imię (opcjonalnie)</string>
++    <string name="quick_setup_skip">Pomiń konfigurację</string>
++    <string name="quick_setup_artists_title">Wybierz wykonawców</string>
++    <string name="quick_setup_artists_desc">Dotknij ulubionych wykonawców, aby dopasować miks na stronie głównej do swojego gustu.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Wybrano %1$d wykonawcę</item>
++        <item quantity="few">Wybrano %1$d wykonawców</item>
++        <item quantity="many">Wybrano %1$d wykonawców</item>
++        <item quantity="other">Wybrano %1$d wykonawcy</item>
++    </plurals>
++    <string name="quick_setup_search">Szukaj wykonawców</string>
++    <string name="quick_setup_remove">Usuń %1$s</string>
++    <string name="quick_setup_loading">Wyszukiwanie wykonawców…</string>
++    <string name="quick_setup_empty">Nie znaleziono wykonawców. Spróbuj innej nazwy.</string>
++    <string name="quick_setup_error">Nie udało się wczytać listy wykonawców. Sprawdź połączenie z internetem lub wybierz wykonawców później w ustawieniach.</string>
++    <string name="quick_setup_offline">Wyłącz tryb offline, aby znaleźć wykonawców. Możesz też dodać ich później w ustawieniach.</string>
++    <string name="quick_setup_save_error">Nie udało się zapisać zmian. Spróbuj ponownie.</string>
+ </resources>
+diff --git a/app/src/main/res/values-pt/metrolist_strings.xml b/app/src/main/res/values-pt/metrolist_strings.xml
+--- a/app/src/main/res/values-pt/metrolist_strings.xml
++++ b/app/src/main/res/values-pt/metrolist_strings.xml
+@@ -1245,4 +1245,29 @@
+     <string name="utaloom_update_available_message">O Utaloom Android %s está pronto para transferência.</string>
+ 
+     <string name="youtube_playlist_fallback">Lista de reprodução do YouTube</string>
++    <string name="quick_setup">Configuração rápida</string>
++    <string name="quick_setup_desc">O teu nome em Ouvir em Conjunto e os teus artistas favoritos no Início</string>
++    <string name="quick_setup_name_title">Como queres que te chamemos?</string>
++    <string name="quick_setup_name_desc">Vamos dar-te as boas-vindas no Início com este nome. Os teus amigos vão vê-lo nas salas de Ouvir em Conjunto.</string>
++    <string name="quick_setup_account_title">Leva a tua música contigo</string>
++    <string name="quick_setup_account_desc">Inicia sessão com o Google para sincronizares a tua biblioteca do YouTube Music e veres as tuas recomendações.</string>
++    <string name="quick_setup_sign_in">Continuar com o Google</string>
++    <string name="quick_setup_skip_sign_in">Saltar e escolher artistas</string>
++    <string name="quick_setup_open_home">Começar a ouvir</string>
++    <string name="quick_setup_nickname">O teu nome (opcional)</string>
++    <string name="quick_setup_skip">Saltar a configuração</string>
++    <string name="quick_setup_artists_title">Escolhe os teus artistas</string>
++    <string name="quick_setup_artists_desc">Toca nos teus favoritos para personalizares a mistura do Início.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista selecionado</item>
++        <item quantity="many">%1$d de artistas selecionados</item>
++        <item quantity="other">%1$d artistas selecionados</item>
++    </plurals>
++    <string name="quick_setup_search">Pesquisar artistas</string>
++    <string name="quick_setup_remove">Remover %1$s</string>
++    <string name="quick_setup_loading">A pesquisar artistas…</string>
++    <string name="quick_setup_empty">Não foram encontrados artistas. Experimenta outro nome.</string>
++    <string name="quick_setup_error">Não foi possível carregar os artistas. Verifica a ligação ou escolhe-os mais tarde nas Definições.</string>
++    <string name="quick_setup_offline">Desativa o modo offline para pesquisares artistas. Podes adicioná-los mais tarde nas Definições.</string>
++    <string name="quick_setup_save_error">Não foi possível guardar as alterações. Tenta novamente.</string>
+ </resources>
+diff --git a/app/src/main/res/values-pt-rBR/metrolist_strings.xml b/app/src/main/res/values-pt-rBR/metrolist_strings.xml
+--- a/app/src/main/res/values-pt-rBR/metrolist_strings.xml
++++ b/app/src/main/res/values-pt-rBR/metrolist_strings.xml
+@@ -1245,4 +1245,29 @@
+     <string name="utaloom_update_available_message">O Utaloom Android %s está pronto para download.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist do YouTube</string>
++    <string name="quick_setup">Configuração rápida</string>
++    <string name="quick_setup_desc">Seu nome em Ouvir juntos e seus artistas favoritos no Início</string>
++    <string name="quick_setup_name_title">Como você quer que a gente te chame?</string>
++    <string name="quick_setup_name_desc">Vamos usar esse nome para te dar as boas-vindas no Início. Seus amigos vão vê-lo nas salas de Ouvir juntos.</string>
++    <string name="quick_setup_account_title">Leve sua música com você</string>
++    <string name="quick_setup_account_desc">Faça login com o Google para sincronizar sua biblioteca do YouTube Music e ver suas recomendações.</string>
++    <string name="quick_setup_sign_in">Continuar com o Google</string>
++    <string name="quick_setup_skip_sign_in">Pular e escolher artistas</string>
++    <string name="quick_setup_open_home">Começar a ouvir</string>
++    <string name="quick_setup_nickname">Seu nome (opcional)</string>
++    <string name="quick_setup_skip">Pular configuração</string>
++    <string name="quick_setup_artists_title">Escolha seus artistas</string>
++    <string name="quick_setup_artists_desc">Toque nos seus favoritos para personalizar o mix do Início.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artista selecionado</item>
++        <item quantity="many">%1$d de artistas selecionados</item>
++        <item quantity="other">%1$d artistas selecionados</item>
++    </plurals>
++    <string name="quick_setup_search">Buscar artistas</string>
++    <string name="quick_setup_remove">Remover %1$s</string>
++    <string name="quick_setup_loading">Buscando artistas…</string>
++    <string name="quick_setup_empty">Nenhum artista encontrado. Tente outro nome.</string>
++    <string name="quick_setup_error">Não foi possível carregar os artistas. Verifique sua conexão ou escolha os artistas mais tarde nas Configurações.</string>
++    <string name="quick_setup_offline">Desative o modo offline para buscar artistas. Você pode adicioná-los mais tarde nas Configurações.</string>
++    <string name="quick_setup_save_error">Não foi possível salvar as alterações. Tente novamente.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ro/metrolist_strings.xml b/app/src/main/res/values-ro/metrolist_strings.xml
+--- a/app/src/main/res/values-ro/metrolist_strings.xml
++++ b/app/src/main/res/values-ro/metrolist_strings.xml
+@@ -1245,4 +1245,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s este gata de descărcat.</string>
+ 
+     <string name="youtube_playlist_fallback">Playlist YouTube</string>
++    <string name="quick_setup">Configurare rapidă</string>
++    <string name="quick_setup_desc">Numele tău în Ascultă împreună și artiștii tăi preferați pe pagina Acasă</string>
++    <string name="quick_setup_name_title">Cum vrei să îți spunem?</string>
++    <string name="quick_setup_name_desc">Te vom saluta cu acest nume pe pagina Acasă. Prietenii tăi îl vor vedea în camerele din Ascultă împreună.</string>
++    <string name="quick_setup_account_title">Ia muzica ta cu tine</string>
++    <string name="quick_setup_account_desc">Conectează-te cu Google pentru a sincroniza biblioteca YouTube Music și a vedea recomandările tale.</string>
++    <string name="quick_setup_sign_in">Continuă cu Google</string>
++    <string name="quick_setup_skip_sign_in">Sari peste pas și alege artiști</string>
++    <string name="quick_setup_open_home">Începe să asculți</string>
++    <string name="quick_setup_nickname">Numele tău (opțional)</string>
++    <string name="quick_setup_skip">Omite configurarea</string>
++    <string name="quick_setup_artists_title">Alege artiștii preferați</string>
++    <string name="quick_setup_artists_desc">Atinge artiștii preferați pentru a personaliza mixul de pe pagina Acasă.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artist selectat</item>
++        <item quantity="few">%1$d artiști selectați</item>
++        <item quantity="other">%1$d de artiști selectați</item>
++    </plurals>
++    <string name="quick_setup_search">Caută artiști</string>
++    <string name="quick_setup_remove">Elimină %1$s</string>
++    <string name="quick_setup_loading">Se caută artiști…</string>
++    <string name="quick_setup_empty">Nu s-au găsit artiști. Încearcă alt nume.</string>
++    <string name="quick_setup_error">Nu s-au putut încărca artiștii. Verifică conexiunea sau alege-i mai târziu din Setări.</string>
++    <string name="quick_setup_offline">Dezactivează modul offline pentru a căuta artiști. Îi poți adăuga mai târziu din Setări.</string>
++    <string name="quick_setup_save_error">Nu s-au putut salva modificările. Încearcă din nou.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ru/metrolist_strings.xml b/app/src/main/res/values-ru/metrolist_strings.xml
+--- a/app/src/main/res/values-ru/metrolist_strings.xml
++++ b/app/src/main/res/values-ru/metrolist_strings.xml
+@@ -1255,4 +1255,30 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s готов к загрузке.</string>
+ 
+     <string name="youtube_playlist_fallback">Плейлист YouTube</string>
++    <string name="quick_setup">Быстрая настройка</string>
++    <string name="quick_setup_desc">Ваше имя в Listen Together и любимые исполнители на главной</string>
++    <string name="quick_setup_name_title">Как к вам обращаться?</string>
++    <string name="quick_setup_name_desc">На главной мы будем приветствовать вас по имени. Друзья увидят это имя в комнатах Listen Together.</string>
++    <string name="quick_setup_account_title">Ваша музыка всегда с вами</string>
++    <string name="quick_setup_account_desc">Войдите через Google, чтобы синхронизировать фонотеку YouTube Music и увидеть свои рекомендации.</string>
++    <string name="quick_setup_sign_in">Продолжить с Google</string>
++    <string name="quick_setup_skip_sign_in">Пропустить и выбрать исполнителей</string>
++    <string name="quick_setup_open_home">Начать слушать</string>
++    <string name="quick_setup_nickname">Ваше имя (необязательно)</string>
++    <string name="quick_setup_skip">Пропустить настройку</string>
++    <string name="quick_setup_artists_title">Выберите исполнителей</string>
++    <string name="quick_setup_artists_desc">Нажмите на любимых исполнителей, чтобы настроить микс на главной.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Выбран %1$d исполнитель</item>
++        <item quantity="few">Выбрано %1$d исполнителя</item>
++        <item quantity="many">Выбрано %1$d исполнителей</item>
++        <item quantity="other">Выбрано %1$d исполнителя</item>
++    </plurals>
++    <string name="quick_setup_search">Поиск исполнителей</string>
++    <string name="quick_setup_remove">Убрать %1$s</string>
++    <string name="quick_setup_loading">Ищем исполнителей…</string>
++    <string name="quick_setup_empty">Исполнители не найдены. Попробуйте другое имя.</string>
++    <string name="quick_setup_error">Не удалось загрузить список исполнителей. Проверьте подключение к интернету или выберите исполнителей позже в настройках.</string>
++    <string name="quick_setup_offline">Для поиска исполнителей отключите офлайн-режим. Добавить их можно и позже в настройках.</string>
++    <string name="quick_setup_save_error">Не удалось сохранить изменения. Попробуйте ещё раз.</string>
+ </resources>
+diff --git a/app/src/main/res/values-sk/metrolist_strings.xml b/app/src/main/res/values-sk/metrolist_strings.xml
+--- a/app/src/main/res/values-sk/metrolist_strings.xml
++++ b/app/src/main/res/values-sk/metrolist_strings.xml
+@@ -1253,4 +1253,29 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je pripravený na stiahnutie.</string>
+ 
+     <string name="youtube_playlist_fallback">Zoznam skladieb YouTube</string>
++    <string name="quick_setup">Rýchle nastavenie</string>
++    <string name="quick_setup_desc">Vaše meno v režime Počúvajte spolu a obľúbení interpreti na domovskej obrazovke</string>
++    <string name="quick_setup_name_title">Ako vás máme oslovovať?</string>
++    <string name="quick_setup_name_desc">Týmto menom vás budeme zdraviť na domovskej obrazovke. Priatelia ho uvidia v miestnostiach na spoločné počúvanie.</string>
++    <string name="quick_setup_account_title">Vezmite si hudbu so sebou</string>
++    <string name="quick_setup_account_desc">Prihláste sa cez Google, aby ste synchronizovali knižnicu YouTube Music a videli svoje odporúčania.</string>
++    <string name="quick_setup_sign_in">Pokračovať cez Google</string>
++    <string name="quick_setup_skip_sign_in">Preskočiť a vybrať interpretov</string>
++    <string name="quick_setup_open_home">Začať počúvať</string>
++    <string name="quick_setup_nickname">Vaše meno (nepovinné)</string>
++    <string name="quick_setup_skip">Preskočiť nastavenie</string>
++    <string name="quick_setup_artists_title">Vyberte si interpretov</string>
++    <string name="quick_setup_artists_desc">Klepnutím na obľúbených interpretov si prispôsobíte mix na domovskej obrazovke.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Vybraný %1$d interpret</item>
++        <item quantity="few">Vybraní %1$d interpreti</item>
++        <item quantity="other">Vybraných %1$d interpretov</item>
++    </plurals>
++    <string name="quick_setup_search">Hľadať interpretov</string>
++    <string name="quick_setup_remove">Odstrániť %1$s</string>
++    <string name="quick_setup_loading">Hľadajú sa interpreti…</string>
++    <string name="quick_setup_empty">Nenašli sa žiadni interpreti. Skúste iné meno.</string>
++    <string name="quick_setup_error">Interpretov sa nepodarilo načítať. Skontrolujte pripojenie k internetu alebo si ich vyberte neskôr v nastaveniach.</string>
++    <string name="quick_setup_offline">Ak chcete vyhľadať interpretov, vypnite režim offline. Môžete ich pridať aj neskôr v nastaveniach.</string>
++    <string name="quick_setup_save_error">Zmeny sa nepodarilo uložiť. Skúste to znova.</string>
+ </resources>
+diff --git a/app/src/main/res/values-sl/metrolist_strings.xml b/app/src/main/res/values-sl/metrolist_strings.xml
+--- a/app/src/main/res/values-sl/metrolist_strings.xml
++++ b/app/src/main/res/values-sl/metrolist_strings.xml
+@@ -1406,4 +1406,30 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s je pripravljen za prenos.</string>
+ 
+     <string name="youtube_playlist_fallback">Predvajalni seznam YouTube</string>
++    <string name="quick_setup">Hitra nastavitev</string>
++    <string name="quick_setup_desc">Tvoje ime v sobah »Poslušaj skupaj« in priljubljeni izvajalci na domači strani</string>
++    <string name="quick_setup_name_title">Kako naj te kličemo?</string>
++    <string name="quick_setup_name_desc">S tem imenom te bomo pozdravili na domači strani. Prijatelji ga bodo videli v sobah »Poslušaj skupaj«.</string>
++    <string name="quick_setup_account_title">Vzemi svojo glasbo s seboj</string>
++    <string name="quick_setup_account_desc">Prijavi se z Google Računom, da sinhroniziraš knjižnico v YouTube Music in si ogledaš priporočila zase.</string>
++    <string name="quick_setup_sign_in">Nadaljuj z Google Računom</string>
++    <string name="quick_setup_skip_sign_in">Preskoči in izberi izvajalce</string>
++    <string name="quick_setup_open_home">Začni poslušati</string>
++    <string name="quick_setup_nickname">Tvoje ime (neobvezno)</string>
++    <string name="quick_setup_skip">Preskoči nastavitev</string>
++    <string name="quick_setup_artists_title">Izberi izvajalce</string>
++    <string name="quick_setup_artists_desc">Tapni priljubljene izvajalce in prilagodi glasbeni izbor na domači strani.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Izbran je %1$d izvajalec</item>
++        <item quantity="two">Izbrana sta %1$d izvajalca</item>
++        <item quantity="few">Izbrani so %1$d izvajalci</item>
++        <item quantity="other">Izbranih je %1$d izvajalcev</item>
++    </plurals>
++    <string name="quick_setup_search">Poišči izvajalce</string>
++    <string name="quick_setup_remove">Odstrani %1$s</string>
++    <string name="quick_setup_loading">Iskanje izvajalcev…</string>
++    <string name="quick_setup_empty">Ni zadetkov. Poskusi z drugim imenom.</string>
++    <string name="quick_setup_error">Izvajalcev ni bilo mogoče naložiti. Preveri povezavo ali jih izberi pozneje v nastavitvah.</string>
++    <string name="quick_setup_offline">Za iskanje izvajalcev izklopi način brez povezave. Dodaš jih lahko pozneje v nastavitvah.</string>
++    <string name="quick_setup_save_error">Sprememb ni bilo mogoče shraniti. Poskusi znova.</string>
+ </resources>
+diff --git a/app/src/main/res/values-sq/metrolist_strings.xml b/app/src/main/res/values-sq/metrolist_strings.xml
+--- a/app/src/main/res/values-sq/metrolist_strings.xml
++++ b/app/src/main/res/values-sq/metrolist_strings.xml
+@@ -1263,4 +1263,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s është gati për shkarkim.</string>
+ 
+     <string name="youtube_playlist_fallback">Listë luajtjeje YouTube</string>
++    <string name="quick_setup">Konfigurimi i shpejtë</string>
++    <string name="quick_setup_desc">Emri yt te «Dëgjo Bashkë» dhe artistët e tu të preferuar në faqen kryesore</string>
++    <string name="quick_setup_name_title">Si të të quajmë?</string>
++    <string name="quick_setup_name_desc">Do të të përshëndesim me këtë emër në faqen kryesore. Miqtë e tu do ta shohin në dhomat e «Dëgjo Bashkë».</string>
++    <string name="quick_setup_account_title">Merre muzikën tënde me vete</string>
++    <string name="quick_setup_account_desc">Identifikohu me Google për të sinkronizuar bibliotekën tënde në YouTube Music dhe për të parë rekomandimet për ty.</string>
++    <string name="quick_setup_sign_in">Vazhdo me Google</string>
++    <string name="quick_setup_skip_sign_in">Anashkalo dhe zgjidh artistët</string>
++    <string name="quick_setup_open_home">Fillo të dëgjosh</string>
++    <string name="quick_setup_nickname">Emri yt (opsional)</string>
++    <string name="quick_setup_skip">Anashkalo konfigurimin</string>
++    <string name="quick_setup_artists_title">Zgjidh artistët</string>
++    <string name="quick_setup_artists_desc">Prek artistët e tu të preferuar për të përshtatur miksin në faqen kryesore.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d artist i zgjedhur</item>
++        <item quantity="other">%1$d artistë të zgjedhur</item>
++    </plurals>
++    <string name="quick_setup_search">Kërko artistë</string>
++    <string name="quick_setup_remove">Hiq %1$s</string>
++    <string name="quick_setup_loading">Po kërkohen artistë…</string>
++    <string name="quick_setup_empty">Nuk u gjet asnjë artist. Provo një emër tjetër.</string>
++    <string name="quick_setup_error">Artistët nuk u ngarkuan dot. Kontrollo lidhjen ose zgjidhi më vonë te cilësimet.</string>
++    <string name="quick_setup_offline">Çaktivizo modalitetin jashtë linje për të gjetur artistë. Mund t’i shtosh më vonë te cilësimet.</string>
++    <string name="quick_setup_save_error">Ndryshimet nuk u ruajtën dot. Provo përsëri.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ta/metrolist_strings.xml b/app/src/main/res/values-ta/metrolist_strings.xml
+--- a/app/src/main/res/values-ta/metrolist_strings.xml
++++ b/app/src/main/res/values-ta/metrolist_strings.xml
+@@ -1233,4 +1233,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s பதிவிற்கத் தயார்.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube பாடல் பட்டியல்</string>
++    <string name="quick_setup">விரைவு அமைப்பு</string>
++    <string name="quick_setup_desc">‘ஒன்றாக கேளுங்கள்’ பகுதியில் உங்கள் பெயரும் முகப்பில் பிடித்த கலைஞர்களும்</string>
++    <string name="quick_setup_name_title">உங்களை என்ன பெயரில் அழைக்கலாம்?</string>
++    <string name="quick_setup_name_desc">முகப்பில் இந்தப் பெயரில் உங்களை வரவேற்போம். ‘ஒன்றாக கேளுங்கள்’ அறைகளில் நண்பர்களுக்கு இந்தப் பெயர் தெரியும்.</string>
++    <string name="quick_setup_account_title">உங்கள் பாடல்களை உடன் கொண்டு வாருங்கள்</string>
++    <string name="quick_setup_account_desc">உங்கள் YouTube Music லைப்ரரியை ஒத்திசைக்கவும் உங்களுக்கான பரிந்துரைகளைப் பார்க்கவும் Google மூலம் உள்நுழையுங்கள்.</string>
++    <string name="quick_setup_sign_in">Google மூலம் தொடரவும்</string>
++    <string name="quick_setup_skip_sign_in">உள்நுழையாமல் கலைஞர்களைத் தேர்வுசெய்யவும்</string>
++    <string name="quick_setup_open_home">கேட்கத் தொடங்கவும்</string>
++    <string name="quick_setup_nickname">உங்கள் பெயர் (விருப்பத்திற்குட்பட்டது)</string>
++    <string name="quick_setup_skip">அமைப்பைத் தவிர்க்கவும்</string>
++    <string name="quick_setup_artists_title">பிடித்த கலைஞர்களைத் தேர்வுசெய்யுங்கள்</string>
++    <string name="quick_setup_artists_desc">முகப்பில் உங்கள் விருப்பத்திற்கேற்ற மிக்ஸைப் பெற, பிடித்த கலைஞர்களைத் தட்டுங்கள்.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d கலைஞர் தேர்ந்தெடுக்கப்பட்டார்</item>
++        <item quantity="other">%1$d கலைஞர்கள் தேர்ந்தெடுக்கப்பட்டனர்</item>
++    </plurals>
++    <string name="quick_setup_search">கலைஞர்களைத் தேடவும்</string>
++    <string name="quick_setup_remove">%1$s ஐ அகற்றவும்</string>
++    <string name="quick_setup_loading">கலைஞர்களைத் தேடுகிறோம்…</string>
++    <string name="quick_setup_empty">கலைஞர்கள் யாரும் கிடைக்கவில்லை. வேறு பெயரில் தேடுங்கள்.</string>
++    <string name="quick_setup_error">கலைஞர்களின் பட்டியலை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபாருங்கள் அல்லது பிறகு அமைப்புகளில் கலைஞர்களைத் தேர்வுசெய்யுங்கள்.</string>
++    <string name="quick_setup_offline">கலைஞர்களைக் கண்டறிய ஆஃப்லைன் பயன்முறையை முடக்குங்கள். பிறகு அமைப்புகளிலும் கலைஞர்களைச் சேர்க்கலாம்.</string>
++    <string name="quick_setup_save_error">உங்கள் மாற்றங்களைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
+ </resources>
+diff --git a/app/src/main/res/values-te/metrolist_strings.xml b/app/src/main/res/values-te/metrolist_strings.xml
+--- a/app/src/main/res/values-te/metrolist_strings.xml
++++ b/app/src/main/res/values-te/metrolist_strings.xml
+@@ -1233,4 +1233,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s డౌన్‌లోడ్ చేయడానికి సిద్ధం.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube ప్లేలిస్ట్</string>
++    <string name="quick_setup">త్వరిత సెటప్</string>
++    <string name="quick_setup_desc">‘కలిసి వినండి’లో మీ పేరు, హోమ్‌లో మీకు ఇష్టమైన కళాకారులు</string>
++    <string name="quick_setup_name_title">మిమ్మల్ని ఏ పేరుతో పిలవాలి?</string>
++    <string name="quick_setup_name_desc">హోమ్‌లో ఈ పేరుతోనే మిమ్మల్ని పలకరిస్తాం. ‘కలిసి వినండి’ రూమ్‌లలో మీ స్నేహితులకు ఈ పేరు కనిపిస్తుంది.</string>
++    <string name="quick_setup_account_title">మీ పాటలను మీతో తీసుకురండి</string>
++    <string name="quick_setup_account_desc">మీ YouTube Music లైబ్రరీని సింక్ చేయడానికి, మీ కోసం సిఫార్సు చేసిన పాటలను చూడటానికి Googleతో సైన్ ఇన్ చేయండి.</string>
++    <string name="quick_setup_sign_in">Googleతో కొనసాగండి</string>
++    <string name="quick_setup_skip_sign_in">సైన్ ఇన్ చేయకుండా కళాకారులను ఎంచుకోండి</string>
++    <string name="quick_setup_open_home">వినడం ప్రారంభించండి</string>
++    <string name="quick_setup_nickname">మీ పేరు (ఐచ్ఛికం)</string>
++    <string name="quick_setup_skip">సెటప్‌ను దాటవేయండి</string>
++    <string name="quick_setup_artists_title">మీకు ఇష్టమైన కళాకారులను ఎంచుకోండి</string>
++    <string name="quick_setup_artists_desc">హోమ్‌లో మీ అభిరుచికి తగ్గ మిక్స్ కోసం ఇష్టమైన కళాకారులపై ట్యాప్ చేయండి.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d కళాకారుడిని ఎంచుకున్నారు</item>
++        <item quantity="other">%1$d మంది కళాకారులను ఎంచుకున్నారు</item>
++    </plurals>
++    <string name="quick_setup_search">కళాకారుల కోసం వెతకండి</string>
++    <string name="quick_setup_remove">%1$sని తీసివేయండి</string>
++    <string name="quick_setup_loading">కళాకారుల కోసం వెతుకుతున్నాం…</string>
++    <string name="quick_setup_empty">కళాకారులు ఎవరూ కనిపించలేదు. మరో పేరుతో వెతకండి.</string>
++    <string name="quick_setup_error">కళాకారుల జాబితాను లోడ్ చేయలేకపోయాం. మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి లేదా తర్వాత సెట్టింగ్‌లలో కళాకారులను ఎంచుకోండి.</string>
++    <string name="quick_setup_offline">కళాకారులను కనుగొనడానికి ఆఫ్‌లైన్ మోడ్‌ను ఆఫ్ చేయండి. తర్వాత సెట్టింగ్‌లలో కూడా కళాకారులను జోడించవచ్చు.</string>
++    <string name="quick_setup_save_error">మీ మార్పులను సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.</string>
+ </resources>
+diff --git a/app/src/main/res/values-th/metrolist_strings.xml b/app/src/main/res/values-th/metrolist_strings.xml
+--- a/app/src/main/res/values-th/metrolist_strings.xml
++++ b/app/src/main/res/values-th/metrolist_strings.xml
+@@ -1223,4 +1223,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s พร้อมดาวน์โหลดแล้ว</string>
+ 
+     <string name="youtube_playlist_fallback">เพลย์ลิสต์ YouTube</string>
++    <string name="quick_setup">ตั้งค่าอย่างรวดเร็ว</string>
++    <string name="quick_setup_desc">ชื่อของคุณในห้องฟังเพลงร่วมกันและศิลปินคนโปรดในหน้าแรก</string>
++    <string name="quick_setup_name_title">อยากให้เราเรียกคุณว่าอะไร</string>
++    <string name="quick_setup_name_desc">เราจะใช้ชื่อนี้ทักทายคุณในหน้าแรก เพื่อนๆ จะเห็นชื่อนี้ในห้องฟังเพลงร่วมกัน</string>
++    <string name="quick_setup_account_title">พาเพลงของคุณไปด้วย</string>
++    <string name="quick_setup_account_desc">ลงชื่อเข้าใช้ด้วย Google เพื่อซิงค์คลังเพลง YouTube Music และดูเพลงแนะนำสำหรับคุณ</string>
++    <string name="quick_setup_sign_in">ดำเนินการต่อด้วย Google</string>
++    <string name="quick_setup_skip_sign_in">ข้ามและเลือกศิลปิน</string>
++    <string name="quick_setup_open_home">เริ่มฟังเพลง</string>
++    <string name="quick_setup_nickname">ชื่อของคุณ (ไม่บังคับ)</string>
++    <string name="quick_setup_skip">ข้ามการตั้งค่า</string>
++    <string name="quick_setup_artists_title">เลือกศิลปินคนโปรด</string>
++    <string name="quick_setup_artists_desc">แตะศิลปินคนโปรดเพื่อปรับมิกซ์ในหน้าแรกให้ตรงใจคุณ</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">เลือกศิลปินแล้ว %1$d ราย</item>
++    </plurals>
++    <string name="quick_setup_search">ค้นหาศิลปิน</string>
++    <string name="quick_setup_remove">นำ %1$s ออก</string>
++    <string name="quick_setup_loading">กำลังค้นหาศิลปิน…</string>
++    <string name="quick_setup_empty">ไม่พบศิลปิน ลองใช้ชื่ออื่น</string>
++    <string name="quick_setup_error">โหลดรายชื่อศิลปินไม่ได้ ตรวจสอบการเชื่อมต่อหรือเลือกศิลปินภายหลังในการตั้งค่า</string>
++    <string name="quick_setup_offline">ปิดโหมดออฟไลน์เพื่อค้นหาศิลปิน คุณเพิ่มศิลปินภายหลังได้ในการตั้งค่า</string>
++    <string name="quick_setup_save_error">บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง</string>
+ </resources>
+diff --git a/app/src/main/res/values-tr/metrolist_strings.xml b/app/src/main/res/values-tr/metrolist_strings.xml
+--- a/app/src/main/res/values-tr/metrolist_strings.xml
++++ b/app/src/main/res/values-tr/metrolist_strings.xml
+@@ -1235,4 +1235,28 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s indirilmeye hazır.</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube oynatma listesi</string>
++    <string name="quick_setup">Hızlı kurulum</string>
++    <string name="quick_setup_desc">Birlikte Dinle’deki adın ve ana sayfadaki favori sanatçıların</string>
++    <string name="quick_setup_name_title">Sana nasıl hitap edelim?</string>
++    <string name="quick_setup_name_desc">Ana sayfada seni bu adla karşılayacağız. Arkadaşların da Birlikte Dinle odalarında bu adı görecek.</string>
++    <string name="quick_setup_account_title">Müziğini yanında getir</string>
++    <string name="quick_setup_account_desc">YouTube Music kitaplığını senkronize etmek ve sana özel önerileri görmek için Google hesabınla oturum aç.</string>
++    <string name="quick_setup_sign_in">Google ile devam et</string>
++    <string name="quick_setup_skip_sign_in">Oturum açmadan sanatçı seç</string>
++    <string name="quick_setup_open_home">Dinlemeye başla</string>
++    <string name="quick_setup_nickname">Adın (isteğe bağlı)</string>
++    <string name="quick_setup_skip">Kurulumu atla</string>
++    <string name="quick_setup_artists_title">Sanatçılarını seç</string>
++    <string name="quick_setup_artists_desc">Ana sayfadaki miksini zevkine göre şekillendirmek için favori sanatçılarına dokun.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">%1$d sanatçı seçildi</item>
++        <item quantity="other">%1$d sanatçı seçildi</item>
++    </plurals>
++    <string name="quick_setup_search">Sanatçı ara</string>
++    <string name="quick_setup_remove">%1$s adlı sanatçıyı kaldır</string>
++    <string name="quick_setup_loading">Sanatçılar aranıyor…</string>
++    <string name="quick_setup_empty">Sanatçı bulunamadı. Başka bir ad dene.</string>
++    <string name="quick_setup_error">Sanatçılar yüklenemedi. Bağlantını kontrol et veya sanatçıları daha sonra Ayarlar’dan seç.</string>
++    <string name="quick_setup_offline">Sanatçıları bulmak için çevrimdışı modu kapat. Sanatçıları daha sonra Ayarlar’dan ekleyebilirsin.</string>
++    <string name="quick_setup_save_error">Değişikliklerin kaydedilemedi. Tekrar dene.</string>
+ </resources>
+diff --git a/app/src/main/res/values-uk/metrolist_strings.xml b/app/src/main/res/values-uk/metrolist_strings.xml
+--- a/app/src/main/res/values-uk/metrolist_strings.xml
++++ b/app/src/main/res/values-uk/metrolist_strings.xml
+@@ -1253,4 +1253,30 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s готовий до завантаження.</string>
+ 
+     <string name="youtube_playlist_fallback">Плейлист YouTube</string>
++    <string name="quick_setup">Швидке налаштування</string>
++    <string name="quick_setup_desc">Ваше ім’я в режимі «Слухати разом» і улюблені виконавці на головній</string>
++    <string name="quick_setup_name_title">Як до вас звертатися?</string>
++    <string name="quick_setup_name_desc">На головній ми вітатимемо вас на ім’я. Друзі бачитимуть це ім’я в кімнатах «Слухати разом».</string>
++    <string name="quick_setup_account_title">Ваша музика завжди з вами</string>
++    <string name="quick_setup_account_desc">Увійдіть через Google, щоб синхронізувати фонотеку YouTube Music і переглянути свої рекомендації.</string>
++    <string name="quick_setup_sign_in">Продовжити з Google</string>
++    <string name="quick_setup_skip_sign_in">Пропустити й вибрати виконавців</string>
++    <string name="quick_setup_open_home">Почати слухати</string>
++    <string name="quick_setup_nickname">Ваше ім’я (необов’язково)</string>
++    <string name="quick_setup_skip">Пропустити налаштування</string>
++    <string name="quick_setup_artists_title">Виберіть виконавців</string>
++    <string name="quick_setup_artists_desc">Торкніться улюблених виконавців, щоб налаштувати мікс на головній.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="one">Вибрано %1$d виконавця</item>
++        <item quantity="few">Вибрано %1$d виконавців</item>
++        <item quantity="many">Вибрано %1$d виконавців</item>
++        <item quantity="other">Вибрано %1$d виконавця</item>
++    </plurals>
++    <string name="quick_setup_search">Пошук виконавців</string>
++    <string name="quick_setup_remove">Прибрати %1$s</string>
++    <string name="quick_setup_loading">Шукаємо виконавців…</string>
++    <string name="quick_setup_empty">Виконавців не знайдено. Спробуйте інше ім’я.</string>
++    <string name="quick_setup_error">Не вдалося завантажити список виконавців. Перевірте з’єднання з інтернетом або виберіть виконавців пізніше в налаштуваннях.</string>
++    <string name="quick_setup_offline">Щоб знайти виконавців, вимкніть офлайн-режим. Їх можна додати й пізніше в налаштуваннях.</string>
++    <string name="quick_setup_save_error">Не вдалося зберегти зміни. Спробуйте ще раз.</string>
+ </resources>
+diff --git a/app/src/main/res/values-vi/metrolist_strings.xml b/app/src/main/res/values-vi/metrolist_strings.xml
+--- a/app/src/main/res/values-vi/metrolist_strings.xml
++++ b/app/src/main/res/values-vi/metrolist_strings.xml
+@@ -1225,4 +1225,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s đã sẵn sàng để tải xuống.</string>
+ 
+     <string name="youtube_playlist_fallback">Danh sách phát YouTube</string>
++    <string name="quick_setup">Thiết lập nhanh</string>
++    <string name="quick_setup_desc">Tên của bạn trong phòng Nghe cùng nhau và nghệ sĩ yêu thích trên Trang chủ</string>
++    <string name="quick_setup_name_title">Bạn muốn được gọi là gì?</string>
++    <string name="quick_setup_name_desc">Chúng tôi sẽ dùng tên này để chào bạn trên Trang chủ. Bạn bè sẽ thấy tên này trong các phòng Nghe cùng nhau.</string>
++    <string name="quick_setup_account_title">Mang âm nhạc của bạn theo cùng</string>
++    <string name="quick_setup_account_desc">Đăng nhập bằng Google để đồng bộ hóa thư viện YouTube Music và xem các đề xuất dành cho bạn.</string>
++    <string name="quick_setup_sign_in">Tiếp tục bằng Google</string>
++    <string name="quick_setup_skip_sign_in">Bỏ qua và chọn nghệ sĩ</string>
++    <string name="quick_setup_open_home">Bắt đầu nghe nhạc</string>
++    <string name="quick_setup_nickname">Tên của bạn (không bắt buộc)</string>
++    <string name="quick_setup_skip">Bỏ qua thiết lập</string>
++    <string name="quick_setup_artists_title">Chọn nghệ sĩ bạn yêu thích</string>
++    <string name="quick_setup_artists_desc">Nhấn vào nghệ sĩ yêu thích để danh sách nhạc kết hợp trên Trang chủ hợp gu bạn hơn.</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">Đã chọn %1$d nghệ sĩ</item>
++    </plurals>
++    <string name="quick_setup_search">Tìm nghệ sĩ</string>
++    <string name="quick_setup_remove">Xóa %1$s</string>
++    <string name="quick_setup_loading">Đang tìm nghệ sĩ…</string>
++    <string name="quick_setup_empty">Không tìm thấy nghệ sĩ nào. Hãy thử tên khác.</string>
++    <string name="quick_setup_error">Không tải được danh sách nghệ sĩ. Hãy kiểm tra kết nối hoặc chọn nghệ sĩ sau trong phần Cài đặt.</string>
++    <string name="quick_setup_offline">Tắt chế độ ngoại tuyến để tìm nghệ sĩ. Bạn có thể thêm nghệ sĩ sau trong phần Cài đặt.</string>
++    <string name="quick_setup_save_error">Không lưu được thay đổi. Hãy thử lại.</string>
+ </resources>
+diff --git a/app/src/main/res/values-zh-rCN/metrolist_strings.xml b/app/src/main/res/values-zh-rCN/metrolist_strings.xml
+--- a/app/src/main/res/values-zh-rCN/metrolist_strings.xml
++++ b/app/src/main/res/values-zh-rCN/metrolist_strings.xml
+@@ -1223,4 +1223,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s 已可下载。</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube 播放列表</string>
++    <string name="quick_setup">快速设置</string>
++    <string name="quick_setup_desc">你在“一起听”中的昵称和首页上喜欢的艺人</string>
++    <string name="quick_setup_name_title">怎么称呼你？</string>
++    <string name="quick_setup_name_desc">我们会在首页用这个名字向你问好。好友也会在“一起听”房间里看到这个名字。</string>
++    <string name="quick_setup_account_title">把你的音乐带过来</string>
++    <string name="quick_setup_account_desc">使用 Google 账号登录，即可同步 YouTube Music 音乐库并查看为你推荐的内容。</string>
++    <string name="quick_setup_sign_in">使用 Google 账号继续</string>
++    <string name="quick_setup_skip_sign_in">跳过并选择艺人</string>
++    <string name="quick_setup_open_home">开始听歌</string>
++    <string name="quick_setup_nickname">你的名字（选填）</string>
++    <string name="quick_setup_skip">跳过设置</string>
++    <string name="quick_setup_artists_title">选择你喜欢的艺人</string>
++    <string name="quick_setup_artists_desc">点按你喜欢的艺人，让首页的混合歌单更合你的口味。</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">已选择 %1$d 位艺人</item>
++    </plurals>
++    <string name="quick_setup_search">搜索艺人</string>
++    <string name="quick_setup_remove">移除%1$s</string>
++    <string name="quick_setup_loading">正在查找艺人…</string>
++    <string name="quick_setup_empty">未找到艺人，请换个名字试试。</string>
++    <string name="quick_setup_error">无法加载艺人列表。请检查网络连接，或稍后在“设置”中选择艺人。</string>
++    <string name="quick_setup_offline">请关闭离线模式以查找艺人。你也可以稍后在“设置”中添加艺人。</string>
++    <string name="quick_setup_save_error">无法保存更改，请重试。</string>
+ </resources>
+diff --git a/app/src/main/res/values-zh-rTW/metrolist_strings.xml b/app/src/main/res/values-zh-rTW/metrolist_strings.xml
+--- a/app/src/main/res/values-zh-rTW/metrolist_strings.xml
++++ b/app/src/main/res/values-zh-rTW/metrolist_strings.xml
+@@ -1225,4 +1225,27 @@
+     <string name="utaloom_update_available_message">Utaloom Android %s 已可下載。</string>
+ 
+     <string name="youtube_playlist_fallback">YouTube 播放清單</string>
++    <string name="quick_setup">快速設定</string>
++    <string name="quick_setup_desc">你在「一起聆聽」中使用的暱稱和首頁上喜愛的藝人</string>
++    <string name="quick_setup_name_title">該怎麼稱呼你？</string>
++    <string name="quick_setup_name_desc">我們會在首頁用這個名字向你打招呼。好友也會在「一起聆聽」的房間裡看到這個名字。</string>
++    <string name="quick_setup_account_title">把你的音樂帶過來</string>
++    <string name="quick_setup_account_desc">使用 Google 帳戶登入，即可同步 YouTube Music 音樂庫並查看專屬推薦。</string>
++    <string name="quick_setup_sign_in">使用 Google 帳戶繼續</string>
++    <string name="quick_setup_skip_sign_in">略過並選擇藝人</string>
++    <string name="quick_setup_open_home">開始聽歌</string>
++    <string name="quick_setup_nickname">你的名字（選填）</string>
++    <string name="quick_setup_skip">略過設定</string>
++    <string name="quick_setup_artists_title">選擇你喜愛的藝人</string>
++    <string name="quick_setup_artists_desc">輕觸你喜愛的藝人，讓首頁的綜合歌單更符合你的喜好。</string>
++    <plurals name="quick_setup_selected">
++        <item quantity="other">已選取 %1$d 位藝人</item>
++    </plurals>
++    <string name="quick_setup_search">搜尋藝人</string>
++    <string name="quick_setup_remove">移除%1$s</string>
++    <string name="quick_setup_loading">正在搜尋藝人…</string>
++    <string name="quick_setup_empty">找不到藝人，請試試其他名字。</string>
++    <string name="quick_setup_error">無法載入藝人清單。請檢查網路連線，或稍後再到「設定」選擇藝人。</string>
++    <string name="quick_setup_offline">請關閉離線模式以搜尋藝人。你也可以稍後再到「設定」新增藝人。</string>
++    <string name="quick_setup_save_error">無法儲存變更，請再試一次。</string>
+ </resources>
