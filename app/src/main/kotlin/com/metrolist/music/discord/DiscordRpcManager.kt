@@ -2,6 +2,8 @@ package com.metrolist.music.discord
 
 import android.app.Activity
 import android.content.Context
+import com.metrolist.music.ui.screens.settings.integrations.clearDiscordWebSession
+import com.metrolist.music.ui.screens.settings.integrations.isDiscordTokenShape
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -122,7 +124,7 @@ object DiscordRpcManager {
     private fun createGateway(scope: CoroutineScope): DiscordGateway =
         DiscordGateway(
             appId = appId,
-            tokenProvider = { "Bearer ${accessToken ?: ""}" },
+            tokenProvider = { accessToken.orEmpty() },
             externalScope = scope,
         )
 
@@ -133,7 +135,6 @@ object DiscordRpcManager {
     }
 
     fun init(context: Context) {
-        if (com.metrolist.music.BuildConfig.DISCORD_APP_ID == 0L) return
         DiscordTokenStore.init(context.applicationContext)
         if (initialized && scope.isActive) {
             Timber.tag(TAG).i("init: already initialized and active, skipping")
@@ -158,6 +159,26 @@ object DiscordRpcManager {
                 Timber.tag(TAG).i("init: no persisted token, waiting for explicit authorize")
             }
         }
+    }
+
+    suspend fun loginWithToken(rawToken: String): Result<DiscordUser> = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        val token = rawToken.trim().removeSurrounding("\"")
+        if (!isDiscordTokenShape(token)) {
+            _lastError.value = "discord_error_invalid_token"
+            return@withContext Result.failure(IllegalArgumentException("Invalid Discord token format"))
+        }
+        val user = fetchCurrentUser(token) ?: run {
+            _lastError.value = "discord_error_invalid_token"
+            return@withContext Result.failure(IllegalStateException("Discord rejected the token"))
+        }
+        DiscordTokenStore.storeAccessToken(token)
+        accessToken = token
+        _accessTokenFlow.value = token
+        _currentUser.value = user
+        _authorized = true
+        _lastError.value = null
+        reconnectWithToken(token)
+        Result.success(user)
     }
 
     fun authorize(activity: Activity, onComplete: (Boolean) -> Unit) {
@@ -268,7 +289,9 @@ object DiscordRpcManager {
             conn.connectTimeout = 10_000
             conn.readTimeout = 10_000
             conn.requestMethod = "GET"
-            conn.setRequestProperty("Authorization", "Bearer $token")
+            conn.setRequestProperty("Authorization", token)
+            conn.setRequestProperty("User-Agent", DiscordSuperProperties.USER_AGENT)
+            conn.setRequestProperty("X-Super-Properties", DiscordSuperProperties.base64)
             conn.setRequestProperty("Accept", "application/json")
 
             val responseCode = conn.responseCode
@@ -305,6 +328,8 @@ object DiscordRpcManager {
         songId: String? = null,
         isPlaying: Boolean = true,
         status: PresenceStatus = PresenceStatus.Online,
+        detailsUrl: String? = null,
+        statusDisplayType: Int? = null,
     ) {
         if (!_ready) {
             Timber.tag(TAG).w("setActivity: skipping — not ready (name=%s)", activity.name)
@@ -342,6 +367,9 @@ object DiscordRpcManager {
             type = activityTypeToEnum(activity.activityType),
             details = activity.details,
             state = activity.state,
+            applicationId = appId,
+            detailsUrl = detailsUrl,
+            statusDisplayType = statusDisplayType,
             startMs = activity.startTimestamp.takeIf { it > 0L },
             endMs = activity.endTimestamp?.takeIf { it > 0L },
             buttons = buttons,
@@ -380,12 +408,11 @@ object DiscordRpcManager {
         val songIdAtLaunch = songId
 
         imageResolutionJob = scope.launch {
-            val tokenHeader = "Bearer $currentToken"
             val largeResolved = if (!largeImageUrl.isNullOrEmpty()) {
-                DiscordExternalAssets.resolve(largeImageUrl, appId, tokenHeader)
+                DiscordExternalAssets.resolve(largeImageUrl, appId, currentToken)
             } else null
             val smallResolved = if (!smallImageUrl.isNullOrEmpty()) {
-                DiscordExternalAssets.resolve(smallImageUrl, appId, tokenHeader)
+                DiscordExternalAssets.resolve(smallImageUrl, appId, currentToken)
             } else null
 
             if (largeResolved == null && smallResolved == null) {
@@ -406,6 +433,9 @@ object DiscordRpcManager {
                 type = activityTypeToEnum(activity.activityType),
                 details = activity.details,
                 state = activity.state,
+                applicationId = appId,
+                detailsUrl = detailsUrl,
+                statusDisplayType = statusDisplayType,
                 largeImage = largeResolved,
                 largeText = activity.largeText,
                 smallImage = smallResolved,
@@ -520,7 +550,7 @@ object DiscordRpcManager {
 
                     runCatching { gateway.close(4000, "reconnecting") }
                     gateway.connect()
-                    gateway.identify("Bearer ${accessToken ?: token}")
+                    gateway.identify(accessToken ?: token)
                 } catch (e: Throwable) {
                     Timber.tag(TAG).e(e, "reconnectWithToken: connect/identify failed")
                     _lastError.value = "discord_error_loopback_timeout"
@@ -534,7 +564,7 @@ object DiscordRpcManager {
         val refreshToken = DiscordTokenStore.getRefreshToken()
         if (refreshToken.isNullOrEmpty()) {
             Timber.tag(TAG).w("refreshAndReconnect: no refresh token available, logging out")
-            _lastError.value = "discord_error_token_refresh_failed"
+            _lastError.value = "discord_error_invalid_token"
             logout()
             return
         }
@@ -602,6 +632,7 @@ object DiscordRpcManager {
         _accessTokenFlow.value = null
         _currentUser.value = null
         DiscordTokenStore.clear()
+        clearDiscordWebSession()
         DiscordSuperProperties.reset()
         _lastError.value = null
         lastActivity = null
@@ -679,5 +710,8 @@ object DiscordRpcManager {
 }
 
 private object BuildConfigProvider {
-    val appId: String = com.metrolist.music.BuildConfig.DISCORD_APP_ID.toString()
+    val appId: String = com.metrolist.music.BuildConfig.DISCORD_APP_ID
+        .takeIf { it > 0L }
+        ?.toString()
+        ?: DiscordDefaults.DEFAULT_APP_ID
 }

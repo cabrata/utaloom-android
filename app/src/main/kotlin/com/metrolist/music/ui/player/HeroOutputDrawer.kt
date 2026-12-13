@@ -100,6 +100,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.music.LocalPlayerConnection
 import com.metrolist.music.R
 import com.metrolist.music.playback.PlayerConnection
+import com.metrolist.music.playback.audio.bitperfect.isUsbAudioDevice
 import com.metrolist.music.ui.component.AudioOutputExtraRows
 import com.metrolist.music.ui.glass.LocalAppBackdrop
 import com.metrolist.music.ui.glass.backdrop.Backdrop
@@ -250,14 +251,21 @@ private fun AudioOutputDeviceRows(playerConnection: PlayerConnection) {
     val context = LocalContext.current
     val devices by playerConnection.audioOutputDevices.collectAsStateWithLifecycle()
     val selectedId by playerConnection.selectedAudioDeviceId.collectAsStateWithLifecycle()
+    val bitPerfect by playerConnection.bitPerfectStatus.collectAsStateWithLifecycle()
     val isCasting by playerConnection.service.castConnectionHandler?.isCasting?.collectAsStateWithLifecycle()
         ?: remember { mutableStateOf(false) }
     val activeId = if (isCasting) null else activeOutputDevice(context, devices, selectedId)?.id
     devices.forEach { device ->
         val active = device.id == activeId
+        val subtitle = when {
+            active && bitPerfect.active && isUsbAudioDevice(device) ->
+                "Bit-perfect · ${bitPerfect.outputBits}-bit · ${rateText(bitPerfect.sampleRateHz)}"
+            active -> stringResource(R.string.audio_output_playing)
+            else -> null
+        }
         OutputRow(
             title = outputDeviceName(device, context),
-            subtitle = if (active) stringResource(R.string.audio_output_playing) else null,
+            subtitle = subtitle,
             iconRes = outputDeviceIcon(device, context),
             active = active,
             onClick = { playerConnection.selectAudioDevice(device.id) },
@@ -306,10 +314,12 @@ private fun OutputVolumeRow(playerConnection: PlayerConnection, glass: Boolean) 
 @Composable
 private fun AudioPipelineRow(playerConnection: PlayerConnection, onClick: () -> Unit) {
     val pipelines by playerConnection.service.audioPipeline.collectAsStateWithLifecycle()
+    val bitPerfect by playerConnection.bitPerfectStatus.collectAsStateWithLifecycle()
     val track = pipelines[playerConnection.player]?.track
     OutputRow(
         title = stringResource(R.string.audio_pipeline),
         subtitle = when {
+            bitPerfect.active -> "Bit-perfect · ${bitPerfect.outputBits}-bit · ${rateText(bitPerfect.sampleRateHz)}"
             track == null -> stringResource(R.string.audio_pipeline_subtitle)
             track.offload -> "${stringResource(R.string.pipeline_offload)} · ${rateText(track.sampleRate)}"
             else -> "${encodingText(track.encoding)} · ${rateText(track.sampleRate)}"

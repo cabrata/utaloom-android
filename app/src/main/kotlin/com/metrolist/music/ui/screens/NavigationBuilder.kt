@@ -65,6 +65,7 @@ import com.metrolist.music.ui.screens.settings.SpotifyLoginScreen
 import com.metrolist.music.ui.screens.settings.StorageSettings
 import com.metrolist.music.ui.screens.settings.ThemeScreen
 import com.metrolist.music.ui.screens.settings.UpdaterScreen
+import com.metrolist.music.ui.screens.settings.integrations.DiscordLoginScreen
 import com.metrolist.music.ui.screens.settings.integrations.DiscordSettings
 import com.metrolist.music.ui.screens.settings.integrations.IntegrationScreen
 import com.metrolist.music.ui.screens.settings.integrations.LastFMSettings
@@ -429,6 +430,10 @@ fun NavGraphBuilder.navigationBuilder(
 
     composable("settings/integrations/discord") {
         DiscordSettings(navController)
+    }
+
+    composable("settings/integrations/discord_login") {
+        DiscordLoginScreen(navController)
     }
 
     composable("settings/integrations/lastfm") {

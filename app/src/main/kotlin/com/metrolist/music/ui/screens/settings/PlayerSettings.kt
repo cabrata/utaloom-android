@@ -5,6 +5,7 @@
 
 package com.metrolist.music.ui.screens.settings
 
+import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -32,14 +33,19 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.metrolist.music.BuildConfig
 import com.metrolist.music.LocalPlayerAwareWindowInsets
+import com.metrolist.music.LocalPlayerConnection
 import com.metrolist.music.R
 import com.metrolist.music.constants.AudioNormalizationKey
 import com.metrolist.music.constants.AudioOffload
 import com.metrolist.music.constants.AudioTrackPlaybackParamsKey
 import com.metrolist.music.constants.AutoDownloadOnLikeKey
+import com.metrolist.music.constants.AutomixEnabledKey
+import com.metrolist.music.constants.AutomixStyle
+import com.metrolist.music.constants.AutomixStyleKey
 import com.metrolist.music.constants.CrossfadeDurationKey
 import com.metrolist.music.constants.CrossfadeEnabledKey
 import com.metrolist.music.constants.CrossfadeGaplessKey
@@ -66,7 +72,12 @@ import com.metrolist.music.constants.SimilarContent
 import com.metrolist.music.constants.SkipSilenceInstantKey
 import com.metrolist.music.constants.SkipSilenceKey
 import com.metrolist.music.constants.StopMusicOnTaskClearKey
+import com.metrolist.music.constants.UsbDacBitPerfectKey
+import com.metrolist.music.constants.UsbDacFloatOutputKey
 import com.metrolist.music.constants.VarispeedKey
+import com.metrolist.music.playback.audio.bitperfect.BitPerfectStatus
+import com.metrolist.music.playback.audio.bitperfect.isUsbAudioDevice
+import com.metrolist.music.ui.player.rateText
 import com.metrolist.music.ui.component.DefaultDialog
 import com.metrolist.music.ui.component.EnumDialog
 import com.metrolist.music.ui.component.IconButton
@@ -107,6 +118,30 @@ fun PlayerSettings(
         CrossfadeGaplessKey,
         defaultValue = true
     )
+    val (automixEnabled, onAutomixEnabledChange) = rememberPreference(
+        AutomixEnabledKey,
+        defaultValue = false
+    )
+    val (automixStyle, onAutomixStyleChange) = rememberEnumPreference(
+        AutomixStyleKey,
+        defaultValue = AutomixStyle.BEAT_MATCH
+    )
+    val (usbDacBitPerfect, onUsbDacBitPerfectChange) = rememberPreference(
+        UsbDacBitPerfectKey,
+        defaultValue = false
+    )
+    val (usbDacFloatOutput, onUsbDacFloatOutputChange) = rememberPreference(
+        UsbDacFloatOutputKey,
+        defaultValue = false
+    )
+    val playerConnection = LocalPlayerConnection.current
+    val bitPerfectStatus by playerConnection?.bitPerfectStatus?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(BitPerfectStatus()) }
+    val outputDevices by playerConnection?.audioOutputDevices?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(emptyList()) }
+    val attachedUsbDac = remember(outputDevices) { outputDevices.firstOrNull(::isUsbAudioDevice) }
+    val apiSupportsBitPerfect = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+    val offloadBlocked = crossfadeEnabled || automixEnabled || usbDacBitPerfect
     val (persistentQueue, onPersistentQueueChange) = rememberPreference(
         PersistentQueueKey,
         defaultValue = true
@@ -223,6 +258,29 @@ fun PlayerSettings(
     var showLoudnessLevelDialog by remember {
         mutableStateOf(false)
     }
+    var showAutomixStyleDialog by remember {
+        mutableStateOf(false)
+    }
+
+    if (showAutomixStyleDialog) {
+        EnumDialog(
+            onDismiss = { showAutomixStyleDialog = false },
+            onSelect = {
+                onAutomixStyleChange(it)
+                showAutomixStyleDialog = false
+            },
+            title = stringResource(R.string.automix_style),
+            current = automixStyle,
+            values = AutomixStyle.entries,
+            valueText = { style ->
+                when (style) {
+                    AutomixStyle.SMOOTH -> stringResource(R.string.automix_style_smooth)
+                    AutomixStyle.BEAT_MATCH -> stringResource(R.string.automix_style_beat_match)
+                    AutomixStyle.BASS_SWAP -> stringResource(R.string.automix_style_bass_swap)
+                }
+            }
+        )
+    }
 
     if (showLoudnessLevelDialog) {
         EnumDialog(
@@ -304,6 +362,36 @@ fun PlayerSettings(
                     ))
                 }
                 add(Material3SettingsItem(
+                    icon = painterResource(R.drawable.discover_tune),
+                    title = { Text(stringResource(R.string.automix)) },
+                    targetKey = R.string.automix,
+                    description = { Text(stringResource(R.string.automix_desc)) },
+                    trailingContent = {
+                        SettingsSwitch(
+                            checked = automixEnabled,
+                            onCheckedChange = onAutomixEnabledChange,
+                        )
+                    },
+                    onClick = { onAutomixEnabledChange(!automixEnabled) }
+                ))
+                if (automixEnabled) {
+                    add(Material3SettingsItem(
+                        icon = painterResource(R.drawable.tune),
+                        title = { Text(stringResource(R.string.automix_style)) },
+                        targetKey = R.string.automix_style,
+                        description = {
+                            Text(
+                                when (automixStyle) {
+                                    AutomixStyle.SMOOTH -> stringResource(R.string.automix_style_smooth)
+                                    AutomixStyle.BEAT_MATCH -> stringResource(R.string.automix_style_beat_match)
+                                    AutomixStyle.BASS_SWAP -> stringResource(R.string.automix_style_bass_swap)
+                                }
+                            )
+                        },
+                        onClick = { showAutomixStyleDialog = true }
+                    ))
+                }
+                add(Material3SettingsItem(
                     icon = painterResource(R.drawable.history),
                     title = { Text(stringResource(R.string.history_duration)) },
                     targetKey = R.string.history_duration,
@@ -374,18 +462,66 @@ fun PlayerSettings(
                     targetKey = R.string.audio_offload,
                     description = {
                         Text(
-                            if (crossfadeEnabled) stringResource(R.string.audio_offload_disabled_by_crossfade)
+                            if (offloadBlocked) stringResource(R.string.audio_offload_disabled_by_playback_mode)
                             else stringResource(R.string.audio_offload_description)
                         )
                     },
                     trailingContent = {
                         SettingsSwitch(
-                            checked = if (crossfadeEnabled) false else audioOffload,
+                            checked = if (offloadBlocked) false else audioOffload,
                             onCheckedChange = onAudioOffloadChange,
-                            enabled = !crossfadeEnabled,
+                            enabled = !offloadBlocked,
                         )
                     },
-                    onClick = { if (!crossfadeEnabled) onAudioOffloadChange(!audioOffload) }
+                    onClick = { if (!offloadBlocked) onAudioOffloadChange(!audioOffload) }
+                ))
+                add(Material3SettingsItem(
+                    icon = painterResource(R.drawable.quality_lossless),
+                    title = { Text(stringResource(R.string.usb_dac_bit_perfect)) },
+                    targetKey = R.string.usb_dac_bit_perfect,
+                    description = {
+                        val statusLine = when {
+                            !apiSupportsBitPerfect -> stringResource(R.string.usb_dac_requires_android_14)
+                            bitPerfectStatus.active -> stringResource(
+                                R.string.usb_dac_active_format,
+                                bitPerfectStatus.deviceName ?: "USB DAC",
+                                bitPerfectStatus.outputBits,
+                                rateText(bitPerfectStatus.sampleRateHz),
+                            )
+                            bitPerfectStatus.fallbackReason != null -> stringResource(
+                                R.string.usb_dac_fallback_reason,
+                                bitPerfectStatus.fallbackReason!!,
+                            )
+                            attachedUsbDac != null -> stringResource(
+                                R.string.usb_dac_connected_ready,
+                                attachedUsbDac.productName?.toString().orEmpty().ifBlank { "USB DAC" },
+                            )
+                            else -> stringResource(R.string.usb_dac_no_device)
+                        }
+                        Text("${stringResource(R.string.usb_dac_bit_perfect_desc)}\n$statusLine")
+                    },
+                    trailingContent = {
+                        SettingsSwitch(
+                            checked = apiSupportsBitPerfect && usbDacBitPerfect,
+                            onCheckedChange = onUsbDacBitPerfectChange,
+                            enabled = apiSupportsBitPerfect,
+                        )
+                    },
+                    enabled = apiSupportsBitPerfect,
+                    onClick = { if (apiSupportsBitPerfect) onUsbDacBitPerfectChange(!usbDacBitPerfect) }
+                ))
+                add(Material3SettingsItem(
+                    icon = painterResource(R.drawable.headphones),
+                    title = { Text(stringResource(R.string.usb_dac_float_output)) },
+                    targetKey = R.string.usb_dac_float_output,
+                    description = { Text(stringResource(R.string.usb_dac_float_output_desc)) },
+                    trailingContent = {
+                        SettingsSwitch(
+                            checked = usbDacFloatOutput,
+                            onCheckedChange = onUsbDacFloatOutputChange,
+                        )
+                    },
+                    onClick = { onUsbDacFloatOutputChange(!usbDacFloatOutput) }
                 ))
                 add(Material3SettingsItem(
                     icon = painterResource(R.drawable.graphic_eq),

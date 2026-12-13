@@ -164,6 +164,17 @@ val PreventDuplicateTracksInQueueKey = booleanPreferencesKey("preventDuplicateTr
 val CrossfadeEnabledKey = booleanPreferencesKey("crossfadeEnabled")
 val CrossfadeDurationKey = floatPreferencesKey("crossfadeDurationFloat")
 val CrossfadeGaplessKey = booleanPreferencesKey("crossfadeGapless")
+val AutomixEnabledKey = booleanPreferencesKey("automixEnabled")
+val AutomixStyleKey = stringPreferencesKey("automixStyle")
+
+enum class AutomixStyle {
+    SMOOTH,
+    BEAT_MATCH,
+    BASS_SWAP,
+}
+
+val UsbDacBitPerfectKey = booleanPreferencesKey("usbDacBitPerfect")
+val UsbDacFloatOutputKey = booleanPreferencesKey("usbDacFloatOutput")
 
 val MaxImageCacheSizeKey = intPreferencesKey("maxImageCacheSize")
 val MaxSongCacheSizeKey = intPreferencesKey("maxSongCacheSize")
@@ -193,6 +204,8 @@ val DiscordButton2EnabledKey = booleanPreferencesKey("discordButton2Enabled")
 val DiscordButton2LabelKey = stringPreferencesKey("discordButton2Label")
 val DiscordButton2UrlKey = stringPreferencesKey("discordButton2Url")
 val DiscordUserStatusKey = stringPreferencesKey("discordUserStatus")
+val DiscordShowAudioQualityKey = booleanPreferencesKey("discordShowAudioQuality")
+val DiscordUseDetailsKey = booleanPreferencesKey("discordUseDetails")
 
 // Google Cast
 val EnableGoogleCastKey = booleanPreferencesKey("enableGoogleCast")

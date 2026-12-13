@@ -1,6 +1,5 @@
 package com.metrolist.music.ui.screens.settings.integrations
 
-import android.app.Activity
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -78,7 +77,6 @@ import coil3.compose.AsyncImage
 import com.metrolist.music.LocalPlayerAwareWindowInsets
 import com.metrolist.music.LocalPlayerConnection
 import com.metrolist.music.R
-import com.metrolist.music.BuildConfig
 import com.metrolist.music.constants.DiscordActivityNameKey
 import com.metrolist.music.constants.DiscordActivityTypeKey
 import com.metrolist.music.constants.DiscordAdvancedModeKey
@@ -92,7 +90,9 @@ import com.metrolist.music.constants.DiscordButton2UrlKey
 import com.metrolist.music.constants.DiscordDetailsTemplateKey
 import com.metrolist.music.constants.DiscordInfoDismissedKey
 import com.metrolist.music.constants.DiscordNameKey
+import com.metrolist.music.constants.DiscordShowAudioQualityKey
 import com.metrolist.music.constants.DiscordStateTemplateKey
+import com.metrolist.music.constants.DiscordUseDetailsKey
 import com.metrolist.music.constants.DiscordUserStatusKey
 import com.metrolist.music.constants.DiscordUsernameKey
 import com.metrolist.music.constants.EnableDiscordRPCKey
@@ -100,6 +100,8 @@ import com.metrolist.music.db.entities.Song
 import com.metrolist.music.discord.DiscordDefaults
 import com.metrolist.music.discord.DiscordRpcManager
 import com.metrolist.music.discord.DiscordTemplateRenderer
+import com.metrolist.music.discord.discordAudioQualityLine
+import com.metrolist.music.ui.player.rememberPipelineQuality
 import com.metrolist.music.ui.component.EnumDialog
 import com.metrolist.music.ui.component.DefaultDialog
 import com.metrolist.music.ui.component.IconButton
@@ -122,20 +124,6 @@ import timber.log.Timber
 fun DiscordSettings(
     navController: NavController,
 ) {
-    if (BuildConfig.DISCORD_APP_ID == 0L) {
-        Column(Modifier.fillMaxSize()) {
-            TopAppBar(
-                title = { Text(stringResource(R.string.discord_integration)) },
-                navigationIcon = {
-                    IconButton(onClick = navController::navigateUp, onLongClick = navController::backToMain) {
-                        Icon(painterResource(R.drawable.arrow_back), contentDescription = stringResource(R.string.cd_back))
-                    }
-                },
-            )
-            Text(stringResource(R.string.utaloom_discord_unavailable), modifier = Modifier.padding(16.dp))
-        }
-        return
-    }
     val playerConnection = LocalPlayerConnection.current ?: return
     val song by playerConnection.currentSong.collectAsStateWithLifecycle(null)
     val playbackState by playerConnection.playbackState.collectAsStateWithLifecycle()
@@ -154,6 +142,8 @@ fun DiscordSettings(
 
     val (discordRPC, onDiscordRPCChange) = rememberPreference(EnableDiscordRPCKey, true)
     val (advancedMode, onAdvancedModeChange) = rememberPreference(DiscordAdvancedModeKey, false)
+    val (showAudioQuality, onShowAudioQualityChange) = rememberPreference(DiscordShowAudioQualityKey, true)
+    val (useDetailsInStatus, onUseDetailsInStatusChange) = rememberPreference(DiscordUseDetailsKey, false)
 
     val (activityType, onActivityTypeChange) = rememberPreference(DiscordActivityTypeKey, DiscordDefaults.ACTIVITY_TYPE)
     val (activityName, onActivityNameChange) = rememberPreference(DiscordActivityNameKey, DiscordDefaults.ACTIVITY_NAME)
@@ -176,6 +166,7 @@ fun DiscordSettings(
     var showBtn2LabelDialog by remember { mutableStateOf(false) }
     var showBtn2UrlDialog by remember { mutableStateOf(false) }
     var showUserStatusDialog by remember { mutableStateOf(false) }
+    var showTokenDialog by remember { mutableStateOf(false) }
 
     val fetchedUser by DiscordRpcManager.currentUser.collectAsState()
     val accessToken by DiscordRpcManager.accessTokenFlow.collectAsState()
@@ -204,6 +195,7 @@ fun DiscordSettings(
             "discord_error_no_browser" -> R.string.discord_error_no_browser
             "discord_error_token_refresh_failed" -> R.string.discord_error_token_refresh_failed
             "discord_error_invalid_scope" -> R.string.discord_error_invalid_scope
+            "discord_error_invalid_token" -> R.string.discord_error_invalid_token
             else -> R.string.discord_error_banner_title
         }
         stringResource(resId)
@@ -463,34 +455,15 @@ fun DiscordSettings(
                     if (!isBusy) {
                         OutlinedButton(
                             onClick = {
-                                isBusy = true
-                                val activity = findActivity(context)
-                                if (activity == null) {
-                                    isBusy = false
-                                    Timber.w("DiscordSettings: cannot start authorize without Activity context")
-                                } else {
-                                    DiscordRpcManager.authorize(activity) { success ->
-                                        isBusy = false
-                                        if (success) {
-                                            coroutineScope.launch(Dispatchers.IO) {
-                                                val token = DiscordRpcManager.getAccessToken()
-                                                if (token != null) {
-                                                    val user = DiscordRpcManager.fetchCurrentUser(token)
-                                                    if (user != null) {
-                                                        withContext(Dispatchers.Main) {
-                                                            discordUsername = user.username
-                                                            discordName = user.name
-                                                            discordAvatar = user.avatar ?: ""
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                                navController.navigate("settings/integrations/discord_login")
                             },
                         ) {
                             Text(stringResource(R.string.action_login))
+                        }
+                        OutlinedButton(
+                            onClick = { showTokenDialog = true },
+                        ) {
+                            Text(stringResource(R.string.discord_login_with_token))
                         }
                     }
                 }
@@ -559,6 +532,68 @@ fun DiscordSettings(
                         onClick = {
                             if (isLoggedIn) {
                                 onAdvancedModeChange(!advancedMode)
+                                onPrefChanged()
+                            }
+                        },
+                    ),
+                    Material3SettingsItem(
+                        title = { Text(stringResource(R.string.discord_show_audio_quality)) },
+                        targetKey = R.string.discord_show_audio_quality,
+                        description = { Text(stringResource(R.string.discord_show_audio_quality_desc)) },
+                        trailingContent = {
+                            Switch(
+                                checked = showAudioQuality,
+                                onCheckedChange = {
+                                    onShowAudioQualityChange(it)
+                                    onPrefChanged()
+                                },
+                                enabled = isLoggedIn,
+                                thumbContent = {
+                                    Icon(
+                                        painter = painterResource(
+                                            id = if (showAudioQuality) R.drawable.check else R.drawable.close
+                                        ),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                                    )
+                                },
+                            )
+                        },
+                        enabled = isLoggedIn,
+                        onClick = {
+                            if (isLoggedIn) {
+                                onShowAudioQualityChange(!showAudioQuality)
+                                onPrefChanged()
+                            }
+                        },
+                    ),
+                    Material3SettingsItem(
+                        title = { Text(stringResource(R.string.discord_use_details)) },
+                        targetKey = R.string.discord_use_details,
+                        description = { Text(stringResource(R.string.discord_use_details_desc)) },
+                        trailingContent = {
+                            Switch(
+                                checked = useDetailsInStatus,
+                                onCheckedChange = {
+                                    onUseDetailsInStatusChange(it)
+                                    onPrefChanged()
+                                },
+                                enabled = isLoggedIn,
+                                thumbContent = {
+                                    Icon(
+                                        painter = painterResource(
+                                            id = if (useDetailsInStatus) R.drawable.check else R.drawable.close
+                                        ),
+                                        contentDescription = null,
+                                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                                    )
+                                },
+                            )
+                        },
+                        enabled = isLoggedIn,
+                        onClick = {
+                            if (isLoggedIn) {
+                                onUseDetailsInStatusChange(!useDetailsInStatus)
                                 onPrefChanged()
                             }
                         },
@@ -641,14 +676,14 @@ fun DiscordSettings(
                             if (btn1Enabled) {
                                 add(
                                     Material3SettingsItem(
-                                        title = { Text("${stringResource(R.string.discord_button_1)} — ${stringResource(R.string.discord_button_label)}") },
+                                        title = { Text("${stringResource(R.string.discord_button_1)}: ${stringResource(R.string.discord_button_label)}") },
                                         description = { Text(btn1Label) },
                                         onClick = { showBtn1LabelDialog = true },
                                     ),
                                 )
                                 add(
                                     Material3SettingsItem(
-                                        title = { Text("${stringResource(R.string.discord_button_1)} — ${stringResource(R.string.discord_button_url)}") },
+                                        title = { Text("${stringResource(R.string.discord_button_1)}: ${stringResource(R.string.discord_button_url)}") },
                                         description = { Text(btn1Url) },
                                         onClick = { showBtn1UrlDialog = true },
                                     ),
@@ -684,14 +719,14 @@ fun DiscordSettings(
                             if (btn2Enabled) {
                                 add(
                                     Material3SettingsItem(
-                                        title = { Text("${stringResource(R.string.discord_button_2)} — ${stringResource(R.string.discord_button_label)}") },
+                                        title = { Text("${stringResource(R.string.discord_button_2)}: ${stringResource(R.string.discord_button_label)}") },
                                         description = { Text(btn2Label) },
                                         onClick = { showBtn2LabelDialog = true },
                                     ),
                                 )
                                 add(
                                     Material3SettingsItem(
-                                        title = { Text("${stringResource(R.string.discord_button_2)} — ${stringResource(R.string.discord_button_url)}") },
+                                        title = { Text("${stringResource(R.string.discord_button_2)}: ${stringResource(R.string.discord_button_url)}") },
                                         description = { Text(btn2Url) },
                                         onClick = { showBtn2UrlDialog = true },
                                     ),
@@ -728,6 +763,15 @@ fun DiscordSettings(
             modifier = Modifier.padding(bottom = 8.dp, top = 8.dp),
         )
 
+        val previewQualityInfo = rememberPipelineQuality(playerConnection)?.first
+        val previewPipeline by playerConnection.service.audioPipeline.collectAsStateWithLifecycle()
+        val previewChannels = previewPipeline[playerConnection.player]?.inputFormat?.channelCount
+        val previewQualityLine = if (showAudioQuality) {
+            discordAudioQualityLine(previewQualityInfo, previewChannels)
+        } else {
+            null
+        }
+
         RichPresence(
             song = song,
             currentPlaybackTimeMillis = position,
@@ -741,6 +785,7 @@ fun DiscordSettings(
             btn2Label = btn2Label,
             btn2Url = btn2Url,
             btn2Enabled = btn2Enabled,
+            audioQualityLine = previewQualityLine,
         )
 
         Spacer(Modifier.height(24.dp))
@@ -818,7 +863,7 @@ fun DiscordSettings(
 
     if (showBtn1LabelDialog) {
         TemplateFieldDialog(
-            title = "${stringResource(R.string.discord_button_1)} — ${stringResource(R.string.discord_button_label)}",
+            title = "${stringResource(R.string.discord_button_1)}: ${stringResource(R.string.discord_button_label)}",
             value = btn1Label,
             onDone = {
                 onBtn1LabelChange(it)
@@ -833,7 +878,7 @@ fun DiscordSettings(
 
     if (showBtn1UrlDialog) {
         TemplateFieldDialog(
-            title = "${stringResource(R.string.discord_button_1)} — ${stringResource(R.string.discord_button_url)}",
+            title = "${stringResource(R.string.discord_button_1)}: ${stringResource(R.string.discord_button_url)}",
             value = btn1Url,
             onDone = {
                 onBtn1UrlChange(it)
@@ -848,7 +893,7 @@ fun DiscordSettings(
 
     if (showBtn2LabelDialog) {
         TemplateFieldDialog(
-            title = "${stringResource(R.string.discord_button_2)} — ${stringResource(R.string.discord_button_label)}",
+            title = "${stringResource(R.string.discord_button_2)}: ${stringResource(R.string.discord_button_label)}",
             value = btn2Label,
             onDone = {
                 onBtn2LabelChange(it)
@@ -863,7 +908,7 @@ fun DiscordSettings(
 
     if (showBtn2UrlDialog) {
         TemplateFieldDialog(
-            title = "${stringResource(R.string.discord_button_2)} — ${stringResource(R.string.discord_button_url)}",
+            title = "${stringResource(R.string.discord_button_2)}: ${stringResource(R.string.discord_button_url)}",
             value = btn2Url,
             onDone = {
                 onBtn2UrlChange(it)
@@ -895,6 +940,26 @@ fun DiscordSettings(
                     "idle" -> stringResource(R.string.discord_status_idle)
                     "dnd" -> stringResource(R.string.discord_status_dnd)
                     else -> stringResource(R.string.discord_status_online)
+                }
+            },
+        )
+    }
+
+    if (showTokenDialog) {
+        DiscordTokenDialog(
+            onDismiss = { showTokenDialog = false },
+            onSubmit = { tokenInput, onResult ->
+                coroutineScope.launch {
+                    val result = DiscordRpcManager.loginWithToken(tokenInput)
+                    result.onSuccess { user ->
+                        discordUsername = user.username
+                        discordName = user.name
+                        discordAvatar = user.avatar ?: ""
+                        showTokenDialog = false
+                        onResult(null)
+                    }.onFailure {
+                        onResult(context.getString(R.string.discord_error_invalid_token))
+                    }
                 }
             },
         )
@@ -981,6 +1046,7 @@ fun RichPresence(
     btn2Label: String = DiscordDefaults.BUTTON2_LABEL,
     btn2Url: String = DiscordDefaults.BUTTON2_URL,
     btn2Enabled: Boolean = true,
+    audioQualityLine: String? = null,
 ) {
     val context = LocalContext.current
 
@@ -1115,6 +1181,17 @@ fun RichPresence(
                         overflow = TextOverflow.Ellipsis,
                     )
 
+                    if (!audioQualityLine.isNullOrBlank()) {
+                        Text(
+                            text = audioQualityLine,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+
                     if (song != null) {
                         SongProgressBar(
                             currentTimeMillis = currentPlaybackTimeMillis,
@@ -1202,11 +1279,75 @@ fun SongProgressBar(
     }
 }
 
-private fun findActivity(context: android.content.Context): Activity? {
-    var c: android.content.Context? = context
-    while (c is android.content.ContextWrapper) {
-        if (c is Activity) return c
-        c = c.baseContext
+@Composable
+private fun DiscordTokenDialog(
+    onDismiss: () -> Unit,
+    onSubmit: (token: String, onResult: (error: String?) -> Unit) -> Unit,
+) {
+    var tokenInput by remember { mutableStateOf("") }
+    var isSubmitting by remember { mutableStateOf(false) }
+    var errorText by remember { mutableStateOf<String?>(null) }
+
+    DefaultDialog(
+        onDismiss = { if (!isSubmitting) onDismiss() },
+        title = { Text(stringResource(R.string.discord_token_dialog_title)) },
+        buttons = {
+            TextButton(
+                onClick = onDismiss,
+                enabled = !isSubmitting,
+            ) {
+                Text(stringResource(android.R.string.cancel))
+            }
+            TextButton(
+                enabled = !isSubmitting && tokenInput.isNotBlank(),
+                onClick = {
+                    isSubmitting = true
+                    errorText = null
+                    onSubmit(tokenInput) { err ->
+                        isSubmitting = false
+                        errorText = err
+                    }
+                },
+            ) {
+                Text(stringResource(android.R.string.ok))
+            }
+        },
+    ) {
+        Text(
+            text = stringResource(R.string.discord_token_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+            value = tokenInput,
+            onValueChange = {
+                tokenInput = it
+                errorText = null
+            },
+            placeholder = { Text(stringResource(R.string.discord_token_placeholder)) },
+            singleLine = true,
+            enabled = !isSubmitting,
+            isError = errorText != null,
+            supportingText = errorText?.let { msg -> { Text(msg) } },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    if (!isSubmitting && tokenInput.isNotBlank()) {
+                        isSubmitting = true
+                        errorText = null
+                        onSubmit(tokenInput) { err ->
+                            isSubmitting = false
+                            errorText = err
+                        }
+                    }
+                },
+            ),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        if (isSubmitting) {
+            Spacer(Modifier.height(8.dp))
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        }
     }
-    return null
 }

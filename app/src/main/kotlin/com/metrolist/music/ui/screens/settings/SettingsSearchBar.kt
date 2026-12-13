@@ -223,6 +223,10 @@ private fun buildIndex(context: Context): List<Entry> = buildList {
     e(R.drawable.graphic_eq, R.string.crossfade, pl, p, "blend")
     e(R.drawable.graphic_eq, R.string.crossfade_duration, pl, p, "seconds")
     e(R.drawable.graphic_eq, R.string.crossfade_gapless, pl, p, "gapless")
+    e(R.drawable.discover_tune, R.string.automix, pl, p, "automix dj beat match transition")
+    e(R.drawable.tune, R.string.automix_style, pl, p, "automix bass swap smooth")
+    e(R.drawable.quality_lossless, R.string.usb_dac_bit_perfect, pl, p, "usb dac bit perfect lossless")
+    e(R.drawable.headphones, R.string.usb_dac_float_output, pl, p, "usb dac float32 pcm")
     e(R.drawable.history, R.string.history_duration, pl, p, "recently played")
     e(R.drawable.graphic_eq, R.string.skip_silence, pl, p, "quiet")
     e(R.drawable.graphic_eq, R.string.skip_silence_instant, pl, p, "instant")
@@ -339,6 +343,8 @@ private fun buildIndex(context: Context): List<Entry> = buildList {
     e(R.drawable.discord, R.string.discord_state, dcT, dc, "state")
     e(R.drawable.discord, R.string.discord_details, dcT, dc, "details")
     e(R.drawable.discord, R.string.discord_status, dcT, dc, "status")
+    e(R.drawable.discord, R.string.discord_show_audio_quality, dcT, dc, "lossless hi-res atmos")
+    e(R.drawable.discord, R.string.discord_use_details, dcT, dc, "song title status")
 
     // Last.fm
     val lf = "settings/integrations/lastfm"

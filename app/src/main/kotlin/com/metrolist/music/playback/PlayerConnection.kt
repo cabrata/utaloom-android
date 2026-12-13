@@ -34,6 +34,7 @@ import com.metrolist.music.extensions.togglePlayPause
 import com.metrolist.music.extensions.withUpdatedMetadata
 import com.metrolist.music.models.toMediaMetadata
 import com.metrolist.music.playback.MusicService.MusicBinder
+import com.metrolist.music.playback.audio.bitperfect.BitPerfectStatus
 import com.metrolist.music.playback.queues.Queue
 import com.metrolist.music.utils.dataStore
 import com.metrolist.music.utils.get
@@ -98,6 +99,8 @@ class PlayerConnection(
 
     val audioOutputDevices: StateFlow<List<AudioDeviceInfo>> = service.audioOutputDevices
     val selectedAudioDeviceId: StateFlow<Int?> = service.selectedAudioDeviceId
+    val bitPerfectStatus: StateFlow<BitPerfectStatus> = service.bitPerfectStatus
+    val isAutomixing: StateFlow<Boolean> = service.isAutomixing
 
     fun selectAudioDevice(deviceId: Int?): Boolean = service.selectAudioDevice(deviceId)
 

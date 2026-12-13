@@ -427,11 +427,10 @@ class DiscordGateway(
     private fun buildIdentifyFrame(token: String): String {
         val d = JSONObject()
         d.put("token", token)
-        d.put("intents", 0)
         val props = JSONObject()
-        props.put("os", "android")
+        props.put("os", "Android")
         props.put("browser", "Discord Android")
-        props.put("device", appId)
+        props.put("device", android.os.Build.DEVICE ?: appId)
         d.put("properties", props)
         d.put("compress", false)
         return wrapOp(IDENTIFY, d)

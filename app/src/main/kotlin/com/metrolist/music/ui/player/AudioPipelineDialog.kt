@@ -164,6 +164,7 @@ internal fun AudioPipelineCard(
     val service = playerConnection.service
     val player = playerConnection.player
     val pipelines by service.audioPipeline.collectAsStateWithLifecycle()
+    val bitPerfect by service.bitPerfectStatus.collectAsStateWithLifecycle()
     val isPlaying by playerConnection.isPlaying.collectAsStateWithLifecycle()
     val mediaId = playerConnection.mediaMetadata.collectAsStateWithLifecycle().value?.id
     val format by playerConnection.currentFormat.collectAsStateWithLifecycle(initialValue = null)
@@ -181,19 +182,20 @@ internal fun AudioPipelineCard(
 
     val dash = "—"
     val inRate = input?.sampleRate?.takeIf { it > 0 } ?: info.sampleRateHz
-    val outRate = track?.sampleRate?.takeIf { it > 0 }
+    val outRate = if (bitPerfect.active) bitPerfect.sampleRateHz else track?.sampleRate?.takeIf { it > 0 }
     val channelCount = input?.channelCount?.takeIf { it > 0 }
     val offload = track?.offload == true
-    val gainDb = service.normalizationGainDb(player).takeUnless { offload }
-    val eqActive = service.equalizerActive(player) && !offload
+    val bypassedByBitPerfect = bitPerfect.active
+    val gainDb = service.normalizationGainDb(player).takeUnless { offload || bypassedByBitPerfect }
+    val eqActive = service.equalizerActive(player) && !offload && !bypassedByBitPerfect
     val params = player.playbackParameters
-    val sonic = params.speed != 1f || params.pitch != 1f
+    val sonic = !bypassedByBitPerfect && (params.speed != 1f || params.pitch != 1f)
     val resampled = inRate != null && outRate != null && inRate != outRate
     val lossless = info.tier == AudioQualityInfo.Tier.LOSSLESS || info.tier == AudioQualityInfo.Tier.HI_RES
-    val trackBits = track?.takeUnless { offload }?.let { pcmBits(it.encoding) }
+    val trackBits = if (bitPerfect.active) bitPerfect.outputBits else track?.takeUnless { offload }?.let { pcmBits(it.encoding) }
     val pcmKbps = if (inRate != null && trackBits != null) inRate.toLong() * trackBits * (channelCount ?: 2) / 1000 else null
     val loudnessDb = format?.takeIf { it.id == mediaId }?.let { it.perceptualLoudnessDb ?: it.loudnessDb }
-    val mixerResamples = !offload && mixerRateHz != null && outRate != null && mixerRateHz != outRate
+    val mixerResamples = !offload && !bypassedByBitPerfect && mixerRateHz != null && outRate != null && mixerRateHz != outRate
     val directSupport = remember(track) { track?.let(::directPlaybackSupport) }
     val channels = when (channelCount) {
         null -> dash
@@ -204,6 +206,8 @@ internal fun AudioPipelineCard(
     val off = stringResource(R.string.pipeline_off)
     val bitExact = when {
         !lossless -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.pipeline_reason_lossy))
+        bitPerfect.active && bitPerfect.exact -> stringResource(R.string.pipeline_exact_yes)
+        bitPerfect.active -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.pipeline_reason_rounded))
         gainDb != null -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.audio_normalization))
         eqActive -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.equalizer))
         sonic -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.tempo_and_pitch))
@@ -271,11 +275,20 @@ internal fun AudioPipelineCard(
             )
         },
         Stage(R.drawable.graphic_eq, stringResource(R.string.pipeline_dsp)) {
-            PipelineRow(stringResource(R.string.pipeline_pcm_format), track?.takeUnless { offload }?.encoding?.let(::encodingText) ?: dash)
+            PipelineRow(
+                stringResource(R.string.pipeline_pcm_format),
+                when {
+                    bitPerfect.active -> "${bitPerfect.outputBits}-bit PCM"
+                    else -> track?.takeUnless { offload }?.encoding?.let(::encodingText) ?: dash
+                },
+            )
             PipelineRow(stringResource(R.string.sample_rate), outRate?.let(::rateText) ?: dash)
             PipelineRow(
                 stringResource(R.string.audio_normalization),
-                gainDb?.let { stringResource(R.string.pipeline_gain_db, "%+.1f".format(Locale.ROOT, it)) } ?: off,
+                when {
+                    bypassedByBitPerfect -> stringResource(R.string.pipeline_bypassed)
+                    else -> gainDb?.let { stringResource(R.string.pipeline_gain_db, "%+.1f".format(Locale.ROOT, it)) } ?: off
+                },
             )
             PipelineRow(
                 stringResource(R.string.pipeline_loudness_measured),
@@ -283,15 +296,21 @@ internal fun AudioPipelineCard(
             )
             PipelineRow(
                 stringResource(R.string.equalizer),
-                if (eqActive) eqProfile?.name ?: stringResource(R.string.pipeline_on) else off,
+                when {
+                    bypassedByBitPerfect -> stringResource(R.string.pipeline_bypassed)
+                    eqActive -> eqProfile?.name ?: stringResource(R.string.pipeline_on)
+                    else -> off
+                },
             )
             PipelineRow(
                 stringResource(R.string.tempo_and_pitch),
-                "%.2f× / %.2f×".format(Locale.ROOT, params.speed, params.pitch),
+                if (bypassedByBitPerfect) stringResource(R.string.pipeline_bypassed)
+                else "%.2f× / %.2f×".format(Locale.ROOT, params.speed, params.pitch),
             )
             PipelineRow(
                 stringResource(R.string.pipeline_output_api),
                 when {
+                    bitPerfect.active -> stringResource(R.string.pipeline_bit_perfect_usb)
                     track == null -> dash
                     offload -> "AudioTrack (offload)"
                     track.tunneling -> "AudioTrack (tunneled)"
@@ -303,12 +322,15 @@ internal fun AudioPipelineCard(
         Stage(R.drawable.volume_up, stringResource(R.string.pipeline_output_device)) {
             PipelineRow(
                 stringResource(R.string.pipeline_device_name),
-                device?.let { outputDeviceName(it, context) } ?: stringResource(R.string.pipeline_system_default),
+                bitPerfect.takeIf { it.active }?.deviceName
+                    ?: device?.let { outputDeviceName(it, context) }
+                    ?: stringResource(R.string.pipeline_system_default),
             )
             device?.let { PipelineRow(stringResource(R.string.pipeline_route), routeText(it, context)) }
             PipelineRow(
                 stringResource(R.string.pipeline_direct),
                 when {
+                    bitPerfect.active -> stringResource(R.string.pipeline_bit_perfect_mixer)
                     offload -> stringResource(R.string.pipeline_direct_offload)
                     directSupport == null -> dash
                     directSupport -> stringResource(R.string.pipeline_direct_supported)
@@ -317,7 +339,10 @@ internal fun AudioPipelineCard(
             )
             PipelineRow(
                 stringResource(R.string.pipeline_audiotrack),
-                track?.let { "${encodingText(it.encoding)} / ${rateText(it.sampleRate)}" } ?: dash,
+                when {
+                    bitPerfect.active -> "${bitPerfect.outputBits}-bit PCM / ${rateText(bitPerfect.sampleRateHz)}"
+                    else -> track?.let { "${encodingText(it.encoding)} / ${rateText(it.sampleRate)}" } ?: dash
+                },
             )
             PipelineRow(
                 stringResource(R.string.pipeline_buffers),
@@ -325,7 +350,11 @@ internal fun AudioPipelineCard(
             )
             PipelineRow(
                 stringResource(R.string.pipeline_system_mixer),
-                if (offload) stringResource(R.string.pipeline_offload) else mixerRateHz?.let(::rateText) ?: dash,
+                when {
+                    bitPerfect.active -> stringResource(R.string.pipeline_bypassed)
+                    offload -> stringResource(R.string.pipeline_offload)
+                    else -> mixerRateHz?.let(::rateText) ?: dash
+                },
             )
             device?.let(::capabilityText)?.let { PipelineRow(stringResource(R.string.pipeline_device_capability), it) }
         },
