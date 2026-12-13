@@ -19,6 +19,8 @@ import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.disk.directory
 import coil3.memory.MemoryCache
+import coil3.network.ConcurrentRequestStrategy
+import coil3.network.DeDupeConcurrentRequestStrategy
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.request.allowHardware
@@ -93,13 +95,10 @@ class App :
 
         // Plant logging before extraction services initialize.
         Timber.plant(Timber.DebugTree())
-        YouTube.offlineMode = runBlocking(Dispatchers.IO) { dataStore.data.first()[OfflineModeKey] ?: false }
+        val settings = runBlocking(Dispatchers.IO) { dataStore.data.first() }
+        YouTube.offlineMode = settings[OfflineModeKey] ?: false
+        cachedCoilCacheSize = settings[MaxImageCacheSizeKey] ?: 512
         InnerTubeXPlayer.initialize(this)
-
-        // Pre-read Coil cache size on background to avoid runBlocking in newImageLoader
-        applicationScope.launch(Dispatchers.IO) {
-            cachedCoilCacheSize = dataStore.data.map { it[MaxImageCacheSizeKey] ?: 512 }.first()
-        }
 
         // تهيئة إعدادات التطبيق عند الإقلاع
         applicationScope.launch {
@@ -306,6 +305,7 @@ class App :
     @Volatile
     private var cachedCoilCacheSize: Int? = null
 
+    @OptIn(coil3.annotation.ExperimentalCoilApi::class)
     override fun newImageLoader(context: PlatformContext): ImageLoader {
         val cacheSize = cachedCoilCacheSize ?: runBlocking {
             dataStore.data.map { it[MaxImageCacheSizeKey] ?: 512 }.first()
@@ -315,14 +315,20 @@ class App :
             .apply {
                 components {
                     add(ArtworkUrlMapper())
-                    add(OkHttpNetworkFetcherFactory(callFactory = {
-                        OkHttpClient.Builder().addInterceptor { chain ->
-                            if (YouTube.offlineMode) throw IOException("Offline mode is enabled")
-                            chain.proceed(chain.request())
-                        }.build()
-                    }))
+                    add(OkHttpNetworkFetcherFactory(
+                        callFactory = {
+                            OkHttpClient.Builder().addInterceptor { chain ->
+                                if (YouTube.offlineMode) throw IOException("Offline mode is enabled")
+                                chain.proceed(chain.request())
+                            }.build()
+                        },
+                        concurrentRequestStrategy = {
+                            if (cacheSize == 0) ConcurrentRequestStrategy.UNCOORDINATED
+                            else DeDupeConcurrentRequestStrategy()
+                        },
+                    ))
                 }
-                crossfade(200)
+                crossfade(false)
                 allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
                 // Memory cache for fast image loading (prevents network requests on recomposition)
                 memoryCache {
@@ -334,13 +340,12 @@ class App :
                 if (cacheSize == 0) {
                     diskCachePolicy(CachePolicy.DISABLED)
                 } else {
-                    diskCache(
-                        DiskCache
-                            .Builder()
+                    diskCache {
+                        DiskCache.Builder()
                             .directory(cacheDir.resolve("coil"))
                             .maxSizeBytes(cacheSize * 1024 * 1024L)
-                            .build(),
-                    )
+                            .build()
+                    }
                     // Allow reading from disk cache as fallback when network is unavailable
                     networkCachePolicy(CachePolicy.ENABLED)
                 }
