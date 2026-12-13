@@ -1,5 +1,19 @@
 # Changelog
 
+## [v1.11.0] - 2026-12-13
+
+### Added
+- **audio:** USB DAC output and music Quick Setup (`a6f97f8`)
+- **playback:** Bit-perfect USB DAC playback, Automix, and BitChord-style Discord RPC (`2c4bdab`)
+- **i18n:** Quick Setup translations for 53 locales (`7d43c15`)
+
+### Changed
+- **onboarding:** Redesigned Quick Setup with optional sign-in and artist selection (`668315d`)
+- **app:** Deduplicated artwork requests and stripped debug logs from release builds (`efb4610`)
+
+### Fixed
+- **playback:** Prevented stream stalls with SABR audio and continuous buffering (`e27d0d0`)
+
 ## [v1.10.0] - 2026-12-10
 
 ### Added
