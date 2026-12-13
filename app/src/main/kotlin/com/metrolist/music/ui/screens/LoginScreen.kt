@@ -84,6 +84,7 @@ import com.metrolist.music.constants.InnerTubeCookieKey
 import com.metrolist.music.constants.VisitorDataKey
 import com.metrolist.music.ui.component.IconButton
 import com.metrolist.music.ui.utils.backToMain
+import com.metrolist.music.utils.completeQuickSetup
 import com.metrolist.music.utils.reportException
 import com.metrolist.music.utils.restartApp
 import com.metrolist.music.utils.saveActiveAccount
@@ -116,9 +117,12 @@ private data class AuthData(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    navController: NavController,
+    navController: NavController? = null,
     isSwitchingChannel: Boolean = false,
     isAddingAccount: Boolean = false,
+    setupNickname: String? = null,
+    onComplete: (() -> Unit)? = null,
+    onClose: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -212,6 +216,7 @@ fun LoginScreen(
                         settings[AccountEmailKey] = accountInfo.email.orEmpty()
                         settings[AccountChannelHandleKey] = accountInfo.channelHandle.orEmpty()
                         settings.saveActiveAccount(accountInfo.thumbnailUrl)
+                        setupNickname?.let { settings.completeQuickSetup(it) }
                     }
                 }
             check(saved) { "Failed to persist account data" }
@@ -224,7 +229,9 @@ fun LoginScreen(
             }
             CookieManager.getInstance().flush()
 
-            withContext(Dispatchers.Main) { restartApp(context) }
+            withContext(Dispatchers.Main) {
+                if (onComplete != null) onComplete() else restartApp(context)
+            }
         } catch (exception: CancellationException) {
             throw exception
         } catch (throwable: Exception) {
@@ -320,8 +327,8 @@ fun LoginScreen(
             subtitle = stringResource(
                 if (isSwitchingChannel) R.string.yt_login_switch_hint else R.string.yt_login_hint,
             ),
-            onBack = navController::navigateUp,
-            onBackLongClick = navController::backToMain,
+            onBack = { if (onClose != null) onClose() else navController?.navigateUp() },
+            onBackLongClick = { if (onClose != null) onClose() else navController?.backToMain() },
         )
 
         Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -532,6 +539,7 @@ fun LoginScreen(
         )
     }
 
+    BackHandler(enabled = onClose != null) { onClose?.invoke() }
     BackHandler(
         enabled = webViewRef?.canGoBack() == true && loginStage == LoginStage.Authenticating && errorMessage == null,
     ) {

@@ -1253,13 +1253,22 @@
         <item>First notes in</item>
     </string-array>
     <string name="quick_setup">Quick setup</string>
-    <string name="quick_setup_desc">Nickname and favorite artists for Home</string>
+    <string name="quick_setup_desc">Your name in Listen Together and favorite artists on Home</string>
     <string name="quick_setup_name_title">What should we call you?</string>
-    <string name="quick_setup_name_desc">Utaloom uses this name to greet you on Home. It won’t change your account.</string>
-    <string name="quick_setup_nickname">Nickname (optional)</string>
+    <string name="quick_setup_name_desc">We’ll greet you by this name on Home. Friends will see it in Listen Together rooms.</string>
+    <string name="quick_setup_account_title">Bring your music with you</string>
+    <string name="quick_setup_account_desc">Sign in with Google to sync your YouTube Music library and see your recommendations.</string>
+    <string name="quick_setup_sign_in">Continue with Google</string>
+    <string name="quick_setup_skip_sign_in">Skip and choose artists</string>
+    <string name="quick_setup_open_home">Start listening</string>
+    <string name="quick_setup_nickname">Your name (optional)</string>
     <string name="quick_setup_skip">Skip setup</string>
-    <string name="quick_setup_artists_title">Who do you listen to?</string>
-    <string name="quick_setup_artists_desc">Pick artists to hear their songs and similar music on Home. This won’t follow them on YouTube.</string>
+    <string name="quick_setup_artists_title">Pick your artists</string>
+    <string name="quick_setup_artists_desc">Tap favorites to shape your Home mix.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artist selected</item>
+        <item quantity="other">%1$d artists selected</item>
+    </plurals>
     <string name="quick_setup_search">Search artists</string>
     <string name="quick_setup_remove">Remove %1$s</string>
     <string name="quick_setup_loading">Finding artists…</string>
