@@ -26,9 +26,11 @@ import androidx.media3.datasource.TransferListener
  */
 @UnstableApi
 class ChunkedDataSource(
-    private val upstream: DataSource,
+    private val http: DataSource,
     private val chunkBytes: Long,
 ) : DataSource {
+    private val sabr = SabrDataSource()
+    private var upstream: DataSource = http
     private var baseSpec: DataSpec? = null
     private var position = 0L
     private var bytesRemaining = 0L
@@ -38,15 +40,16 @@ class ChunkedDataSource(
     private var passthrough = false
 
     override fun addTransferListener(transferListener: TransferListener) {
-        upstream.addTransferListener(transferListener)
+        http.addTransferListener(transferListener)
+        sabr.addTransferListener(transferListener)
     }
 
     override fun open(dataSpec: DataSpec): Long {
         baseSpec = dataSpec
         position = dataSpec.position
+        upstream = if (dataSpec.uri.scheme == "sabr") sabr else http
 
-        val total = dataSpec.uri.takeIf { it.isHierarchical && it.getQueryParameter("range") == null }
-            ?.getQueryParameter("clen")?.toLongOrNull()
+        val total = contentLength(dataSpec.uri)
         if (total == null) {
             passthrough = true
             chunkOpen = true
@@ -63,6 +66,7 @@ class ChunkedDataSource(
 
     private fun openChunk() {
         val length = minOf(rangeBytes, bytesRemaining)
+        chunkOpen = true
         upstream.open(
             requireNotNull(baseSpec).buildUpon()
                 .setPosition(position)
@@ -70,7 +74,6 @@ class ChunkedDataSource(
                 .build(),
         )
         chunkRemaining = length
-        chunkOpen = true
     }
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
@@ -127,7 +130,10 @@ class ChunkedDataSource(
         private const val NARROW_CHUNK_BYTES = 512L * 1024
         private const val MAX_EMPTY_RANGES = 3
 
-        /** ANDROID_VR and TVHTML5_SIMPLY URLs refuse ranges larger than 512 KiB. */
+        internal fun contentLength(uri: Uri): Long? =
+            uri.takeIf { it.isHierarchical && it.getQueryParameter("range") == null }
+                ?.getQueryParameter("clen")?.toLongOrNull()?.takeIf { it > 0 }
+
         internal fun rangeBytesFor(uri: Uri): Long {
             val client = uri.getQueryParameter("c")?.uppercase() ?: return DEFAULT_CHUNK_BYTES
             return if (client == "ANDROID_VR" || client.startsWith("TVHTML5_SIMPLY")) NARROW_CHUNK_BYTES else DEFAULT_CHUNK_BYTES

@@ -2066,6 +2066,7 @@ class MusicService :
         }
 
         if (aheadCacheJobs.containsKey(currentId)) return
+        if (songUrlCache[currentId] == null) return
 
         scope.launch(Dispatchers.IO + SilentHandler) {
             try {
@@ -2360,6 +2361,7 @@ class MusicService :
                         val song = database.songEntity(nextId)
                         InnerTubeXPlayer.playerResponseForPlayback(
                             nextId,
+                            allowSabr = true,
                             audioQuality = audioQuality,
                             connectivityManager = connectivityManager,
                             contentHints = ContentHints(
@@ -2377,6 +2379,7 @@ class MusicService :
                     requireBoundedRange = playbackData.requireBoundedRange,
                     rangeChunkSizeBytes = playbackData.rangeChunkSizeBytes,
                     useRangeChunks = playbackData.useRangeChunks,
+                    sabr = playbackData.sabr,
                 )
                 Timber.tag(TAG).d("PREFETCHED STREAM: %s", nextId)
                 lastPrefetchedId = nextId
@@ -4722,6 +4725,7 @@ class MusicService :
                                     val song = database.songEntity(mediaId)
                                     InnerTubeXPlayer.playerResponseForPlayback(
                                         mediaId,
+                                        allowSabr = true,
                                         audioQuality = audioQuality,
                                         connectivityManager = connectivityManager,
                                         contentHints = ContentHints(
@@ -4740,6 +4744,7 @@ class MusicService :
                                         requireBoundedRange = fresh.requireBoundedRange,
                                         rangeChunkSizeBytes = fresh.rangeChunkSizeBytes,
                                         useRangeChunks = fresh.useRangeChunks,
+                                        sabr = fresh.sabr,
                                     )
                                 }
                             } catch (e: Exception) {
@@ -4749,7 +4754,7 @@ class MusicService :
                             }
                         }
                     }
-                    return@Factory dataSpec.withResolvedStream(cachedStream)
+                    return@Factory dataSpec.withResolvedStream(cachedStream, fullRange = true)
                 }
             } else {
                 Timber.tag(TAG).i("BYPASSING CACHE for $mediaId due to quality change")
@@ -4762,6 +4767,7 @@ class MusicService :
                     val song = database.songEntity(mediaId)
                     InnerTubeXPlayer.playerResponseForPlayback(
                         mediaId,
+                        allowSabr = true,
                         audioQuality = audioQuality,
                         connectivityManager = connectivityManager,
                         contentHints = ContentHints(
@@ -4865,6 +4871,7 @@ class MusicService :
                     requireBoundedRange = nonNullPlayback.requireBoundedRange,
                     rangeChunkSizeBytes = nonNullPlayback.rangeChunkSizeBytes,
                     useRangeChunks = nonNullPlayback.useRangeChunks,
+                    sabr = nonNullPlayback.sabr,
                     expectedGeneration = cacheGeneration,
                 )
 
@@ -4880,7 +4887,9 @@ class MusicService :
                         requireBoundedRange = nonNullPlayback.requireBoundedRange,
                         rangeChunkSizeBytes = nonNullPlayback.rangeChunkSizeBytes,
                         useRangeChunks = nonNullPlayback.useRangeChunks,
+                        sabr = nonNullPlayback.sabr,
                     ),
+                    fullRange = true,
                 )
             }
         }

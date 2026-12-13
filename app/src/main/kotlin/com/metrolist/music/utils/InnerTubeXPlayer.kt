@@ -23,9 +23,12 @@ import com.metrolist.innertubex.extraction.YtConfigParser
 import com.metrolist.innertubex.extraction.YtConfigParserImpl
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
+import com.metrolist.innertubex.sabr.ExperimentalSabrApi
+import com.metrolist.innertubex.sabr.SabrAudioStream
 import com.metrolist.music.constants.AudioQuality
 import com.metrolist.music.utils.potoken.PoTokenGenerator
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
@@ -62,18 +65,20 @@ object InnerTubeXPlayer {
         connectivityManager: ConnectivityManager,
         contentHints: ContentHints = ContentHints(),
         allowBoundedRange: Boolean = true,
+        allowSabr: Boolean = false,
     ): Result<PlaybackData> =
         try {
             if (YouTube.offlineMode) throw java.io.IOException("Offline mode is enabled")
             val hints =
                 contentHints.copy(
+                    sabrFirst = allowSabr,
                     isUploaded =
                         contentHints.isUploaded == true ||
                             playlistId == "MLPT" ||
                             playlistId?.contains("MLPT") == true,
                 ).withStreamCapabilities(
                     allowHls = false,
-                    allowSabr = false,
+                    allowSabr = allowSabr,
                     allowBoundedRange = allowBoundedRange,
                 )
             val excludedClients = failedStreamClients(videoId)
@@ -87,7 +92,7 @@ object InnerTubeXPlayer {
                         clientPlaybackNonce = generateClientPlaybackNonce(),
                     ),
                 ) { "InnerTubeX returned no playable stream" }
-            check(stream.sabrBootstrap == null) { "SABR is not supported by this playback engine" }
+            check(allowSabr || stream.sabrBootstrap == null) { "A direct stream URL is required" }
             Result.success(stream.toPlaybackData())
         } catch (error: CancellationException) {
             throw error
@@ -163,6 +168,7 @@ object InnerTubeXPlayer {
                             latestTransport.innerTube,
                             remoteStore,
                             logger,
+                            cipherService = cipherService,
                         ).withEmbeddedConfigFallback(),
                     cipherService = cipherService,
                     innerTube = latestTransport.innerTube,
@@ -219,6 +225,8 @@ object InnerTubeXPlayer {
             }
         }
 
+    class SabrPlayback(val length: Long?, val bytes: Flow<ByteArray>)
+
     class PlaybackData(
         val audioConfig: PlayerResponse.PlayerConfig.AudioConfig?,
         val videoDetails: PlayerResponse.VideoDetails?,
@@ -231,6 +239,7 @@ object InnerTubeXPlayer {
         val requireBoundedRange: Boolean,
         val rangeChunkSizeBytes: Long,
         val useRangeChunks: Boolean,
+        val sabr: SabrPlayback? = null,
     )
 
     private data class ExtractionBundle(
@@ -294,6 +303,7 @@ object InnerTubeXPlayer {
                 }
         }
 
+    @OptIn(ExperimentalSabrApi::class)
     private fun ExtractedStream.toPlaybackData(): PlaybackData {
         val metadata = mediaMetadata
         val tracking = playbackTracking
@@ -372,6 +382,12 @@ object InnerTubeXPlayer {
             requireBoundedRange = this.requireBoundedRange,
             rangeChunkSizeBytes = this.rangeChunkSizeBytes,
             useRangeChunks = this.useRangeChunks,
+            sabr = sabrBootstrap?.let {
+                SabrPlayback(
+                    contentLengthBytes,
+                    SabrAudioStream(YouTube.extractionTransport().httpClient, it, logger = logger).bytes(),
+                )
+            },
         )
     }
 }

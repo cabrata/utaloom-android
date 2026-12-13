@@ -8,6 +8,7 @@ package com.metrolist.music.playback
 import androidx.core.net.toUri
 import androidx.media3.common.C
 import androidx.media3.datasource.DataSpec
+import com.metrolist.music.utils.InnerTubeXPlayer.SabrPlayback
 
 internal data class CachedStreamUrl(
     val url: String,
@@ -16,6 +17,7 @@ internal data class CachedStreamUrl(
     val requireBoundedRange: Boolean = false,
     val rangeChunkSizeBytes: Long = 0L,
     val useRangeChunks: Boolean = false,
+    val sabr: SabrPlayback? = null,
 )
 
 internal fun DataSpec.withResolvedStream(
@@ -25,14 +27,12 @@ internal fun DataSpec.withResolvedStream(
     val resolved =
         withUri(stream.url.toUri())
             .withRequestHeaders(httpRequestHeaders + stream.requestHeaders)
-    if (fullRange) {
-        // For ahead-of-playhead caching: ask for position to end and let ChunkedDataSource split
-        // it into line-rate ranges, rather than shrinking the whole request to one chunk.
-        return resolved
-    }
+    if (stream.sabr != null) return resolved.buildUpon().setCustomData(stream.sabr).build()
     if ((!stream.requireBoundedRange && !stream.useRangeChunks) || stream.rangeChunkSizeBytes <= 0L) {
         return resolved
     }
+    // Only the HTTP reads are bounded. Media3 and its cache must see the entire requested span.
+    if (fullRange && ChunkedDataSource.contentLength(resolved.uri) != null) return resolved
     val boundedLength =
         if (length == C.LENGTH_UNSET.toLong()) {
             stream.rangeChunkSizeBytes
@@ -97,6 +97,7 @@ internal class StreamUrlCache(
         rangeChunkSizeBytes: Long = 0L,
         useRangeChunks: Boolean = false,
         expectedGeneration: Long = generation(mediaId),
+        sabr: SabrPlayback? = null,
     ): Boolean {
         val now = currentTimeMillis()
         val ttlMillis = expiresInSeconds.coerceAtLeast(0).toLong() * 1_000L
@@ -116,6 +117,7 @@ internal class StreamUrlCache(
                             requireBoundedRange = requireBoundedRange,
                             rangeChunkSizeBytes = rangeChunkSizeBytes,
                             useRangeChunks = useRangeChunks,
+                            sabr = sabr,
                         ),
                     expiresAtMillis = expiresAtMillis,
                 )

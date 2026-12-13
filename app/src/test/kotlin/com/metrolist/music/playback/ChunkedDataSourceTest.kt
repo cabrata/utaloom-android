@@ -6,11 +6,16 @@ import androidx.media3.datasource.ByteArrayDataSource
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
+import com.metrolist.music.utils.InnerTubeXPlayer.SabrPlayback
+import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.EOFException
 
 @RunWith(RobolectricTestRunner::class)
 class ChunkedDataSourceTest {
@@ -81,8 +86,57 @@ class ChunkedDataSourceTest {
     }
 
     @Test
+    fun `playback reads past the first restricted range while downloads stay bounded`() {
+        val upstream = Recording(ByteArrayDataSource(data))
+        val stream = CachedStreamUrl(
+            url = "https://r1.googlevideo.com/videoplayback?clen=10&c=TVHTML5_SIMPLY",
+            requestHeaders = emptyMap(),
+            clientName = "TVHTML5_SIMPLY",
+            requireBoundedRange = true,
+            rangeChunkSizeBytes = 4,
+            useRangeChunks = true,
+        )
+        val request = DataSpec.Builder().setUri("song").setKey("song").setPosition(1).build()
+        val playback = request.withResolvedStream(stream, fullRange = true)
+
+        assertArrayEquals(data.copyOfRange(1, 10), readAll(ChunkedDataSource(upstream, 4), playback))
+        assertEquals(listOf(1L to 4L, 5L to 4L, 9L to 1L), upstream.opened)
+        assertEquals(4L, request.withResolvedStream(stream).length)
+        assertEquals(4L, request.withResolvedStream(stream.copy(url = "https://example.com/audio"), fullRange = true).length)
+    }
+
+    @Test
+    fun `prefetched SABR stream supports a cache hole across segments and a fresh read`() {
+        val upstream = Recording(ByteArrayDataSource(data))
+        val source = ChunkedDataSource(upstream, 4)
+        val cache = StreamUrlCache()
+        val bytes = flowOf(data.copyOfRange(0, 2), data.copyOfRange(2, 6), data.copyOfRange(6, 10))
+        cache.put("song", "sabr://song", emptyMap(), "WEB_REMIX", 60, sabr = SabrPlayback(10, bytes))
+        val request = DataSpec.Builder().setUri("song").setKey("song").build()
+            .withResolvedStream(requireNotNull(cache["song"]), fullRange = true)
+
+        assertArrayEquals(data.copyOfRange(3, 8), readAll(source, request.subrange(3, 5)))
+        assertArrayEquals(data, readAll(source, request))
+        assertTrue(upstream.opened.isEmpty())
+    }
+
+    @Test
+    fun `truncated SABR audio is not cached as a completed song`() {
+        val source = SabrDataSource()
+        val spec = DataSpec.Builder().setUri("sabr://song").setCustomData(SabrPlayback(12, flowOf(data))).build()
+        try {
+            assertEquals(12L, source.open(spec))
+            assertEquals(10, source.read(ByteArray(10), 0, 10))
+            assertThrows(EOFException::class.java) { source.read(ByteArray(2), 0, 2) }
+        } finally {
+            source.close()
+        }
+    }
+
+    @Test
     fun `narrow clients get 512KiB ranges`() {
         assertEquals(512L * 1024, ChunkedDataSource.rangeBytesFor(Uri.parse("https://x.googlevideo.com/v?c=ANDROID_VR")))
+        assertEquals(512L * 1024, ChunkedDataSource.rangeBytesFor(Uri.parse("https://x.googlevideo.com/v?c=TVHTML5_SIMPLY")))
         assertEquals(1024L * 1024, ChunkedDataSource.rangeBytesFor(Uri.parse("https://x.googlevideo.com/v?c=WEB_REMIX")))
     }
 }
