@@ -65,6 +65,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.C
 import androidx.media3.common.Format
+import com.metrolist.music.playback.audio.bitperfect.flacBits
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.audio.AudioSink
 import com.metrolist.music.R
@@ -98,7 +99,7 @@ internal fun rememberPipelineQuality(playerConnection: PlayerConnection): Pair<A
     }
     val played = trackFormat.takeIf { it.first == mediaId }?.second?.let { track ->
         PlayedAudio(
-            bitDepth = pcmBits(track.pcmEncoding),
+            bitDepth = track.flacBits() ?: pcmBits(track.pcmEncoding),
             sampleRateHz = track.sampleRate.takeIf { it > 0 },
             bitrateKbps = track.bitrate.div(1000).takeIf { it > 0 },
             mimeType = track.sampleMimeType,
@@ -206,6 +207,8 @@ internal fun AudioPipelineCard(
     val off = stringResource(R.string.pipeline_off)
     val bitExact = when {
         !lossless -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.pipeline_reason_lossy))
+        bitPerfect.active && bitPerfect.dacLimited -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.dac_converted))
+        bitPerfect.active && !bitPerfect.verified -> stringResource(R.string.dac_unverified)
         bitPerfect.active && bitPerfect.exact -> stringResource(R.string.pipeline_exact_yes)
         bitPerfect.active -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.pipeline_reason_rounded))
         gainDb != null -> stringResource(R.string.pipeline_exact_no, stringResource(R.string.audio_normalization))
@@ -310,7 +313,7 @@ internal fun AudioPipelineCard(
             PipelineRow(
                 stringResource(R.string.pipeline_output_api),
                 when {
-                    bitPerfect.active -> stringResource(R.string.pipeline_bit_perfect_usb)
+                    bitPerfect.active -> bitPerfect.driver ?: stringResource(R.string.pipeline_bit_perfect_usb)
                     track == null -> dash
                     offload -> "AudioTrack (offload)"
                     track.tunneling -> "AudioTrack (tunneled)"
@@ -326,10 +329,15 @@ internal fun AudioPipelineCard(
                     ?: device?.let { outputDeviceName(it, context) }
                     ?: stringResource(R.string.pipeline_system_default),
             )
-            device?.let { PipelineRow(stringResource(R.string.pipeline_route), routeText(it, context)) }
+            if (bitPerfect.active) {
+                PipelineRow(stringResource(R.string.pipeline_route), bitPerfect.driver ?: dash)
+            } else {
+                device?.let { PipelineRow(stringResource(R.string.pipeline_route), routeText(it, context)) }
+            }
             PipelineRow(
                 stringResource(R.string.pipeline_direct),
                 when {
+                    bitPerfect.active && bitPerfect.verified -> stringResource(R.string.pipeline_direct_supported)
                     bitPerfect.active -> stringResource(R.string.pipeline_bit_perfect_mixer)
                     offload -> stringResource(R.string.pipeline_direct_offload)
                     directSupport == null -> dash

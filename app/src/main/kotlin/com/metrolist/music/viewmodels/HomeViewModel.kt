@@ -28,8 +28,10 @@ import com.metrolist.music.constants.AccountNameKey
 import com.metrolist.music.constants.HideExplicitKey
 import com.metrolist.music.constants.HideVideoSongsKey
 import com.metrolist.music.constants.HideYoutubeShortsKey
+import com.metrolist.music.constants.HomeArtistsKey
 import com.metrolist.music.constants.InnerTubeCookieKey
 import com.metrolist.music.constants.OfflineModeKey
+import com.metrolist.music.constants.PauseListenHistoryKey
 import com.metrolist.music.constants.QuickPicks
 import com.metrolist.music.constants.QuickPicksKey
 import com.metrolist.music.constants.ShowEncoreCardKey
@@ -42,6 +44,8 @@ import com.metrolist.music.db.entities.SpeedDialItem
 import com.metrolist.music.extensions.filterVideoSongs
 import com.metrolist.music.extensions.toEnum
 import com.metrolist.music.models.SimilarRecommendation
+import com.metrolist.music.models.toMediaMetadata
+import com.metrolist.music.utils.decodeHomeArtists
 import com.metrolist.music.utils.NetworkConnectivityObserver
 import com.metrolist.music.utils.SyncUtils
 import com.metrolist.music.utils.dataStore
@@ -51,7 +55,11 @@ import com.metrolist.music.utils.preference
 import com.metrolist.music.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -249,6 +257,43 @@ class HomeViewModel @Inject constructor(
             isRandomizing.value = false
         }
     }
+
+    private val mixRefresh = MutableStateFlow(0)
+    private val artistMixRequest = context.dataStore.data.map { prefs ->
+        val artists = prefs[HomeArtistsKey]
+        if (artists.isNullOrBlank() || prefs[OfflineModeKey] == true) null else ArtistMixRequest(
+            artists = decodeHomeArtists(artists).keys,
+            hideExplicit = prefs[HideExplicitKey] == true,
+            hideVideos = prefs[HideVideoSongsKey] == true,
+            pausedHistory = prefs[PauseListenHistoryKey] == true,
+        ).takeIf { it.artists.isNotEmpty() }
+    }.distinctUntilChanged()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    internal val artistMix = combine(artistMixRequest, networkConnectivity.networkStatus, mixRefresh) { request, online, _ ->
+        request.takeIf { online }
+    }.transformLatest<ArtistMixRequest?, HomeArtistMix?> { request ->
+        if (request == null) {
+            emit(null)
+            return@transformLatest
+        }
+        emit(HomeArtistMix(loading = true))
+        val songs = try {
+            val history = if (request.pausedHistory) emptyList() else database.quickPicks().first()
+                .filterNot { it.song.isLocal || it.song.isUploaded }.shuffled().take(20)
+                .map { it.toMediaMetadata().toYTItem() }
+            val recent = if (request.pausedHistory) emptySet() else database.recentRadioEvents(LocalDateTime.now().minusHours(24))
+                .mapTo(mutableSetOf()) { it.event.songId }
+            loadArtistMix(request, history, recent)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Timber.w(error, "Favorite artist mix unavailable")
+            emit(HomeArtistMix(failed = true))
+            return@transformLatest
+        }
+        emit(HomeArtistMix(songs))
+    }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000, replayExpirationMillis = 0), null)
 
     val accountName = MutableStateFlow("Guest")
     val accountImageUrl = MutableStateFlow<String?>(null)
@@ -687,6 +732,7 @@ class HomeViewModel @Inject constructor(
     fun refresh() {
         if (isRefreshing.value || offlineMode) return
         isRefreshing.value = true
+        if (selectedChip.value == null) mixRefresh.value++
         viewModelScope.launch(Dispatchers.IO) {
             // If a chip is selected, reload the chip's content instead of the default home
             val currentChip = selectedChip.value

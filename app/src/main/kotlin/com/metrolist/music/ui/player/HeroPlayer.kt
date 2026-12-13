@@ -245,6 +245,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.metrolist.music.LocalPlayerConnection
+import com.metrolist.music.playback.audio.bitperfect.BitPerfectOutput
 import com.metrolist.music.R
 import com.metrolist.music.canvas.CanvasPlayerView
 import com.metrolist.music.db.entities.LyricsEntity
@@ -668,16 +669,24 @@ fun GlassSlider(
 
 /** System media volume, 0..1, kept in sync with the hardware keys. */
 @Stable
-internal class MediaVolume(private val audioManager: AudioManager) {
-    val steps = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+internal class MediaVolume(
+    private val audioManager: AudioManager,
+    private val dac: BitPerfectOutput? = null,
+) {
+    val steps = if (dac != null) 32 else audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
     var level by mutableFloatStateOf(read())
     var dragging = false
 
-    fun read() = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / steps.toFloat()
+    fun read(): Float {
+        if (dac == null) return audioManager.getStreamVolume(AudioManager.STREAM_MUSIC) / steps.toFloat()
+        val volume = dac.volume.value ?: return 0f
+        return ((volume.currentDb - volume.minDb) / (volume.maxDb - volume.minDb)).toFloat().coerceIn(0f, 1f)
+    }
 
     fun set(target: Float) {
         level = target
-        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, (target * steps).roundToInt(), 0)
+        if (dac != null) dac.setLevel(target)
+        else audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, (target * steps).roundToInt(), 0)
     }
 }
 
@@ -686,7 +695,15 @@ internal class MediaVolume(private val audioManager: AudioManager) {
 internal fun rememberMediaVolume(): MediaVolume? {
     val context = LocalContext.current
     val audioManager = remember(context) { context.getSystemService(AudioManager::class.java) }
-    if (audioManager == null || audioManager.isVolumeFixed) return null
+    if (audioManager == null) return null
+    val dac = LocalPlayerConnection.current?.service?.dac
+    if (dac != null && dac.status.collectAsStateWithLifecycle().value.directUsb) {
+        val snapshot = dac.volume.collectAsStateWithLifecycle().value ?: return null
+        val volume = remember(dac) { MediaVolume(audioManager, dac) }
+        LaunchedEffect(snapshot) { if (!volume.dragging) volume.level = volume.read() }
+        return volume
+    }
+    if (audioManager.isVolumeFixed) return null
     val volume = remember(audioManager) { MediaVolume(audioManager) }
     DisposableEffect(volume) {
         val receiver = object : BroadcastReceiver() {

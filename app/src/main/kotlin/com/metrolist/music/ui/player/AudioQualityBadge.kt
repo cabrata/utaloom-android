@@ -52,6 +52,7 @@ import androidx.media3.common.Format
 import androidx.media3.common.Player
 import com.metrolist.music.R
 import com.metrolist.music.db.entities.FormatEntity
+import com.metrolist.music.playback.audio.bitperfect.flacBits
 import com.metrolist.music.playback.MusicAddons
 import com.metrolist.music.playback.PlayerConnection
 
@@ -182,7 +183,7 @@ fun AudioQualityBadge(
     }
     val played = trackFormat.takeIf { it.first == mediaId }?.second?.let { track ->
         PlayedAudio(
-            bitDepth = when (track.pcmEncoding) {
+            bitDepth = track.flacBits() ?: when (track.pcmEncoding) {
                 C.ENCODING_PCM_16BIT -> 16
                 C.ENCODING_PCM_24BIT -> 24
                 C.ENCODING_PCM_32BIT, C.ENCODING_PCM_FLOAT -> 32

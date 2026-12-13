@@ -5,7 +5,6 @@
 
 package com.metrolist.music.ui.screens.settings
 
-import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -72,13 +71,8 @@ import com.metrolist.music.constants.SimilarContent
 import com.metrolist.music.constants.SkipSilenceInstantKey
 import com.metrolist.music.constants.SkipSilenceKey
 import com.metrolist.music.constants.StopMusicOnTaskClearKey
-import com.metrolist.music.constants.UsbDacBitPerfectKey
 import com.metrolist.music.constants.UsbDacFloatOutputKey
 import com.metrolist.music.constants.VarispeedKey
-import com.metrolist.music.playback.audio.bitperfect.BitPerfectStatus
-import com.metrolist.music.playback.audio.bitperfect.isUsbAudioDevice
-import com.metrolist.music.ui.player.rateText
-import com.metrolist.music.ui.component.DefaultDialog
 import com.metrolist.music.ui.component.EnumDialog
 import com.metrolist.music.ui.component.IconButton
 import com.metrolist.music.ui.component.Material3SettingsGroup
@@ -126,22 +120,11 @@ fun PlayerSettings(
         AutomixStyleKey,
         defaultValue = AutomixStyle.BEAT_MATCH
     )
-    val (usbDacBitPerfect, onUsbDacBitPerfectChange) = rememberPreference(
-        UsbDacBitPerfectKey,
-        defaultValue = false
-    )
-    val (usbDacFloatOutput, onUsbDacFloatOutputChange) = rememberPreference(
-        UsbDacFloatOutputKey,
-        defaultValue = false
-    )
-    val playerConnection = LocalPlayerConnection.current
-    val bitPerfectStatus by playerConnection?.bitPerfectStatus?.collectAsStateWithLifecycle()
-        ?: remember { mutableStateOf(BitPerfectStatus()) }
-    val outputDevices by playerConnection?.audioOutputDevices?.collectAsStateWithLifecycle()
-        ?: remember { mutableStateOf(emptyList()) }
-    val attachedUsbDac = remember(outputDevices) { outputDevices.firstOrNull(::isUsbAudioDevice) }
-    val apiSupportsBitPerfect = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-    val offloadBlocked = crossfadeEnabled || automixEnabled || usbDacBitPerfect
+    val (usbDacFloatOutput, onUsbDacFloatOutputChange) = rememberPreference(UsbDacFloatOutputKey, false)
+    val dac = LocalPlayerConnection.current?.service?.dac
+    val dacReady by dac?.ready?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }
+    val offloadBlocked = crossfadeEnabled || automixEnabled || dacReady
+    val dacItems = dacSettingsItems(dac)
     val (persistentQueue, onPersistentQueueChange) = rememberPreference(
         PersistentQueueKey,
         defaultValue = true
@@ -475,41 +458,7 @@ fun PlayerSettings(
                     },
                     onClick = { if (!offloadBlocked) onAudioOffloadChange(!audioOffload) }
                 ))
-                add(Material3SettingsItem(
-                    icon = painterResource(R.drawable.quality_lossless),
-                    title = { Text(stringResource(R.string.usb_dac_bit_perfect)) },
-                    targetKey = R.string.usb_dac_bit_perfect,
-                    description = {
-                        val statusLine = when {
-                            !apiSupportsBitPerfect -> stringResource(R.string.usb_dac_requires_android_14)
-                            bitPerfectStatus.active -> stringResource(
-                                R.string.usb_dac_active_format,
-                                bitPerfectStatus.deviceName ?: "USB DAC",
-                                bitPerfectStatus.outputBits,
-                                rateText(bitPerfectStatus.sampleRateHz),
-                            )
-                            bitPerfectStatus.fallbackReason != null -> stringResource(
-                                R.string.usb_dac_fallback_reason,
-                                bitPerfectStatus.fallbackReason!!,
-                            )
-                            attachedUsbDac != null -> stringResource(
-                                R.string.usb_dac_connected_ready,
-                                attachedUsbDac.productName?.toString().orEmpty().ifBlank { "USB DAC" },
-                            )
-                            else -> stringResource(R.string.usb_dac_no_device)
-                        }
-                        Text("${stringResource(R.string.usb_dac_bit_perfect_desc)}\n$statusLine")
-                    },
-                    trailingContent = {
-                        SettingsSwitch(
-                            checked = apiSupportsBitPerfect && usbDacBitPerfect,
-                            onCheckedChange = onUsbDacBitPerfectChange,
-                            enabled = apiSupportsBitPerfect,
-                        )
-                    },
-                    enabled = apiSupportsBitPerfect,
-                    onClick = { if (apiSupportsBitPerfect) onUsbDacBitPerfectChange(!usbDacBitPerfect) }
-                ))
+                addAll(dacItems)
                 add(Material3SettingsItem(
                     icon = painterResource(R.drawable.headphones),
                     title = { Text(stringResource(R.string.usb_dac_float_output)) },

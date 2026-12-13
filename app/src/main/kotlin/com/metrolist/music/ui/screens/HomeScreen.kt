@@ -112,6 +112,7 @@ import com.metrolist.music.constants.AutoRadioQueueKey
 import com.metrolist.music.constants.GridItemSize
 import com.metrolist.music.constants.GridItemsSizeKey
 import com.metrolist.music.constants.GridThumbnailHeight
+import com.metrolist.music.constants.HomeNicknameKey
 import com.metrolist.music.constants.InnerTubeCookieKey
 import com.metrolist.music.constants.ListItemHeight
 import com.metrolist.music.constants.ListThumbnailSize
@@ -660,6 +661,8 @@ fun HomeScreen(
     val isPlaying by playerConnection.isEffectivelyPlaying.collectAsStateWithLifecycle()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsStateWithLifecycle()
 
+    val nickname by rememberPreference(HomeNicknameKey, "")
+    val artistMix by viewModel.artistMix.collectAsStateWithLifecycle()
     val quickPicks by viewModel.quickPicks.collectAsStateWithLifecycle()
     val forgottenFavorites by viewModel.forgottenFavorites.collectAsStateWithLifecycle()
     val keepListening by viewModel.keepListening.collectAsStateWithLifecycle()
@@ -1184,6 +1187,17 @@ fun HomeScreen(
                 state = lazylistState,
                 contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues(),
             ) {
+                if (selectedChip == null && nickname.isNotBlank()) {
+                    item(key = "home_greeting") {
+                        Text(
+                            text = stringResource(R.string.home_greeting, nickname),
+                            style = MaterialTheme.typography.headlineMedium,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            maxLines = 2,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                    }
+                }
                 item {
                     ChipsRow(
                         chips = homePage?.chips?.map { it to it.title } ?: emptyList(),
@@ -1368,6 +1382,35 @@ fun HomeScreen(
                 }
 
                 if (selectedChip == null) {
+                    artistMix?.let { mix ->
+                        item(key = "artist_mix_title") {
+                            val title = stringResource(R.string.home_artist_mix)
+                            NavigationTitle(
+                                title = title,
+                                onPlayAllClick = if (mix.songs.isNotEmpty() && !isListenTogetherGuest) {
+                                    { playerConnection.playQueue(ListQueue(title = title, items = mix.songs.map { it.toMediaItem() })) }
+                                } else null,
+                            )
+                        }
+                        item(key = "artist_mix") {
+                            if (mix.songs.isEmpty()) {
+                                val status = when {
+                                    mix.loading -> R.string.home_artist_mix_loading
+                                    mix.failed -> R.string.home_artist_mix_error
+                                    else -> R.string.home_artist_mix_empty
+                                }
+                                Text(
+                                    stringResource(status),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                )
+                            } else {
+                                LazyRow(contentPadding = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal).asPaddingValues()) {
+                                    items(mix.songs, key = { it.id }) { ytGridItem(it) }
+                                }
+                            }
+                        }
+                    }
                     item(key = "encore_card") {
                         AnimatedVisibility(visible = shouldShowEncoreCard) {
                             EncoreHomeCard(

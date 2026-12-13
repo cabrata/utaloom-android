@@ -376,6 +376,10 @@ fun NavGraphBuilder.navigationBuilder(
         SettingsScreen(navController, latestVersionName)
     }
 
+    composable("settings/quick_setup") {
+        QuickSetupScreen(firstRun = false, onClose = { navController.navigateUp() })
+    }
+
     composable("settings/appearance") {
         AppearanceSettings(navController, snackbarHostState)
     }

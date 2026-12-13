@@ -14,11 +14,6 @@ import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import java.nio.ByteBuffer
 
-internal class BitPerfectTransportException(
-    message: String,
-    cause: Throwable? = null,
-) : Exception(message, cause)
-
 /**
  * Android 14+ (API 34+) bit-perfect USB mixer transport.
  *
@@ -32,15 +27,13 @@ internal class UsbBitPerfectTransport private constructor(
     private val device: AudioDeviceInfo,
     private val mixer: AudioMixerAttributes,
     private val track: AudioTrack,
-    val sampleRate: Int,
-    val channelCount: Int,
-    val outputBits: Int,
-    val androidEncoding: Int,
-    val channelMask: Int,
-    val bufferBytes: Int,
-    val bufferSizeFrames: Long,
-) {
-    val deviceName: String = device.productName?.toString().orEmpty().ifBlank { "USB DAC" }
+    override val sampleRate: Int,
+    override val channelCount: Int,
+    override val outputBits: Int,
+    override val bufferSizeFrames: Long,
+) : BitPerfectTransport {
+    override val driver = BitPerfectDriver.ANDROID_MIXER
+    override val deviceName: String = device.productName?.toString().orEmpty().ifBlank { "USB DAC" }
 
     @Volatile
     private var failure: String? = null
@@ -69,14 +62,14 @@ internal class UsbBitPerfectTransport private constructor(
         manager.addOnPreferredMixerAttributesChangedListener(Runnable::run, mixerListener)
     }
 
-    fun write(buffer: ByteBuffer): Int {
+    override fun write(buffer: ByteBuffer): Int {
         checkRoute()
         val written = track.write(buffer, buffer.remaining(), AudioTrack.WRITE_NON_BLOCKING)
         if (written < 0) throw BitPerfectTransportException("AudioTrack write failed ($written)")
         return written
     }
 
-    fun play() {
+    override fun play() {
         failure?.let { throw BitPerfectTransportException(it) }
         track.play()
         if (!verifiedRoute()) {
@@ -87,26 +80,26 @@ internal class UsbBitPerfectTransport private constructor(
         nextRouteCheckMs = SystemClock.elapsedRealtime() + ROUTE_CHECK_MS
     }
 
-    fun pause() {
+    override fun pause() {
         if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
             track.pause()
         }
     }
 
-    fun flush() {
+    override fun flush() {
         pause()
         track.flush()
         previousHead = 0L
         headWrap = 0L
     }
 
-    fun stop() {
+    override fun stop() {
         if (track.playState != AudioTrack.PLAYSTATE_STOPPED) {
             track.stop()
         }
     }
 
-    fun playedFrames(): Long {
+    override fun playedFrames(): Long {
         val head = track.playbackHeadPosition.toLong() and 0xFFFFFFFFL
         if (head < previousHead) {
             headWrap += 1L shl 32
@@ -115,7 +108,7 @@ internal class UsbBitPerfectTransport private constructor(
         return headWrap + head
     }
 
-    fun release() {
+    override fun release() {
         runCatching { track.removeOnRoutingChangedListener(routingListener) }
         runCatching { manager.removeOnPreferredMixerAttributesChangedListener(mixerListener) }
         runCatching { track.release() }
@@ -159,24 +152,23 @@ internal class UsbBitPerfectTransport private constructor(
             sampleRate: Int,
             channels: Int,
             sourceBits: Int,
+            convert: Boolean,
         ): UsbBitPerfectTransport {
             val usb = findUsbDevice(manager, preferredDevice)
                 ?: throw BitPerfectTransportException("No USB DAC attached")
 
-            val bitPerfectAttrs = manager.getSupportedMixerAttributes(usb)
-                .filter { it.mixerBehavior == AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT }
-                .filter { it.format.sampleRate == sampleRate && it.format.channelCount == channels }
-                .filter { bitsForEncoding(it.format.encoding) > 0 }
-
-            if (bitPerfectAttrs.isEmpty()) {
-                throw BitPerfectTransportException("DAC does not support $sampleRate Hz bit-perfect")
+            val mask = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
+            val offered = manager.getSupportedMixerAttributes(usb).filter {
+                it.mixerBehavior == AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT &&
+                    it.format.channelMask == mask && bitsForEncoding(it.format.encoding) > 0
             }
-
-            val supportedBits = bitPerfectAttrs.map { bitsForEncoding(it.format.encoding) }
-            val chosenBits = BitPerfectPcm.outputBits(sourceBits, supportedBits)
-                ?: throw BitPerfectTransportException("DAC does not support $sourceBits-bit PCM")
-
-            val selected = bitPerfectAttrs.first { bitsForEncoding(it.format.encoding) == chosenBits }
+            val rate = if (convert) BitPerfectPcm.rankRates(sampleRate, offered.map { it.format.sampleRate }).firstOrNull() else sampleRate
+            val atRate = offered.filter { it.format.sampleRate == rate }
+            val depths = atRate.map { bitsForEncoding(it.format.encoding) }
+            val chosenBits = (if (convert) BitPerfectPcm.dacBits(sourceBits, depths) else BitPerfectPcm.outputBits(sourceBits, depths))
+                ?: throw BitPerfectTransportException("DAC does not support $sampleRate Hz / $sourceBits-bit PCM")
+            val selected = atRate.first { bitsForEncoding(it.format.encoding) == chosenBits }
+            val outputRate = selected.format.sampleRate
 
             val accepted = runCatching {
                 manager.setPreferredMixerAttributes(MEDIA_ATTRIBUTES, usb, selected)
@@ -189,13 +181,12 @@ internal class UsbBitPerfectTransport private constructor(
 
             var track: AudioTrack? = null
             try {
-                val mask = if (channels == 1) AudioFormat.CHANNEL_OUT_MONO else AudioFormat.CHANNEL_OUT_STEREO
-                val minBuf = AudioTrack.getMinBufferSize(sampleRate, mask, selected.format.encoding)
+                val minBuf = AudioTrack.getMinBufferSize(outputRate, mask, selected.format.encoding)
                 if (minBuf <= 0) {
                     throw BitPerfectTransportException("Invalid AudioTrack buffer size ($minBuf)")
                 }
                 val frameBytes = channels * (chosenBits / 8)
-                val bufferBytes = maxOf(minBuf * 2, (sampleRate / 5) * frameBytes)
+                val bufferBytes = maxOf(minBuf * 2, (outputRate / 5) * frameBytes)
 
                 track = AudioTrack.Builder()
                     .setAudioAttributes(MEDIA_ATTRIBUTES)
@@ -206,7 +197,7 @@ internal class UsbBitPerfectTransport private constructor(
 
                 if (track.state != AudioTrack.STATE_INITIALIZED ||
                     !track.setPreferredDevice(usb) ||
-                    track.sampleRate != sampleRate ||
+                    track.sampleRate != outputRate ||
                     track.audioFormat != selected.format.encoding ||
                     track.channelCount != channels
                 ) {
@@ -220,12 +211,9 @@ internal class UsbBitPerfectTransport private constructor(
                     device = usb,
                     mixer = selected,
                     track = track,
-                    sampleRate = sampleRate,
+                    sampleRate = outputRate,
                     channelCount = channels,
                     outputBits = chosenBits,
-                    androidEncoding = selected.format.encoding,
-                    channelMask = mask,
-                    bufferBytes = bufferBytes,
                     bufferSizeFrames = track.bufferSizeInFrames.toLong(),
                 )
             } catch (error: Exception) {

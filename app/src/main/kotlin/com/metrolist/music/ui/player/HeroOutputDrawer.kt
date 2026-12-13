@@ -100,6 +100,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.metrolist.music.LocalPlayerConnection
 import com.metrolist.music.R
 import com.metrolist.music.playback.PlayerConnection
+import com.metrolist.music.playback.audio.bitperfect.BitPerfectStatus
 import com.metrolist.music.playback.audio.bitperfect.isUsbAudioDevice
 import com.metrolist.music.ui.component.AudioOutputExtraRows
 import com.metrolist.music.ui.glass.LocalAppBackdrop
@@ -177,7 +178,7 @@ private fun OutputDrawerBody(playerConnection: PlayerConnection, glass: Boolean,
             .heightIn(max = 480.dp)
             .verticalScroll(rememberScrollState()),
     ) {
-        AudioOutputDeviceRows(playerConnection)
+        AudioOutputDeviceRows(playerConnection, onOpenPipeline)
         AudioOutputExtraRows()
         Spacer(Modifier.height(4.dp))
         OutputVolumeRow(playerConnection, glass)
@@ -247,19 +248,44 @@ private fun PipelinePopup(
 }
 
 @Composable
-private fun AudioOutputDeviceRows(playerConnection: PlayerConnection) {
+internal fun BitPerfectStatus.formatLabel(): String {
+    val label = when {
+        dacLimited -> R.string.dac_converted
+        !exact -> R.string.dac_inexact
+        hiRes -> R.string.audio_quality_hires_lossless
+        else -> R.string.usb_dac_bit_perfect
+    }
+    return stringResource(R.string.dac_active_format, stringResource(label), outputBits, rateText(sampleRateHz))
+}
+
+@Composable
+private fun AudioOutputDeviceRows(playerConnection: PlayerConnection, onOpenPipeline: () -> Unit) {
     val context = LocalContext.current
     val devices by playerConnection.audioOutputDevices.collectAsStateWithLifecycle()
     val selectedId by playerConnection.selectedAudioDeviceId.collectAsStateWithLifecycle()
     val bitPerfect by playerConnection.bitPerfectStatus.collectAsStateWithLifecycle()
     val isCasting by playerConnection.service.castConnectionHandler?.isCasting?.collectAsStateWithLifecycle()
         ?: remember { mutableStateOf(false) }
-    val activeId = if (isCasting) null else activeOutputDevice(context, devices, selectedId)?.id
+    val activeId = when {
+        isCasting -> null
+        bitPerfect.directUsb -> devices.firstOrNull(::isUsbAudioDevice)?.id
+        else -> activeOutputDevice(context, devices, selectedId)?.id
+    }
+    if (!isCasting && bitPerfect.directUsb && activeId == null) {
+        OutputRow(
+            title = bitPerfect.deviceName ?: stringResource(R.string.dac_direct),
+            subtitle = bitPerfect.formatLabel(),
+            iconRes = R.drawable.headphones,
+            active = true,
+            chevron = true,
+            onClick = onOpenPipeline,
+        )
+    }
     devices.forEach { device ->
         val active = device.id == activeId
         val subtitle = when {
             active && bitPerfect.active && isUsbAudioDevice(device) ->
-                "Bit-perfect · ${bitPerfect.outputBits}-bit · ${rateText(bitPerfect.sampleRateHz)}"
+                bitPerfect.formatLabel()
             active -> stringResource(R.string.audio_output_playing)
             else -> null
         }
@@ -319,7 +345,7 @@ private fun AudioPipelineRow(playerConnection: PlayerConnection, onClick: () -> 
     OutputRow(
         title = stringResource(R.string.audio_pipeline),
         subtitle = when {
-            bitPerfect.active -> "Bit-perfect · ${bitPerfect.outputBits}-bit · ${rateText(bitPerfect.sampleRateHz)}"
+            bitPerfect.active -> bitPerfect.formatLabel()
             track == null -> stringResource(R.string.audio_pipeline_subtitle)
             track.offload -> "${stringResource(R.string.pipeline_offload)} · ${rateText(track.sampleRate)}"
             else -> "${encodingText(track.encoding)} · ${rateText(track.sampleRate)}"

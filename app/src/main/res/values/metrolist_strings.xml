@@ -468,8 +468,36 @@
 
     <!-- USB DAC -->
     <string name="usb_dac_section">USB DAC &amp; Bit-Perfect</string>
-    <string name="usb_dac_bit_perfect">USB DAC bit-perfect output</string>
-    <string name="usb_dac_bit_perfect_desc">Send lossless audio directly to a USB DAC at its native rate and bit depth (Android 14+)</string>
+    <string name="usb_dac_bit_perfect">Bit-perfect output</string>
+    <string name="usb_dac_bit_perfect_desc">Lossless tracks bypass effects, crossfade, speed changes and app volume. Other tracks use normal playback.</string>
+    <string name="dac_off_desc">Use Android audio and player effects.</string>
+    <string name="dac_direct">USB DAC (direct driver)</string>
+    <string name="dac_direct_desc">Asks for USB access and drives the DAC directly, without the Android mixer.</string>
+    <string name="dac_android">USB DAC (Android mixer)</string>
+    <string name="dac_android_desc">Use the bit-perfect mode offered by Android 14 or later. No USB access prompt.</string>
+    <string name="dac_exclusive">Built-in DAC (AAudio exclusive)</string>
+    <string name="dac_exclusive_desc">Request exclusive output for wired headphones. Requires Android 8.1 or later.</string>
+    <string name="dac_confirm_title">Enable bit-perfect output?</string>
+    <string name="dac_confirm_body">Turn down your DAC or amplifier first. The signal can be much louder and phone volume keys may stop working.</string>
+    <string name="dac_fixed">Allow DACs without volume control</string>
+    <string name="dac_fixed_desc">Keep this off to use normal playback when safe hardware volume is unavailable.</string>
+    <string name="dac_fixed_confirm">Allow full volume?</string>
+    <string name="dac_fixed_warning">This can be dangerously loud. Only enable this if you can turn down the volume on your DAC or amplifier. Phone volume controls cannot protect your hearing.</string>
+    <string name="dac_convert">Convert unsupported formats</string>
+    <string name="dac_convert_desc">Fit tracks to the sample rates and bit depths your DAC supports. Converted audio is not bit-perfect.</string>
+    <string name="dac_no_wired">Connect wired headphones to use the built-in DAC.</string>
+    <string name="dac_waiting">Waiting for a compatible lossless track</string>
+    <string name="dac_requesting">Waiting for USB permission</string>
+    <string name="dac_permission_denied">USB access was not granted. Normal playback is still available.</string>
+    <string name="dac_retry">Request USB access</string>
+    <string name="dac_unavailable">This format or output is unavailable</string>
+    <string name="dac_unsafe">No safe hardware volume control</string>
+    <string name="dac_converted">Converted</string>
+    <string name="dac_inexact">Not bit-exact</string>
+    <string name="dac_unverified">Not independently verified</string>
+    <string name="dac_volume">DAC volume</string>
+    <string name="dac_level">%1$.1f dB</string>
+    <string name="dac_active_format">%1$s · %2$d-bit · %3$s</string>
     <string name="usb_dac_requires_android_14">Requires Android 14 or newer</string>
     <string name="usb_dac_no_device">No USB DAC connected</string>
     <string name="usb_dac_connected_ready">USB DAC ready: %1$s</string>
@@ -1224,6 +1252,26 @@
         <item>Cue the vocals</item>
         <item>First notes in</item>
     </string-array>
+    <string name="quick_setup">Quick setup</string>
+    <string name="quick_setup_desc">Nickname and favorite artists for Home</string>
+    <string name="quick_setup_name_title">What should we call you?</string>
+    <string name="quick_setup_name_desc">Utaloom uses this name to greet you on Home. It won’t change your account.</string>
+    <string name="quick_setup_nickname">Nickname (optional)</string>
+    <string name="quick_setup_skip">Skip setup</string>
+    <string name="quick_setup_artists_title">Who do you listen to?</string>
+    <string name="quick_setup_artists_desc">Pick artists to hear their songs and similar music on Home. This won’t follow them on YouTube.</string>
+    <string name="quick_setup_search">Search artists</string>
+    <string name="quick_setup_remove">Remove %1$s</string>
+    <string name="quick_setup_loading">Finding artists…</string>
+    <string name="quick_setup_empty">No artists found. Try another name.</string>
+    <string name="quick_setup_error">Couldn’t load artists. Check your connection or pick them later in Settings.</string>
+    <string name="quick_setup_offline">Turn off offline mode to find artists. You can add them later in Settings.</string>
+    <string name="quick_setup_save_error">Couldn’t save your changes. Try again.</string>
+    <string name="home_greeting">Hi, %1$s</string>
+    <string name="home_artist_mix">Your artist mix</string>
+    <string name="home_artist_mix_loading">Finding music from your artists…</string>
+    <string name="home_artist_mix_empty">No songs to show yet. Pull down to try again.</string>
+    <string name="home_artist_mix_error">Couldn’t load your mix. Pull down to try again.</string>
     <string name="search_settings_hint">Search settings</string>
     <string name="settings_no_results">No settings matched</string>
     <string name="settings_search_results">Results</string>

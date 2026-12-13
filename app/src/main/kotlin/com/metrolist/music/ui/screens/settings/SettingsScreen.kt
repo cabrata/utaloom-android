@@ -97,6 +97,12 @@ fun SettingsScreen(
                     title = { Text(stringResource(R.string.account_integrations)) },
                     targetKey = R.string.account_integrations,
                     onClick = { navController.navigate("settings/integrations") }
+                ),
+                Material3SettingsItem(
+                    icon = painterResource(R.drawable.artist),
+                    title = { Text(stringResource(R.string.quick_setup)) },
+                    description = { Text(stringResource(R.string.quick_setup_desc)) },
+                    onClick = { navController.navigate("settings/quick_setup") },
                 )
             )
         )

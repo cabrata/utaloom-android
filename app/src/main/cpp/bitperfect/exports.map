@@ -1,0 +1,5 @@
+{
+    global:
+        Java_com_metrolist_music_playback_audio_bitperfect_*;
+    local: *;
+};

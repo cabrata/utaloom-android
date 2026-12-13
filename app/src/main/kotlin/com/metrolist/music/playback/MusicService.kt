@@ -141,8 +141,6 @@ import com.metrolist.music.constants.DiscordStateTemplateKey
 import com.metrolist.music.constants.DiscordUseDetailsKey
 import com.metrolist.music.constants.DiscordUserStatusKey
 import com.metrolist.music.constants.EnableDiscordRPCKey
-import com.metrolist.music.constants.UsbDacBitPerfectKey
-import com.metrolist.music.constants.UsbDacFloatOutputKey
 import com.metrolist.music.discord.DiscordActivity
 import com.metrolist.music.discord.DiscordDefaults
 import com.metrolist.music.discord.DiscordRpcManager
@@ -216,9 +214,11 @@ import com.metrolist.music.playback.alarm.MusicAlarmStore
 import com.metrolist.music.playback.audio.SilenceDetectorAudioProcessor
 import com.metrolist.music.playback.audio.bitperfect.AudioOutputPolicy
 import com.metrolist.music.playback.audio.bitperfect.BitPerfectAudioSink
+import com.metrolist.music.playback.audio.bitperfect.BitPerfectOutput
 import com.metrolist.music.playback.audio.bitperfect.BitPerfectRoutingSink
-import com.metrolist.music.playback.audio.bitperfect.BitPerfectStatus
-import com.metrolist.music.playback.audio.bitperfect.isUsbAudioDevice
+import com.metrolist.music.playback.audio.bitperfect.DacMode
+import com.metrolist.music.playback.audio.bitperfect.DacSettings
+import com.metrolist.music.playback.audio.bitperfect.flacBits
 import com.metrolist.music.playback.automix.AutomixPlan
 import com.metrolist.music.playback.automix.AutomixPlanner
 import com.metrolist.music.playback.automix.TrackPcmAnalyzer
@@ -335,14 +335,18 @@ class MusicService :
     val audioOutputDevices = _audioOutputDevices.asStateFlow()
     private val _selectedAudioDeviceId = MutableStateFlow<Int?>(null)
     val selectedAudioDeviceId = _selectedAudioDeviceId.asStateFlow()
-    private val _bitPerfectStatus = MutableStateFlow(BitPerfectStatus())
-    val bitPerfectStatus = _bitPerfectStatus.asStateFlow()
+    internal val dac by lazy { BitPerfectOutput(this, scope, ::onDacRouteChanged) }
+    val bitPerfectStatus get() = dac.status
 
-    @Volatile
-    private var usbDacBitPerfect = false
-
-    @Volatile
-    private var usbDacFloatOutput = false
+    private fun onDacRouteChanged(disconnected: Boolean) {
+        if (!::player.isInitialized || !isRunning) return
+        if (disconnected) player.pause()
+        if (isCrossfading) {
+            crossfadeJob?.cancel()
+            cleanupCrossfade(fadingPlayer?.audioSessionId ?: C.AUDIO_SESSION_ID_UNSET)
+        }
+        recreateActivePlayer()
+    }
 
     private var audioFocusRequest: AudioFocusRequest? = null
     private var lastAudioFocusState = AudioManager.AUDIOFOCUS_NONE
@@ -388,7 +392,10 @@ class MusicService :
     }
 
     private lateinit var connectivityManager: ConnectivityManager
+
+    @Inject
     lateinit var connectivityObserver: NetworkConnectivityObserver
+
     val waitingForNetworkConnection = MutableStateFlow(false)
     private val isNetworkConnected = MutableStateFlow(false)
     val currentStreamClient = MutableStateFlow<String?>(null)
@@ -467,7 +474,7 @@ class MusicService :
         private set
     private var secondaryPlayer: ExoPlayer? = null
     private var fadingPlayer: ExoPlayer? = null
-    private var isCrossfading = false
+    @Volatile private var isCrossfading = false
     private var crossfadeJob: Job? = null
     private var taskCleared = false
     private var mediaSession: MediaLibrarySession? = null
@@ -718,9 +725,6 @@ class MusicService :
             override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) {
                 super.onAudioDevicesRemoved(removedDevices)
                 refreshAudioOutputDevices()
-                if (_audioOutputDevices.value.none(::isUsbAudioDevice)) {
-                    _bitPerfectStatus.value = BitPerfectStatus()
-                }
             }
         }
 
@@ -755,8 +759,7 @@ class MusicService :
         // This consolidates ~15 main-thread-blocking DataStore reads into 1.
         startupPrefs = runBlocking(Dispatchers.IO) { dataStore.data.first() }
         offlineMode = startupPrefs!![OfflineModeKey] ?: false
-        usbDacBitPerfect = startupPrefs!![UsbDacBitPerfectKey] ?: false
-        usbDacFloatOutput = startupPrefs!![UsbDacFloatOutputKey] ?: false
+        dac.configure(DacSettings(startupPrefs!!))
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         refreshAudioOutputDevices()
 
@@ -863,7 +866,6 @@ class MusicService :
         }, MoreExecutors.directExecutor())
 
         connectivityManager = getSystemService()!!
-        connectivityObserver = NetworkConnectivityObserver(this)
 
         isScreenOff = getSystemService<PowerManager>()?.isInteractive == false
         val screenStateFilter =
@@ -1102,7 +1104,7 @@ class MusicService :
             dataStore.data.map { it[AudioOffload] ?: false },
             dataStore.data.map { it[CrossfadeEnabledKey] ?: false },
             dataStore.data.map { it[AutomixEnabledKey] ?: false },
-            dataStore.data.map { it[UsbDacBitPerfectKey] ?: false },
+            dac.ready,
         ) { offloadPref, crossfadeEnabled, automix, bitPerfect ->
             // Force disable offload when crossfade, Automix, or bit-perfect USB DAC is active
             if (crossfadeEnabled || automix || bitPerfect) false else offloadPref
@@ -1125,26 +1127,7 @@ class MusicService :
                 recreateActivePlayer()
             }
 
-        var isFirstUsbDacEmit = true
-        dataStore.data
-            .map { (it[UsbDacBitPerfectKey] ?: false) to (it[UsbDacFloatOutputKey] ?: false) }
-            .distinctUntilChanged()
-            .collectLatest(scope) { (bitPerfect, floatOutput) ->
-                usbDacBitPerfect = bitPerfect
-                usbDacFloatOutput = floatOutput
-                if (!bitPerfect) {
-                    _bitPerfectStatus.value = BitPerfectStatus()
-                }
-                if (isFirstUsbDacEmit) {
-                    isFirstUsbDacEmit = false
-                    return@collectLatest
-                }
-                if (bitPerfect && isCrossfading) {
-                    crossfadeJob?.cancel()
-                    cleanupCrossfade(fadingPlayer?.audioSessionId ?: C.AUDIO_SESSION_ID_UNSET)
-                }
-                recreateActivePlayer()
-            }
+        dataStore.data.map { DacSettings(it) }.distinctUntilChanged().collect(scope) { dac.configure(it) }
 
         // Initialize Discord RPC manager (rehydrates token, reconnects gateway)
         if (!DiscordRpcManager.isInitialized()) {
@@ -1576,7 +1559,8 @@ class MusicService :
                         .setBackBuffer(BACK_BUFFER_MS, true)
                         .build(),
                 )
-                .setHandleAudioBecomingNoisy(true)
+                // Claiming a direct USB interface removes Android's audio route. USB detach is handled separately.
+                .setHandleAudioBecomingNoisy(!(dac.settings.mode == DacMode.USB_DIRECT && dac.ready.value))
                 .setWakeMode(C.WAKE_MODE_NETWORK)
                 .setAudioAttributes(
                     AudioAttributes
@@ -1599,25 +1583,12 @@ class MusicService :
         playerTransitionFilters[player] = transitionFilter
         equalizerService.addAudioProcessor(eqProcessor)
 
-        if (prefs != null) {
-            val offload = prefs[AudioOffload] ?: false
-            val crossfade = prefs[CrossfadeEnabledKey] ?: false
-            val automix = prefs[AutomixEnabledKey] ?: false
-            val bitPerfect = prefs[UsbDacBitPerfectKey] ?: false
-            player.setOffloadEnabled(if (crossfade || automix || bitPerfect) false else offload)
-            player.skipSilenceEnabled = prefs[SkipSilenceKey] ?: false
-        } else {
-            player.apply {
-                runBlocking {
-                    val offload = dataStore.get(AudioOffload, false)
-                    val crossfade = dataStore.get(CrossfadeEnabledKey, false)
-                    val automix = dataStore.get(AutomixEnabledKey, false)
-                    val bitPerfect = dataStore.get(UsbDacBitPerfectKey, false)
-                    setOffloadEnabled(if (crossfade || automix || bitPerfect) false else offload)
-                    skipSilenceEnabled = dataStore.get(SkipSilenceKey, false)
-                }
-            }
-        }
+        val playbackPrefs = prefs ?: runBlocking(Dispatchers.IO) { dataStore.data.first() }
+        player.setOffloadEnabled(
+            playbackPrefs[AudioOffload] == true && playbackPrefs[CrossfadeEnabledKey] != true &&
+                playbackPrefs[AutomixEnabledKey] != true && !dac.ready.value,
+        )
+        player.skipSilenceEnabled = playbackPrefs[SkipSilenceKey] ?: false
         player.addAnalyticsListener(PlaybackStatsListener(false, this@MusicService))
         player.addAnalyticsListener(
             object : AnalyticsListener {
@@ -1657,7 +1628,8 @@ class MusicService :
         listOfNotNull(secondaryPlayer, fadingPlayer)
             .filterNot { it === activePlayer }
             .forEach { target -> runCatching { target.setPreferredAudioDevice(device) } }
-        if (activePlayer.playbackState != Player.STATE_IDLE && !activePlayer.isPlaying) activePlayer.play()
+        if (deviceId != null && activePlayer.playbackState != Player.STATE_IDLE && !activePlayer.isPlaying) activePlayer.play()
+        dac.select(device)
         return true
     }
 
@@ -1670,8 +1642,10 @@ class MusicService :
             .groupBy { it.productName?.toString().orEmpty() to audioOutputKind(it.type) }
             .map { (_, same) -> same.minBy { audioOutputPreference(it.type) } }
         _audioOutputDevices.value = devices
-        val selectedId = _selectedAudioDeviceId.value ?: return
-        if (devices.none { it.id == selectedId }) selectAudioDevice(null)
+        val selectedId = _selectedAudioDeviceId.value
+        if (selectedId != null && devices.none { it.id == selectedId }) selectAudioDevice(null)
+        dac.usb.refresh()
+        dac.updateRoute()
     }
 
     private fun audioOutputKind(type: Int): Int? = when (type) {
@@ -4499,7 +4473,7 @@ class MusicService :
                 pl to selectedFormat
             }
             val played = playedFormat?.let { track ->
-                val bits = when (track.pcmEncoding) {
+                val bits = track.flacBits() ?: when (track.pcmEncoding) {
                     C.ENCODING_PCM_16BIT -> 16
                     C.ENCODING_PCM_24BIT -> 24
                     C.ENCODING_PCM_32BIT, C.ENCODING_PCM_FLOAT -> 32
@@ -4938,7 +4912,7 @@ class MusicService :
             _selectedAudioDeviceId.value,
         )
         private val effectiveFloatOutput = AudioOutputPolicy.shouldUseFloatOutput(
-            enabled = usbDacFloatOutput,
+            enabled = dac.settings.floatOutput,
             device = activeRouteDevice,
         )
 
@@ -4952,7 +4926,7 @@ class MusicService :
             eventListener: AudioRendererEventListener,
             out: ArrayList<Renderer>,
         ) {
-            val safeSelector = if (effectiveFloatOutput) {
+            val safeSelector = if (effectiveFloatOutput || dac.ready.value) {
                 MediaCodecSelector { mimeType, requiresSecureDecoder, requiresTunnelingDecoder ->
                     mediaCodecSelector.getDecoderInfos(mimeType, requiresSecureDecoder, requiresTunnelingDecoder)
                         .filterNot { AudioOutputPolicy.isUnsafeFloatFlacDecoder(it.name) }
@@ -4981,6 +4955,11 @@ class MusicService :
                     eventListener,
                     audioSink,
                 ) {
+                    override fun onOutputFormatChanged(format: Format, mediaFormat: android.media.MediaFormat?) {
+                        (audioSink as? BitPerfectRoutingSink)?.sourceFormat = format
+                        super.onOutputFormatChanged(format, mediaFormat)
+                    }
+
                     override fun getCodecOperatingRateV23(
                         targetPlaybackSpeed: Float,
                         format: Format,
@@ -5016,16 +4995,8 @@ class MusicService :
                     ),
                 ).build()
 
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                return normalSink
-            }
-            val bitPerfectSink = BitPerfectAudioSink(
-                context = this@MusicService,
-                isEnabled = { usbDacBitPerfect },
-                isTransitioning = { isCrossfading },
-                onStatusChanged = { status -> _bitPerfectStatus.value = status },
-            )
-            return BitPerfectRoutingSink(normalSink, bitPerfectSink)
+            if (!dac.ready.value) return normalSink
+            return BitPerfectRoutingSink(normalSink, BitPerfectAudioSink(dac), { !isCrossfading }, dac::clearFailure)
         }
     }
 
@@ -5240,6 +5211,7 @@ class MusicService :
 
     override fun onDestroy() {
         isRunning = false
+        dac.usb.watch(false)
 
         if (!::player.isInitialized) {
             try {
@@ -5275,7 +5247,6 @@ class MusicService :
             DiscordRpcManager.disconnect()
         }
         DiscordRpcManager.destroy()
-        connectivityObserver.unregister()
         abandonAudioFocus()
         closeAudioEffectSession()
         mediaLibrarySessionCallback.release()
@@ -5307,6 +5278,7 @@ class MusicService :
         super.onBind(intent) ?: binder.also {
             // The app UI rebinding to a still-alive instance means the user is back.
             taskCleared = false
+            dac.usb.refresh()
         }
 
     // Android caches the binder and skips onBind for a repeat bind; returning true routes it to onRebind.
@@ -5318,7 +5290,10 @@ class MusicService :
     override fun onRebind(intent: Intent?) {
         super.onRebind(intent)
         // Same test as onBind: only the app's own binder, not a Media3 session/browser controller.
-        if (intent?.action == null) taskCleared = false
+        if (intent?.action == null) {
+            taskCleared = false
+            dac.usb.refresh()
+        }
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
@@ -5848,7 +5823,7 @@ class MusicService :
         crossfadeMessage = null
         activeAutomixPlan = null
 
-        if (_bitPerfectStatus.value.active) return
+        if (bitPerfectStatus.value.active) return
         val transitionActive = automixEnabled || crossfadeEnabled
         if (!transitionActive || player.duration == C.TIME_UNSET) return
         if (crossfadeGapless && isNextItemGapless()) return
@@ -5906,7 +5881,7 @@ class MusicService :
     }
 
     private fun startCrossfade() {
-        if (isCrossfading || _bitPerfectStatus.value.active) return
+        if (isCrossfading || bitPerfectStatus.value.active) return
 
         val repeatMode = player.repeatMode
         val shuffleModeEnabled = player.shuffleModeEnabled

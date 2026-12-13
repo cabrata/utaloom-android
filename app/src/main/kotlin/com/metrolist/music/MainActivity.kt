@@ -91,6 +91,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -168,6 +169,7 @@ import com.metrolist.music.constants.PauseSearchHistoryKey
 import com.metrolist.music.constants.PreferredLyricsProvider
 import com.metrolist.music.constants.PreferredLyricsProviderKey
 import com.metrolist.music.constants.PureBlackKey
+import com.metrolist.music.constants.QuickSetupDoneKey
 import com.metrolist.music.constants.SYSTEM_DEFAULT
 import com.metrolist.music.constants.SelectedThemeColorKey
 import com.metrolist.music.constants.SimpMusicMigrationDoneKey
@@ -202,6 +204,7 @@ import com.metrolist.music.ui.component.rememberBottomSheetState
 import com.metrolist.music.ui.component.shimmer.ShimmerTheme
 import com.metrolist.music.ui.menu.YouTubeSongMenu
 import com.metrolist.music.ui.player.BottomSheetPlayer
+import com.metrolist.music.ui.screens.QuickSetupScreen
 import com.metrolist.music.ui.screens.Screens
 import com.metrolist.music.ui.screens.navigationBuilder
 import com.metrolist.music.ui.screens.settings.ChangelogScreen
@@ -228,6 +231,7 @@ import com.metrolist.music.utils.SyncUtils
 import com.metrolist.music.utils.ArtistNameAliases
 import com.metrolist.music.utils.Updater
 import com.metrolist.music.utils.dataStore
+import com.metrolist.music.utils.needsQuickSetup
 import com.metrolist.music.utils.safeDataStoreEdit
 import com.metrolist.music.utils.get
 import com.metrolist.music.utils.rememberEnumPreference
@@ -283,6 +287,8 @@ class MainActivity : FragmentActivity() {
     private var pendingIntent: Intent? = null
     private var collapsePlayerForIntent: (() -> Unit)? = null
     private var latestVersionName by mutableStateOf(BuildConfig.BASE_VERSION_NAME)
+    private var showQuickSetup by mutableStateOf<Boolean?>(null)
+    private var showVersionChanges = false
 
     // Keep PlayerConnection as regular property - NOT mutableStateOf to prevent UI recomposition
     // when it becomes null during onStop. Only update the snapshot for Compose when needed.
@@ -332,12 +338,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // Request notification permission on Android 13+
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1000)
-            }
-        }
+        playerConnection?.service?.dac?.usb?.refresh()
 
         // Start the playback service explicitly once so it can outlive binding.
         // Re-issuing startForegroundService() while an existing service instance is already
@@ -448,6 +449,19 @@ class MainActivity : FragmentActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             val preferences = dataStore.data.first()
             val currentVersion = BuildConfig.BASE_VERSION_NAME
+            val needsSetup = needsQuickSetup(preferences)
+            val lastVersion = preferences[LastSeenVersionKey]
+            // Decide before any migration writes a version. Persist pending setup across recreation.
+            if (preferences[QuickSetupDoneKey] == null || lastVersion != currentVersion) {
+                safeDataStoreEdit { settings ->
+                    if (settings[QuickSetupDoneKey] == null) settings[QuickSetupDoneKey] = !needsSetup
+                    settings[LastSeenVersionKey] = currentVersion
+                }
+            }
+            withContext(Dispatchers.Main) {
+                showVersionChanges = !lastVersion.isNullOrBlank() && lastVersion != currentVersion
+                showQuickSetup = needsSetup
+            }
 
             // SimpMusic Removal Migration
             if (preferences[SimpMusicMigrationDoneKey] != true) {
@@ -470,7 +484,6 @@ class MainActivity : FragmentActivity() {
                         settings[PreferredLyricsProviderKey] = PreferredLyricsProvider.LRCLIB.name
                     }
                     settings[SimpMusicMigrationDoneKey] = true
-                    settings[LastSeenVersionKey] = currentVersion
                 }
             }
 
@@ -479,12 +492,6 @@ class MainActivity : FragmentActivity() {
                 safeDataStoreEdit { settings ->
                     settings[VideoThumbnailMigrationDoneKey] = true
                 }
-            }
-        }
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            safeDataStoreEdit { settings ->
-                settings[LastSeenVersionKey] = BuildConfig.BASE_VERSION_NAME
             }
         }
 
@@ -613,8 +620,6 @@ class MainActivity : FragmentActivity() {
         val (selectedThemeColorInt) = rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
         val selectedThemeColor = Color(selectedThemeColorInt)
 
-        val showChangelog = rememberSaveable { mutableStateOf(false) }
-
         var themeColor by rememberSaveable(stateSaver = ColorSaver) {
             mutableStateOf(selectedThemeColor)
         }
@@ -732,15 +737,29 @@ class MainActivity : FragmentActivity() {
                 val bottomInset = with(density) { windowsInsets.getBottom(density).toDp() }
                 val bottomInsetDp = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()
 
-                val navController = rememberNavController()
-
-                LaunchedEffect(Unit) {
-                    val lastSeenVersion = dataStore.data.first()[LastSeenVersionKey] ?: ""
-                    val currentVersion = BuildConfig.BASE_VERSION_NAME
-                    if (lastSeenVersion != currentVersion) {
-                        showChangelog.value = true
+                when (showQuickSetup) {
+                    null -> return@BoxWithConstraints
+                    true -> {
+                        LifecycleResumeEffect(useDarkTheme) {
+                            setSystemBarAppearance(useDarkTheme)
+                            onPauseOrDispose {}
+                        }
+                        QuickSetupScreen(firstRun = true, onClose = { showQuickSetup = false })
+                        return@BoxWithConstraints
                     }
+                    false -> Unit
                 }
+
+                LifecycleStartEffect(Unit) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        ActivityCompat.requestPermissions(this@MainActivity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1000)
+                    }
+                    onStopOrDispose {}
+                }
+                val showChangelog = rememberSaveable { mutableStateOf(showVersionChanges) }
+                val navController = rememberNavController()
 
                 val homeViewModel: HomeViewModel = hiltViewModel()
                 val accountImageUrl by homeViewModel.accountImageUrl.collectAsStateWithLifecycle()
@@ -823,8 +842,8 @@ class MainActivity : FragmentActivity() {
                     derivedStateOf { navBackStackEntry?.destination?.route }
                 }
 
-                // Encore and web sign-in pages draw edge to edge, without the mini player or rail.
-                val isFullScreenRoute = currentRoute in setOf("encore", "login", "add_account", "switch_channel", "settings/spotify_login")
+                // Focused pages draw edge to edge, without the mini player or rail.
+                val isFullScreenRoute = currentRoute in setOf("encore", "login", "add_account", "switch_channel", "settings/spotify_login", "settings/quick_setup")
 
                 val inSearchScreen by remember {
                     derivedStateOf { currentRoute?.startsWith("search/") == true }

@@ -1,0 +1,20 @@
+Utaloom Android audio drivers
+
+Adapted from BitChord, Copyright (C) 2026 BitChord Project
+https://github.com/kushagrasinghx/BitChord/tree/06b658585891248bb7dafa117000b22540a96673/app/src/main
+Parts adapted by BitChord from Mornye, Copyright 2026 zarzet
+https://github.com/mornyeapp/Mornye
+
+The Android USB transport, AAudio transport, USB control, descriptors, and
+PCM helpers marked LGPL-3.0-only retain their original license. See LGPL-3.0.txt
+and GPL-3.0.txt. The Media3 sink, transport interface, idle scheduler, format
+converter and volume identity helper with Apache headers are licensed under
+Apache-2.0.txt. Other BitChord files without separate terms: GPL-3.0.txt.
+Utaloom changes: JNI bindings, package names, native build, Media3 1.10 API,
+output selection, telemetry, routing and service integration.
+
+Native dependencies built from source (app/src/main/cpp/CMakeLists.txt):
+libusb 1.0.27, Copyright libusb contributors (LGPL-2.1.txt)
+https://github.com/libusb/libusb/releases/tag/v1.0.27
+Oboe 1.11.0, Copyright The Android Open Source Project (Apache-2.0.txt)
+https://github.com/google/oboe/tree/1.11.0

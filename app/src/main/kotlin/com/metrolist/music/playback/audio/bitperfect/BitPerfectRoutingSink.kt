@@ -17,13 +17,15 @@ import timber.log.Timber
 import java.nio.ByteBuffer
 
 /**
- * Routes each configured stream to [bitPerfect] when eligible on Android 14+ USB DAC,
+ * Routes each configured stream to [bitPerfect] when eligible on the selected DAC,
  * or to [normal] otherwise, falling back seamlessly to [normal] if the DAC refuses.
  */
 @OptIn(UnstableApi::class)
 internal class BitPerfectRoutingSink(
     private val normal: AudioSink,
     private val bitPerfect: BitPerfectAudioSink,
+    private val canUseDac: () -> Boolean,
+    private val onNormalOutput: () -> Unit,
 ) : AudioSink {
 
     private data class LastConfig(
@@ -32,6 +34,7 @@ internal class BitPerfectRoutingSink(
         val outputChannels: IntArray?,
     )
 
+    var sourceFormat: Format? = null
     private var active: AudioSink = normal
     private var retiring: AudioSink? = null
     private var lastConfig: LastConfig? = null
@@ -46,8 +49,9 @@ internal class BitPerfectRoutingSink(
         outputChannels: IntArray?,
     ) {
         lastConfig = LastConfig(inputFormat, specifiedBufferSize, outputChannels)
-        val target = if (bitPerfect.canAccept(inputFormat)) {
+        val target = if (canUseDac() && isLosslessSource(sourceFormat?.sampleMimeType) && bitPerfect.canAccept(inputFormat)) {
             try {
+                bitPerfect.sourceBitDepth = sourceFormat?.flacBits()
                 bitPerfect.configure(inputFormat, specifiedBufferSize, outputChannels)
                 bitPerfect
             } catch (error: AudioSink.ConfigurationException) {
@@ -59,6 +63,7 @@ internal class BitPerfectRoutingSink(
             normal.configure(inputFormat, specifiedBufferSize, outputChannels)
             normal
         }
+        if (target === normal) onNormalOutput()
         switchTo(target)
     }
 
@@ -75,16 +80,17 @@ internal class BitPerfectRoutingSink(
             if (playing) active.play()
         }
         if (active !== bitPerfect) {
+            if (bitPerfect.holdsNormalOutput()) return false
             return active.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
         }
         return try {
             bitPerfect.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
         } catch (error: AudioSink.InitializationException) {
             fallBack(error)
-            normal.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
+            !bitPerfect.holdsNormalOutput() && normal.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
         } catch (error: AudioSink.WriteException) {
             fallBack(error)
-            normal.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
+            !bitPerfect.holdsNormalOutput() && normal.handleBuffer(buffer, presentationTimeUs, encodedAccessUnitCount)
         }
     }
 
@@ -151,10 +157,10 @@ internal class BitPerfectRoutingSink(
     override fun handleDiscontinuity() = active.handleDiscontinuity()
 
     override fun supportsFormat(format: Format): Boolean =
-        bitPerfect.canAccept(format) || normal.supportsFormat(format)
+        (canUseDac() && bitPerfect.canAccept(format)) || normal.supportsFormat(format)
 
     override fun getFormatSupport(format: Format): Int =
-        if (bitPerfect.canAccept(format)) {
+        if (canUseDac() && bitPerfect.canAccept(format)) {
             AudioSink.SINK_FORMAT_SUPPORTED_DIRECTLY
         } else {
             normal.getFormatSupport(format)

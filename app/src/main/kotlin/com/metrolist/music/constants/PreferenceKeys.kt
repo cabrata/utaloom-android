@@ -173,7 +173,10 @@ enum class AutomixStyle {
     BASS_SWAP,
 }
 
-val UsbDacBitPerfectKey = booleanPreferencesKey("usbDacBitPerfect")
+val UsbDacBitPerfectKey = booleanPreferencesKey("usbDacBitPerfect") // Pre-driver Android mixer preference
+val DacModeKey = stringPreferencesKey("dacMode")
+val DacConvertKey = booleanPreferencesKey("dacConvert")
+val DacFixedVolumeKey = booleanPreferencesKey("dacFixedVolume")
 val UsbDacFloatOutputKey = booleanPreferencesKey("usbDacFloatOutput")
 
 val MaxImageCacheSizeKey = intPreferencesKey("maxImageCacheSize")
@@ -286,6 +289,11 @@ val ShowEncoreCardKey = booleanPreferencesKey("show_wrapped_card")
 val EncoreSeenYearKey = intPreferencesKey("wrapped_seen_year")
 val LastSeenVersionKey = stringPreferencesKey("lastSeenVersion")
 val RandomizeHomeOrderKey = booleanPreferencesKey("randomizeHomeOrder")
+
+// Device-local personalization, separate from YouTube account data.
+val QuickSetupDoneKey = booleanPreferencesKey("quickSetupDone")
+val HomeNicknameKey = stringPreferencesKey("homeNickname")
+val HomeArtistsKey = stringPreferencesKey("homeArtists")
 
 val ShowLikedPlaylistKey = booleanPreferencesKey("show_liked_playlist")
 val ShowDownloadedPlaylistKey = booleanPreferencesKey("show_downloaded_playlist")
