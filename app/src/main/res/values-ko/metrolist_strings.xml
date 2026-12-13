@@ -1223,4 +1223,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s 다운로드 준비 완료.</string>
 
     <string name="youtube_playlist_fallback">YouTube 재생목록</string>
+    <string name="quick_setup">빠른 설정</string>
+    <string name="quick_setup_desc">Listen Together에서 사용할 이름과 홈에 표시할 좋아하는 아티스트</string>
+    <string name="quick_setup_name_title">어떻게 불러 드릴까요?</string>
+    <string name="quick_setup_name_desc">홈에서 인사할 때 이 이름을 사용해요. Listen Together 방에서는 친구들에게도 이 이름이 보여요.</string>
+    <string name="quick_setup_account_title">즐겨 듣던 음악을 여기서도 만나세요</string>
+    <string name="quick_setup_account_desc">Google로 로그인하면 YouTube Music 보관함을 동기화하고 맞춤 추천을 볼 수 있어요.</string>
+    <string name="quick_setup_sign_in">Google로 계속하기</string>
+    <string name="quick_setup_skip_sign_in">건너뛰고 아티스트 선택</string>
+    <string name="quick_setup_open_home">음악 듣기 시작</string>
+    <string name="quick_setup_nickname">이름(선택사항)</string>
+    <string name="quick_setup_skip">설정 건너뛰기</string>
+    <string name="quick_setup_artists_title">좋아하는 아티스트를 선택하세요</string>
+    <string name="quick_setup_artists_desc">좋아하는 아티스트를 탭하면 홈의 믹스에 취향이 반영돼요.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">아티스트 %1$d명 선택됨</item>
+    </plurals>
+    <string name="quick_setup_search">아티스트 검색</string>
+    <string name="quick_setup_remove">%1$s 삭제</string>
+    <string name="quick_setup_loading">아티스트 검색 중…</string>
+    <string name="quick_setup_empty">아티스트를 찾을 수 없어요. 다른 이름으로 검색해 보세요.</string>
+    <string name="quick_setup_error">아티스트를 불러올 수 없어요. 연결 상태를 확인하거나 나중에 설정에서 선택하세요.</string>
+    <string name="quick_setup_offline">아티스트를 검색하려면 오프라인 모드를 끄세요. 나중에 설정에서 추가할 수도 있어요.</string>
+    <string name="quick_setup_save_error">변경사항을 저장할 수 없어요. 다시 시도하세요.</string>
 </resources>

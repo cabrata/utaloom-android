@@ -1201,4 +1201,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s está listo para descargarse.</string>
 
     <string name="youtube_playlist_fallback">Lista de reproducción de YouTube</string>
+    <string name="quick_setup">Configuración rápida</string>
+    <string name="quick_setup_desc">Tu nombre en Escuchar juntos y tus artistas favoritos en Inicio</string>
+    <string name="quick_setup_name_title">¿Cómo quieres que te llamemos?</string>
+    <string name="quick_setup_name_desc">Te saludaremos con este nombre en Inicio. Tus amigos lo verán en las salas de Escuchar juntos.</string>
+    <string name="quick_setup_account_title">Lleva tu música contigo</string>
+    <string name="quick_setup_account_desc">Inicia sesión con Google para sincronizar tu biblioteca de YouTube Music y ver tus recomendaciones.</string>
+    <string name="quick_setup_sign_in">Continuar con Google</string>
+    <string name="quick_setup_skip_sign_in">Omitir este paso y elegir artistas</string>
+    <string name="quick_setup_open_home">Empezar a escuchar</string>
+    <string name="quick_setup_nickname">Tu nombre (opcional)</string>
+    <string name="quick_setup_skip">Omitir la configuración</string>
+    <string name="quick_setup_artists_title">Elige tus artistas</string>
+    <string name="quick_setup_artists_desc">Toca tus favoritos para personalizar la mezcla de Inicio.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artista seleccionado</item>
+        <item quantity="many">%1$d de artistas seleccionados</item>
+        <item quantity="other">%1$d artistas seleccionados</item>
+    </plurals>
+    <string name="quick_setup_search">Buscar artistas</string>
+    <string name="quick_setup_remove">Quitar a %1$s</string>
+    <string name="quick_setup_loading">Buscando artistas…</string>
+    <string name="quick_setup_empty">No se encontraron artistas. Prueba con otro nombre.</string>
+    <string name="quick_setup_error">No se pudieron cargar los artistas. Revisa tu conexión o elígelos más tarde en Configuración.</string>
+    <string name="quick_setup_offline">Desactiva el modo sin conexión para buscar artistas. Puedes agregarlos más tarde en Configuración.</string>
+    <string name="quick_setup_save_error">No se pudieron guardar los cambios. Inténtalo de nuevo.</string>
 </resources>

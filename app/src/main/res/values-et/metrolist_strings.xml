@@ -1234,4 +1234,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s on allalaadimiseks valmis.</string>
 
     <string name="youtube_playlist_fallback">YouTube\'i esitusloend</string>
+    <string name="quick_setup">Kiirseadistus</string>
+    <string name="quick_setup_desc">Sinu nimi funktsiooni „Kuula koos“ tubades ja lemmikartistid avalehel</string>
+    <string name="quick_setup_name_title">Kuidas peaksime sind kutsuma?</string>
+    <string name="quick_setup_name_desc">Tervitame sind avalehel selle nimega. Sõbrad näevad seda funktsiooni „Kuula koos“ tubades.</string>
+    <string name="quick_setup_account_title">Võta oma muusika kaasa</string>
+    <string name="quick_setup_account_desc">Logi Google’i kontoga sisse, et sünkroonida oma YouTube Musicu kogu ja näha soovitusi.</string>
+    <string name="quick_setup_sign_in">Jätka Google’i kontoga</string>
+    <string name="quick_setup_skip_sign_in">Jäta vahele ja vali artistid</string>
+    <string name="quick_setup_open_home">Alusta kuulamist</string>
+    <string name="quick_setup_nickname">Sinu nimi (valikuline)</string>
+    <string name="quick_setup_skip">Jäta seadistus vahele</string>
+    <string name="quick_setup_artists_title">Vali oma artistid</string>
+    <string name="quick_setup_artists_desc">Puuduta lemmikuid, et kohandada avalehe miksi.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Valitud on %1$d artist</item>
+        <item quantity="other">Valitud on %1$d artisti</item>
+    </plurals>
+    <string name="quick_setup_search">Otsi artiste</string>
+    <string name="quick_setup_remove">Eemalda %1$s</string>
+    <string name="quick_setup_loading">Artistide otsimine…</string>
+    <string name="quick_setup_empty">Artiste ei leitud. Proovi teist nime.</string>
+    <string name="quick_setup_error">Artiste ei saanud laadida. Kontrolli ühendust või vali artistid hiljem seadetes.</string>
+    <string name="quick_setup_offline">Artistide leidmiseks lülita võrguühenduseta režiim välja. Saad artistid hiljem seadetes lisada.</string>
+    <string name="quick_setup_save_error">Muudatusi ei saanud salvestada. Proovi uuesti.</string>
 </resources>

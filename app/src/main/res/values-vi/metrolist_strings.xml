@@ -1225,4 +1225,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s đã sẵn sàng để tải xuống.</string>
 
     <string name="youtube_playlist_fallback">Danh sách phát YouTube</string>
+    <string name="quick_setup">Thiết lập nhanh</string>
+    <string name="quick_setup_desc">Tên của bạn trong phòng Nghe cùng nhau và nghệ sĩ yêu thích trên Trang chủ</string>
+    <string name="quick_setup_name_title">Bạn muốn được gọi là gì?</string>
+    <string name="quick_setup_name_desc">Chúng tôi sẽ dùng tên này để chào bạn trên Trang chủ. Bạn bè sẽ thấy tên này trong các phòng Nghe cùng nhau.</string>
+    <string name="quick_setup_account_title">Mang âm nhạc của bạn theo cùng</string>
+    <string name="quick_setup_account_desc">Đăng nhập bằng Google để đồng bộ hóa thư viện YouTube Music và xem các đề xuất dành cho bạn.</string>
+    <string name="quick_setup_sign_in">Tiếp tục bằng Google</string>
+    <string name="quick_setup_skip_sign_in">Bỏ qua và chọn nghệ sĩ</string>
+    <string name="quick_setup_open_home">Bắt đầu nghe nhạc</string>
+    <string name="quick_setup_nickname">Tên của bạn (không bắt buộc)</string>
+    <string name="quick_setup_skip">Bỏ qua thiết lập</string>
+    <string name="quick_setup_artists_title">Chọn nghệ sĩ bạn yêu thích</string>
+    <string name="quick_setup_artists_desc">Nhấn vào nghệ sĩ yêu thích để danh sách nhạc kết hợp trên Trang chủ hợp gu bạn hơn.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">Đã chọn %1$d nghệ sĩ</item>
+    </plurals>
+    <string name="quick_setup_search">Tìm nghệ sĩ</string>
+    <string name="quick_setup_remove">Xóa %1$s</string>
+    <string name="quick_setup_loading">Đang tìm nghệ sĩ…</string>
+    <string name="quick_setup_empty">Không tìm thấy nghệ sĩ nào. Hãy thử tên khác.</string>
+    <string name="quick_setup_error">Không tải được danh sách nghệ sĩ. Hãy kiểm tra kết nối hoặc chọn nghệ sĩ sau trong phần Cài đặt.</string>
+    <string name="quick_setup_offline">Tắt chế độ ngoại tuyến để tìm nghệ sĩ. Bạn có thể thêm nghệ sĩ sau trong phần Cài đặt.</string>
+    <string name="quick_setup_save_error">Không lưu được thay đổi. Hãy thử lại.</string>
 </resources>

@@ -1406,4 +1406,30 @@
     <string name="utaloom_update_available_message">Utaloom Android %s je pripravljen za prenos.</string>
 
     <string name="youtube_playlist_fallback">Predvajalni seznam YouTube</string>
+    <string name="quick_setup">Hitra nastavitev</string>
+    <string name="quick_setup_desc">Tvoje ime v sobah »Poslušaj skupaj« in priljubljeni izvajalci na domači strani</string>
+    <string name="quick_setup_name_title">Kako naj te kličemo?</string>
+    <string name="quick_setup_name_desc">S tem imenom te bomo pozdravili na domači strani. Prijatelji ga bodo videli v sobah »Poslušaj skupaj«.</string>
+    <string name="quick_setup_account_title">Vzemi svojo glasbo s seboj</string>
+    <string name="quick_setup_account_desc">Prijavi se z Google Računom, da sinhroniziraš knjižnico v YouTube Music in si ogledaš priporočila zase.</string>
+    <string name="quick_setup_sign_in">Nadaljuj z Google Računom</string>
+    <string name="quick_setup_skip_sign_in">Preskoči in izberi izvajalce</string>
+    <string name="quick_setup_open_home">Začni poslušati</string>
+    <string name="quick_setup_nickname">Tvoje ime (neobvezno)</string>
+    <string name="quick_setup_skip">Preskoči nastavitev</string>
+    <string name="quick_setup_artists_title">Izberi izvajalce</string>
+    <string name="quick_setup_artists_desc">Tapni priljubljene izvajalce in prilagodi glasbeni izbor na domači strani.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Izbran je %1$d izvajalec</item>
+        <item quantity="two">Izbrana sta %1$d izvajalca</item>
+        <item quantity="few">Izbrani so %1$d izvajalci</item>
+        <item quantity="other">Izbranih je %1$d izvajalcev</item>
+    </plurals>
+    <string name="quick_setup_search">Poišči izvajalce</string>
+    <string name="quick_setup_remove">Odstrani %1$s</string>
+    <string name="quick_setup_loading">Iskanje izvajalcev…</string>
+    <string name="quick_setup_empty">Ni zadetkov. Poskusi z drugim imenom.</string>
+    <string name="quick_setup_error">Izvajalcev ni bilo mogoče naložiti. Preveri povezavo ali jih izberi pozneje v nastavitvah.</string>
+    <string name="quick_setup_offline">Za iskanje izvajalcev izklopi način brez povezave. Dodaš jih lahko pozneje v nastavitvah.</string>
+    <string name="quick_setup_save_error">Sprememb ni bilo mogoče shraniti. Poskusi znova.</string>
 </resources>

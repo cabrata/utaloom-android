@@ -1263,4 +1263,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s është gati për shkarkim.</string>
 
     <string name="youtube_playlist_fallback">Listë luajtjeje YouTube</string>
+    <string name="quick_setup">Konfigurimi i shpejtë</string>
+    <string name="quick_setup_desc">Emri yt te «Dëgjo Bashkë» dhe artistët e tu të preferuar në faqen kryesore</string>
+    <string name="quick_setup_name_title">Si të të quajmë?</string>
+    <string name="quick_setup_name_desc">Do të të përshëndesim me këtë emër në faqen kryesore. Miqtë e tu do ta shohin në dhomat e «Dëgjo Bashkë».</string>
+    <string name="quick_setup_account_title">Merre muzikën tënde me vete</string>
+    <string name="quick_setup_account_desc">Identifikohu me Google për të sinkronizuar bibliotekën tënde në YouTube Music dhe për të parë rekomandimet për ty.</string>
+    <string name="quick_setup_sign_in">Vazhdo me Google</string>
+    <string name="quick_setup_skip_sign_in">Anashkalo dhe zgjidh artistët</string>
+    <string name="quick_setup_open_home">Fillo të dëgjosh</string>
+    <string name="quick_setup_nickname">Emri yt (opsional)</string>
+    <string name="quick_setup_skip">Anashkalo konfigurimin</string>
+    <string name="quick_setup_artists_title">Zgjidh artistët</string>
+    <string name="quick_setup_artists_desc">Prek artistët e tu të preferuar për të përshtatur miksin në faqen kryesore.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artist i zgjedhur</item>
+        <item quantity="other">%1$d artistë të zgjedhur</item>
+    </plurals>
+    <string name="quick_setup_search">Kërko artistë</string>
+    <string name="quick_setup_remove">Hiq %1$s</string>
+    <string name="quick_setup_loading">Po kërkohen artistë…</string>
+    <string name="quick_setup_empty">Nuk u gjet asnjë artist. Provo një emër tjetër.</string>
+    <string name="quick_setup_error">Artistët nuk u ngarkuan dot. Kontrollo lidhjen ose zgjidhi më vonë te cilësimet.</string>
+    <string name="quick_setup_offline">Çaktivizo modalitetin jashtë linje për të gjetur artistë. Mund t’i shtosh më vonë te cilësimet.</string>
+    <string name="quick_setup_save_error">Ndryshimet nuk u ruajtën dot. Provo përsëri.</string>
 </resources>

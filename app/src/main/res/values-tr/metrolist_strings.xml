@@ -1235,4 +1235,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s indirilmeye hazır.</string>
 
     <string name="youtube_playlist_fallback">YouTube oynatma listesi</string>
+    <string name="quick_setup">Hızlı kurulum</string>
+    <string name="quick_setup_desc">Birlikte Dinle’deki adın ve ana sayfadaki favori sanatçıların</string>
+    <string name="quick_setup_name_title">Sana nasıl hitap edelim?</string>
+    <string name="quick_setup_name_desc">Ana sayfada seni bu adla karşılayacağız. Arkadaşların da Birlikte Dinle odalarında bu adı görecek.</string>
+    <string name="quick_setup_account_title">Müziğini yanında getir</string>
+    <string name="quick_setup_account_desc">YouTube Music kitaplığını senkronize etmek ve sana özel önerileri görmek için Google hesabınla oturum aç.</string>
+    <string name="quick_setup_sign_in">Google ile devam et</string>
+    <string name="quick_setup_skip_sign_in">Oturum açmadan sanatçı seç</string>
+    <string name="quick_setup_open_home">Dinlemeye başla</string>
+    <string name="quick_setup_nickname">Adın (isteğe bağlı)</string>
+    <string name="quick_setup_skip">Kurulumu atla</string>
+    <string name="quick_setup_artists_title">Sanatçılarını seç</string>
+    <string name="quick_setup_artists_desc">Ana sayfadaki miksini zevkine göre şekillendirmek için favori sanatçılarına dokun.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d sanatçı seçildi</item>
+        <item quantity="other">%1$d sanatçı seçildi</item>
+    </plurals>
+    <string name="quick_setup_search">Sanatçı ara</string>
+    <string name="quick_setup_remove">%1$s adlı sanatçıyı kaldır</string>
+    <string name="quick_setup_loading">Sanatçılar aranıyor…</string>
+    <string name="quick_setup_empty">Sanatçı bulunamadı. Başka bir ad dene.</string>
+    <string name="quick_setup_error">Sanatçılar yüklenemedi. Bağlantını kontrol et veya sanatçıları daha sonra Ayarlar’dan seç.</string>
+    <string name="quick_setup_offline">Sanatçıları bulmak için çevrimdışı modu kapat. Sanatçıları daha sonra Ayarlar’dan ekleyebilirsin.</string>
+    <string name="quick_setup_save_error">Değişikliklerin kaydedilemedi. Tekrar dene.</string>
 </resources>

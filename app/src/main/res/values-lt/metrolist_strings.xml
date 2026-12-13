@@ -1508,4 +1508,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s paruoštas atsisiųsti.</string>
 
     <string name="youtube_playlist_fallback">YouTube grojaraštis</string>
+    <string name="quick_setup">Greitoji sąranka</string>
+    <string name="quick_setup_desc">Jūsų vardas režime „Klausytis kartu“ ir mėgstami atlikėjai pradžios ekrane</string>
+    <string name="quick_setup_name_title">Kaip į jus kreiptis?</string>
+    <string name="quick_setup_name_desc">Šiuo vardu jus pasveikinsime pradžios ekrane. Draugai jį matys „Klausytis kartu“ kambariuose.</string>
+    <string name="quick_setup_account_title">Pasiimkite muziką su savimi</string>
+    <string name="quick_setup_account_desc">Prisijunkite naudodami „Google“ paskyrą, kad sinchronizuotumėte „YouTube Music“ biblioteką ir matytumėte jums skirtas rekomendacijas.</string>
+    <string name="quick_setup_sign_in">Tęsti su „Google“</string>
+    <string name="quick_setup_skip_sign_in">Praleisti ir pasirinkti atlikėjus</string>
+    <string name="quick_setup_open_home">Pradėti klausytis</string>
+    <string name="quick_setup_nickname">Jūsų vardas (nebūtina)</string>
+    <string name="quick_setup_skip">Praleisti sąranką</string>
+    <string name="quick_setup_artists_title">Pasirinkite atlikėjus</string>
+    <string name="quick_setup_artists_desc">Palieskite mėgstamus atlikėjus, kad pritaikytumėte pradžios ekrano muzikos rinkinį savo skoniui.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Pasirinktas %1$d atlikėjas</item>
+        <item quantity="few">Pasirinkti %1$d atlikėjai</item>
+        <item quantity="other">Pasirinkta %1$d atlikėjų</item>
+    </plurals>
+    <string name="quick_setup_search">Ieškoti atlikėjų</string>
+    <string name="quick_setup_remove">Pašalinti %1$s</string>
+    <string name="quick_setup_loading">Ieškoma atlikėjų…</string>
+    <string name="quick_setup_empty">Atlikėjų nerasta. Išbandykite kitą vardą.</string>
+    <string name="quick_setup_error">Nepavyko įkelti atlikėjų sąrašo. Patikrinkite interneto ryšį arba pasirinkite atlikėjus vėliau nustatymuose.</string>
+    <string name="quick_setup_offline">Norėdami rasti atlikėjų, išjunkite režimą neprisijungus. Atlikėjus galėsite pridėti ir vėliau nustatymuose.</string>
+    <string name="quick_setup_save_error">Nepavyko išsaugoti pakeitimų. Bandykite dar kartą.</string>
 </resources>

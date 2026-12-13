@@ -1233,4 +1233,28 @@
     <string name="utaloom_update_available_message">Az Utaloom Android %s letöltésre kész.</string>
 
     <string name="youtube_playlist_fallback">YouTube-lejátszási lista</string>
+    <string name="quick_setup">Gyors beállítás</string>
+    <string name="quick_setup_desc">A neved a Közös Hallgatás szobáiban és kedvenc előadóid a kezdőlapon</string>
+    <string name="quick_setup_name_title">Hogyan szólítsunk?</string>
+    <string name="quick_setup_name_desc">Ezen a néven köszöntünk a kezdőlapon. A barátaid is ezt a nevet látják a Közös Hallgatás szobáiban.</string>
+    <string name="quick_setup_account_title">Hozd magaddal a zenéidet</string>
+    <string name="quick_setup_account_desc">Jelentkezz be Google-fiókoddal a YouTube Music-könyvtárad szinkronizálásához és a neked szóló ajánlások megtekintéséhez.</string>
+    <string name="quick_setup_sign_in">Folytatás Google-fiókkal</string>
+    <string name="quick_setup_skip_sign_in">Kihagyás és előadók kiválasztása</string>
+    <string name="quick_setup_open_home">Zenehallgatás indítása</string>
+    <string name="quick_setup_nickname">A neved (nem kötelező)</string>
+    <string name="quick_setup_skip">Beállítás kihagyása</string>
+    <string name="quick_setup_artists_title">Válaszd ki az előadókat</string>
+    <string name="quick_setup_artists_desc">Koppints a kedvenceidre a kezdőlapon megjelenő mix személyre szabásához.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d előadó kiválasztva</item>
+        <item quantity="other">%1$d előadó kiválasztva</item>
+    </plurals>
+    <string name="quick_setup_search">Előadók keresése</string>
+    <string name="quick_setup_remove">%1$s eltávolítása</string>
+    <string name="quick_setup_loading">Előadók keresése…</string>
+    <string name="quick_setup_empty">Nincs ilyen előadó. Próbálkozz másik névvel.</string>
+    <string name="quick_setup_error">Nem sikerült betölteni az előadókat. Ellenőrizd az internetkapcsolatot, vagy válaszd ki őket később a beállításokban.</string>
+    <string name="quick_setup_offline">Az előadók kereséséhez kapcsold ki az offline módot. Később is hozzáadhatod őket a beállításokban.</string>
+    <string name="quick_setup_save_error">Nem sikerült menteni a módosításokat. Próbáld újra.</string>
 </resources>

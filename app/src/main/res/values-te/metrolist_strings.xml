@@ -1233,4 +1233,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s డౌన్‌లోడ్ చేయడానికి సిద్ధం.</string>
 
     <string name="youtube_playlist_fallback">YouTube ప్లేలిస్ట్</string>
+    <string name="quick_setup">త్వరిత సెటప్</string>
+    <string name="quick_setup_desc">‘కలిసి వినండి’లో మీ పేరు, హోమ్‌లో మీకు ఇష్టమైన కళాకారులు</string>
+    <string name="quick_setup_name_title">మిమ్మల్ని ఏ పేరుతో పిలవాలి?</string>
+    <string name="quick_setup_name_desc">హోమ్‌లో ఈ పేరుతోనే మిమ్మల్ని పలకరిస్తాం. ‘కలిసి వినండి’ రూమ్‌లలో మీ స్నేహితులకు ఈ పేరు కనిపిస్తుంది.</string>
+    <string name="quick_setup_account_title">మీ పాటలను మీతో తీసుకురండి</string>
+    <string name="quick_setup_account_desc">మీ YouTube Music లైబ్రరీని సింక్ చేయడానికి, మీ కోసం సిఫార్సు చేసిన పాటలను చూడటానికి Googleతో సైన్ ఇన్ చేయండి.</string>
+    <string name="quick_setup_sign_in">Googleతో కొనసాగండి</string>
+    <string name="quick_setup_skip_sign_in">సైన్ ఇన్ చేయకుండా కళాకారులను ఎంచుకోండి</string>
+    <string name="quick_setup_open_home">వినడం ప్రారంభించండి</string>
+    <string name="quick_setup_nickname">మీ పేరు (ఐచ్ఛికం)</string>
+    <string name="quick_setup_skip">సెటప్‌ను దాటవేయండి</string>
+    <string name="quick_setup_artists_title">మీకు ఇష్టమైన కళాకారులను ఎంచుకోండి</string>
+    <string name="quick_setup_artists_desc">హోమ్‌లో మీ అభిరుచికి తగ్గ మిక్స్ కోసం ఇష్టమైన కళాకారులపై ట్యాప్ చేయండి.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d కళాకారుడిని ఎంచుకున్నారు</item>
+        <item quantity="other">%1$d మంది కళాకారులను ఎంచుకున్నారు</item>
+    </plurals>
+    <string name="quick_setup_search">కళాకారుల కోసం వెతకండి</string>
+    <string name="quick_setup_remove">%1$sని తీసివేయండి</string>
+    <string name="quick_setup_loading">కళాకారుల కోసం వెతుకుతున్నాం…</string>
+    <string name="quick_setup_empty">కళాకారులు ఎవరూ కనిపించలేదు. మరో పేరుతో వెతకండి.</string>
+    <string name="quick_setup_error">కళాకారుల జాబితాను లోడ్ చేయలేకపోయాం. మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి లేదా తర్వాత సెట్టింగ్‌లలో కళాకారులను ఎంచుకోండి.</string>
+    <string name="quick_setup_offline">కళాకారులను కనుగొనడానికి ఆఫ్‌లైన్ మోడ్‌ను ఆఫ్ చేయండి. తర్వాత సెట్టింగ్‌లలో కూడా కళాకారులను జోడించవచ్చు.</string>
+    <string name="quick_setup_save_error">మీ మార్పులను సేవ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.</string>
 </resources>

@@ -1253,4 +1253,30 @@
     <string name="utaloom_update_available_message">Utaloom Android %s jest gotowy do pobrania.</string>
 
     <string name="youtube_playlist_fallback">Playlista YouTube</string>
+    <string name="quick_setup">Szybka konfiguracja</string>
+    <string name="quick_setup_desc">Twoje imię w trybie Słuchaj Razem i ulubieni wykonawcy na stronie głównej</string>
+    <string name="quick_setup_name_title">Jak się do Ciebie zwracać?</string>
+    <string name="quick_setup_name_desc">Na stronie głównej powitamy Cię tym imieniem. Znajomi zobaczą je w pokojach Słuchaj Razem.</string>
+    <string name="quick_setup_account_title">Zabierz swoją muzykę ze sobą</string>
+    <string name="quick_setup_account_desc">Zaloguj się przez Google, aby zsynchronizować bibliotekę YouTube Music i zobaczyć swoje rekomendacje.</string>
+    <string name="quick_setup_sign_in">Kontynuuj z Google</string>
+    <string name="quick_setup_skip_sign_in">Pomiń i wybierz wykonawców</string>
+    <string name="quick_setup_open_home">Zacznij słuchać</string>
+    <string name="quick_setup_nickname">Twoje imię (opcjonalnie)</string>
+    <string name="quick_setup_skip">Pomiń konfigurację</string>
+    <string name="quick_setup_artists_title">Wybierz wykonawców</string>
+    <string name="quick_setup_artists_desc">Dotknij ulubionych wykonawców, aby dopasować miks na stronie głównej do swojego gustu.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Wybrano %1$d wykonawcę</item>
+        <item quantity="few">Wybrano %1$d wykonawców</item>
+        <item quantity="many">Wybrano %1$d wykonawców</item>
+        <item quantity="other">Wybrano %1$d wykonawcy</item>
+    </plurals>
+    <string name="quick_setup_search">Szukaj wykonawców</string>
+    <string name="quick_setup_remove">Usuń %1$s</string>
+    <string name="quick_setup_loading">Wyszukiwanie wykonawców…</string>
+    <string name="quick_setup_empty">Nie znaleziono wykonawców. Spróbuj innej nazwy.</string>
+    <string name="quick_setup_error">Nie udało się wczytać listy wykonawców. Sprawdź połączenie z internetem lub wybierz wykonawców później w ustawieniach.</string>
+    <string name="quick_setup_offline">Wyłącz tryb offline, aby znaleźć wykonawców. Możesz też dodać ich później w ustawieniach.</string>
+    <string name="quick_setup_save_error">Nie udało się zapisać zmian. Spróbuj ponownie.</string>
 </resources>

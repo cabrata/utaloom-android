@@ -1233,4 +1233,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s பதிவிற்கத் தயார்.</string>
 
     <string name="youtube_playlist_fallback">YouTube பாடல் பட்டியல்</string>
+    <string name="quick_setup">விரைவு அமைப்பு</string>
+    <string name="quick_setup_desc">‘ஒன்றாக கேளுங்கள்’ பகுதியில் உங்கள் பெயரும் முகப்பில் பிடித்த கலைஞர்களும்</string>
+    <string name="quick_setup_name_title">உங்களை என்ன பெயரில் அழைக்கலாம்?</string>
+    <string name="quick_setup_name_desc">முகப்பில் இந்தப் பெயரில் உங்களை வரவேற்போம். ‘ஒன்றாக கேளுங்கள்’ அறைகளில் நண்பர்களுக்கு இந்தப் பெயர் தெரியும்.</string>
+    <string name="quick_setup_account_title">உங்கள் பாடல்களை உடன் கொண்டு வாருங்கள்</string>
+    <string name="quick_setup_account_desc">உங்கள் YouTube Music லைப்ரரியை ஒத்திசைக்கவும் உங்களுக்கான பரிந்துரைகளைப் பார்க்கவும் Google மூலம் உள்நுழையுங்கள்.</string>
+    <string name="quick_setup_sign_in">Google மூலம் தொடரவும்</string>
+    <string name="quick_setup_skip_sign_in">உள்நுழையாமல் கலைஞர்களைத் தேர்வுசெய்யவும்</string>
+    <string name="quick_setup_open_home">கேட்கத் தொடங்கவும்</string>
+    <string name="quick_setup_nickname">உங்கள் பெயர் (விருப்பத்திற்குட்பட்டது)</string>
+    <string name="quick_setup_skip">அமைப்பைத் தவிர்க்கவும்</string>
+    <string name="quick_setup_artists_title">பிடித்த கலைஞர்களைத் தேர்வுசெய்யுங்கள்</string>
+    <string name="quick_setup_artists_desc">முகப்பில் உங்கள் விருப்பத்திற்கேற்ற மிக்ஸைப் பெற, பிடித்த கலைஞர்களைத் தட்டுங்கள்.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d கலைஞர் தேர்ந்தெடுக்கப்பட்டார்</item>
+        <item quantity="other">%1$d கலைஞர்கள் தேர்ந்தெடுக்கப்பட்டனர்</item>
+    </plurals>
+    <string name="quick_setup_search">கலைஞர்களைத் தேடவும்</string>
+    <string name="quick_setup_remove">%1$s ஐ அகற்றவும்</string>
+    <string name="quick_setup_loading">கலைஞர்களைத் தேடுகிறோம்…</string>
+    <string name="quick_setup_empty">கலைஞர்கள் யாரும் கிடைக்கவில்லை. வேறு பெயரில் தேடுங்கள்.</string>
+    <string name="quick_setup_error">கலைஞர்களின் பட்டியலை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபாருங்கள் அல்லது பிறகு அமைப்புகளில் கலைஞர்களைத் தேர்வுசெய்யுங்கள்.</string>
+    <string name="quick_setup_offline">கலைஞர்களைக் கண்டறிய ஆஃப்லைன் பயன்முறையை முடக்குங்கள். பிறகு அமைப்புகளிலும் கலைஞர்களைச் சேர்க்கலாம்.</string>
+    <string name="quick_setup_save_error">உங்கள் மாற்றங்களைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
 </resources>

@@ -1201,4 +1201,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s està a punt per descarregar-se.</string>
 
     <string name="youtube_playlist_fallback">Llista de reproducció de YouTube</string>
+    <string name="quick_setup">Configuració ràpida</string>
+    <string name="quick_setup_desc">El teu nom a Escoltar Junts i els teus artistes preferits a Inici</string>
+    <string name="quick_setup_name_title">Com vols que et diguem?</string>
+    <string name="quick_setup_name_desc">Et saludarem amb aquest nom a Inici. Els teus amics el veuran a les sales d’Escoltar Junts.</string>
+    <string name="quick_setup_account_title">Porta la teva música amb tu</string>
+    <string name="quick_setup_account_desc">Inicia la sessió amb Google per sincronitzar la biblioteca de YouTube Music i veure les teves recomanacions.</string>
+    <string name="quick_setup_sign_in">Continua amb Google</string>
+    <string name="quick_setup_skip_sign_in">Omet aquest pas i tria artistes</string>
+    <string name="quick_setup_open_home">Comença a escoltar</string>
+    <string name="quick_setup_nickname">El teu nom (opcional)</string>
+    <string name="quick_setup_skip">Omet la configuració</string>
+    <string name="quick_setup_artists_title">Tria els teus artistes</string>
+    <string name="quick_setup_artists_desc">Toca els teus preferits per personalitzar la mescla d’Inici.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artista seleccionat</item>
+        <item quantity="many">%1$d d’artistes seleccionats</item>
+        <item quantity="other">%1$d artistes seleccionats</item>
+    </plurals>
+    <string name="quick_setup_search">Cerca artistes</string>
+    <string name="quick_setup_remove">Treu %1$s</string>
+    <string name="quick_setup_loading">S’estan cercant artistes…</string>
+    <string name="quick_setup_empty">No s’ha trobat cap artista. Prova un altre nom.</string>
+    <string name="quick_setup_error">No s’han pogut carregar els artistes. Comprova la connexió o tria’ls més tard a Paràmetres.</string>
+    <string name="quick_setup_offline">Desactiva el mode sense connexió per cercar artistes. Pots afegir-los més tard a Paràmetres.</string>
+    <string name="quick_setup_save_error">No s’han pogut desar els canvis. Torna-ho a provar.</string>
 </resources>

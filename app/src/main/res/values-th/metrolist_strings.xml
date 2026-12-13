@@ -1223,4 +1223,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s พร้อมดาวน์โหลดแล้ว</string>
 
     <string name="youtube_playlist_fallback">เพลย์ลิสต์ YouTube</string>
+    <string name="quick_setup">ตั้งค่าอย่างรวดเร็ว</string>
+    <string name="quick_setup_desc">ชื่อของคุณในห้องฟังเพลงร่วมกันและศิลปินคนโปรดในหน้าแรก</string>
+    <string name="quick_setup_name_title">อยากให้เราเรียกคุณว่าอะไร</string>
+    <string name="quick_setup_name_desc">เราจะใช้ชื่อนี้ทักทายคุณในหน้าแรก เพื่อนๆ จะเห็นชื่อนี้ในห้องฟังเพลงร่วมกัน</string>
+    <string name="quick_setup_account_title">พาเพลงของคุณไปด้วย</string>
+    <string name="quick_setup_account_desc">ลงชื่อเข้าใช้ด้วย Google เพื่อซิงค์คลังเพลง YouTube Music และดูเพลงแนะนำสำหรับคุณ</string>
+    <string name="quick_setup_sign_in">ดำเนินการต่อด้วย Google</string>
+    <string name="quick_setup_skip_sign_in">ข้ามและเลือกศิลปิน</string>
+    <string name="quick_setup_open_home">เริ่มฟังเพลง</string>
+    <string name="quick_setup_nickname">ชื่อของคุณ (ไม่บังคับ)</string>
+    <string name="quick_setup_skip">ข้ามการตั้งค่า</string>
+    <string name="quick_setup_artists_title">เลือกศิลปินคนโปรด</string>
+    <string name="quick_setup_artists_desc">แตะศิลปินคนโปรดเพื่อปรับมิกซ์ในหน้าแรกให้ตรงใจคุณ</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">เลือกศิลปินแล้ว %1$d ราย</item>
+    </plurals>
+    <string name="quick_setup_search">ค้นหาศิลปิน</string>
+    <string name="quick_setup_remove">นำ %1$s ออก</string>
+    <string name="quick_setup_loading">กำลังค้นหาศิลปิน…</string>
+    <string name="quick_setup_empty">ไม่พบศิลปิน ลองใช้ชื่ออื่น</string>
+    <string name="quick_setup_error">โหลดรายชื่อศิลปินไม่ได้ ตรวจสอบการเชื่อมต่อหรือเลือกศิลปินภายหลังในการตั้งค่า</string>
+    <string name="quick_setup_offline">ปิดโหมดออฟไลน์เพื่อค้นหาศิลปิน คุณเพิ่มศิลปินภายหลังได้ในการตั้งค่า</string>
+    <string name="quick_setup_save_error">บันทึกการเปลี่ยนแปลงไม่ได้ ลองอีกครั้ง</string>
 </resources>

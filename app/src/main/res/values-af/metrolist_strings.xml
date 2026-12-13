@@ -1471,4 +1471,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s is gereed om af te laai.</string>
 
     <string name="youtube_playlist_fallback">YouTube-speellys</string>
+    <string name="quick_setup">Vinnige opstelling</string>
+    <string name="quick_setup_desc">Jou naam in Luister Saam en jou gunstelingkunstenaars op Tuis</string>
+    <string name="quick_setup_name_title">Wat moet ons jou noem?</string>
+    <string name="quick_setup_name_desc">Ons sal jou op Tuis met dié naam groet. Jou vriende sal dit in Luister Saam se kamers sien.</string>
+    <string name="quick_setup_account_title">Neem jou musiek saam</string>
+    <string name="quick_setup_account_desc">Meld met Google aan om jou YouTube Music-biblioteek te sinkroniseer en jou aanbevelings te sien.</string>
+    <string name="quick_setup_sign_in">Gaan voort met Google</string>
+    <string name="quick_setup_skip_sign_in">Slaan oor en kies kunstenaars</string>
+    <string name="quick_setup_open_home">Begin luister</string>
+    <string name="quick_setup_nickname">Jou naam (opsioneel)</string>
+    <string name="quick_setup_skip">Slaan opstelling oor</string>
+    <string name="quick_setup_artists_title">Kies jou kunstenaars</string>
+    <string name="quick_setup_artists_desc">Tik op jou gunstelinge om jou mengsel op Tuis aan te pas.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d kunstenaar gekies</item>
+        <item quantity="other">%1$d kunstenaars gekies</item>
+    </plurals>
+    <string name="quick_setup_search">Soek kunstenaars</string>
+    <string name="quick_setup_remove">Verwyder %1$s</string>
+    <string name="quick_setup_loading">Soek tans na kunstenaars…</string>
+    <string name="quick_setup_empty">Geen kunstenaars gevind nie. Probeer ’n ander naam.</string>
+    <string name="quick_setup_error">Kon nie kunstenaars laai nie. Gaan jou verbinding na of kies hulle later in Instellings.</string>
+    <string name="quick_setup_offline">Skakel vanlyn modus af om kunstenaars te vind. Jy kan hulle later in Instellings byvoeg.</string>
+    <string name="quick_setup_save_error">Kon nie jou veranderinge stoor nie. Probeer weer.</string>
 </resources>

@@ -1234,4 +1234,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s е готов за изтегляне.</string>
 
     <string name="youtube_playlist_fallback">Плейлист в YouTube</string>
+    <string name="quick_setup">Бърза настройка</string>
+    <string name="quick_setup_desc">Името ви в „Слушайте Заедно“ и любимите ви изпълнители на началния екран</string>
+    <string name="quick_setup_name_title">Как да се обръщаме към вас?</string>
+    <string name="quick_setup_name_desc">Ще ви поздравяваме с това име на началния екран. Приятелите ви ще го виждат в стаите на „Слушайте Заедно“.</string>
+    <string name="quick_setup_account_title">Вземете музиката си със себе си</string>
+    <string name="quick_setup_account_desc">Влезте с Google, за да синхронизирате библиотеката си в YouTube Music и да видите препоръките за вас.</string>
+    <string name="quick_setup_sign_in">Продължете с Google</string>
+    <string name="quick_setup_skip_sign_in">Пропуснете и изберете изпълнители</string>
+    <string name="quick_setup_open_home">Започнете да слушате</string>
+    <string name="quick_setup_nickname">Вашето име (по избор)</string>
+    <string name="quick_setup_skip">Пропуснете настройката</string>
+    <string name="quick_setup_artists_title">Изберете изпълнители</string>
+    <string name="quick_setup_artists_desc">Докоснете любимите си изпълнители, за да настроите микса на началния екран по ваш вкус.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Избран е %1$d изпълнител</item>
+        <item quantity="other">Избрани са %1$d изпълнители</item>
+    </plurals>
+    <string name="quick_setup_search">Търсене на изпълнители</string>
+    <string name="quick_setup_remove">Премахване на %1$s</string>
+    <string name="quick_setup_loading">Търсят се изпълнители…</string>
+    <string name="quick_setup_empty">Няма намерени изпълнители. Опитайте с друго име.</string>
+    <string name="quick_setup_error">Изпълнителите не можаха да се заредят. Проверете връзката си или ги изберете по-късно в настройките.</string>
+    <string name="quick_setup_offline">Изключете офлайн режима, за да намерите изпълнители. Можете да ги добавите по-късно в настройките.</string>
+    <string name="quick_setup_save_error">Промените не можаха да се запазят. Опитайте отново.</string>
 </resources>

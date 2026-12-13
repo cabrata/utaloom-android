@@ -1227,4 +1227,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s sedia untuk dimuat turun.</string>
 
     <string name="youtube_playlist_fallback">Senarai main YouTube</string>
+    <string name="quick_setup">Persediaan pantas</string>
+    <string name="quick_setup_desc">Nama anda dalam Dengarkan Bersama dan artis kegemaran di Laman Utama</string>
+    <string name="quick_setup_name_title">Apa nama panggilan anda?</string>
+    <string name="quick_setup_name_desc">Kami akan menyapa anda dengan nama ini di Laman Utama. Rakan anda akan melihatnya dalam bilik Dengarkan Bersama.</string>
+    <string name="quick_setup_account_title">Bawa muzik anda bersama</string>
+    <string name="quick_setup_account_desc">Log masuk dengan Google untuk menyegerakkan pustaka YouTube Music anda dan melihat cadangan untuk anda.</string>
+    <string name="quick_setup_sign_in">Teruskan dengan Google</string>
+    <string name="quick_setup_skip_sign_in">Langkau dan pilih artis</string>
+    <string name="quick_setup_open_home">Mula mendengar</string>
+    <string name="quick_setup_nickname">Nama anda (pilihan)</string>
+    <string name="quick_setup_skip">Langkau persediaan</string>
+    <string name="quick_setup_artists_title">Pilih artis kegemaran anda</string>
+    <string name="quick_setup_artists_desc">Ketik artis kegemaran untuk menyesuaikan adunan muzik di Laman Utama.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">%1$d artis dipilih</item>
+    </plurals>
+    <string name="quick_setup_search">Cari artis</string>
+    <string name="quick_setup_remove">Alih keluar %1$s</string>
+    <string name="quick_setup_loading">Mencari artis…</string>
+    <string name="quick_setup_empty">Tiada artis ditemukan. Cuba nama lain.</string>
+    <string name="quick_setup_error">Artis tidak dapat dimuatkan. Semak sambungan anda atau pilih artis kemudian dalam Tetapan.</string>
+    <string name="quick_setup_offline">Matikan mod luar talian untuk mencari artis. Anda boleh menambah artis kemudian dalam Tetapan.</string>
+    <string name="quick_setup_save_error">Perubahan tidak dapat disimpan. Cuba lagi.</string>
 </resources>

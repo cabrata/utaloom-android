@@ -1253,4 +1253,30 @@
     <string name="utaloom_update_available_message">Utaloom Android %s готовий до завантаження.</string>
 
     <string name="youtube_playlist_fallback">Плейлист YouTube</string>
+    <string name="quick_setup">Швидке налаштування</string>
+    <string name="quick_setup_desc">Ваше ім’я в режимі «Слухати разом» і улюблені виконавці на головній</string>
+    <string name="quick_setup_name_title">Як до вас звертатися?</string>
+    <string name="quick_setup_name_desc">На головній ми вітатимемо вас на ім’я. Друзі бачитимуть це ім’я в кімнатах «Слухати разом».</string>
+    <string name="quick_setup_account_title">Ваша музика завжди з вами</string>
+    <string name="quick_setup_account_desc">Увійдіть через Google, щоб синхронізувати фонотеку YouTube Music і переглянути свої рекомендації.</string>
+    <string name="quick_setup_sign_in">Продовжити з Google</string>
+    <string name="quick_setup_skip_sign_in">Пропустити й вибрати виконавців</string>
+    <string name="quick_setup_open_home">Почати слухати</string>
+    <string name="quick_setup_nickname">Ваше ім’я (необов’язково)</string>
+    <string name="quick_setup_skip">Пропустити налаштування</string>
+    <string name="quick_setup_artists_title">Виберіть виконавців</string>
+    <string name="quick_setup_artists_desc">Торкніться улюблених виконавців, щоб налаштувати мікс на головній.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Вибрано %1$d виконавця</item>
+        <item quantity="few">Вибрано %1$d виконавців</item>
+        <item quantity="many">Вибрано %1$d виконавців</item>
+        <item quantity="other">Вибрано %1$d виконавця</item>
+    </plurals>
+    <string name="quick_setup_search">Пошук виконавців</string>
+    <string name="quick_setup_remove">Прибрати %1$s</string>
+    <string name="quick_setup_loading">Шукаємо виконавців…</string>
+    <string name="quick_setup_empty">Виконавців не знайдено. Спробуйте інше ім’я.</string>
+    <string name="quick_setup_error">Не вдалося завантажити список виконавців. Перевірте з’єднання з інтернетом або виберіть виконавців пізніше в налаштуваннях.</string>
+    <string name="quick_setup_offline">Щоб знайти виконавців, вимкніть офлайн-режим. Їх можна додати й пізніше в налаштуваннях.</string>
+    <string name="quick_setup_save_error">Не вдалося зберегти зміни. Спробуйте ще раз.</string>
 </resources>

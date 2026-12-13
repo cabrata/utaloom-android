@@ -1210,4 +1210,28 @@
         <item>പാട്ട് തയ്യാർ</item>
         <item>ആദ്യ സ്വരങ്ങൾ</item>
     </string-array>
+    <string name="quick_setup">ദ്രുത സജ്ജീകരണം</string>
+    <string name="quick_setup_desc">‘ഒരുമിച്ച് കേൾക്കുക’ എന്നതിൽ നിങ്ങളുടെ പേരും ഹോമിൽ പ്രിയപ്പെട്ട കലാകാരന്മാരും</string>
+    <string name="quick_setup_name_title">നിങ്ങളെ എന്ത് പേരിൽ വിളിക്കണം?</string>
+    <string name="quick_setup_name_desc">ഹോമിൽ ഈ പേരിൽ നിങ്ങളെ സ്വാഗതം ചെയ്യും. ‘ഒരുമിച്ച് കേൾക്കുക’ റൂമുകളിൽ സുഹൃത്തുക്കൾ ഈ പേര് കാണും.</string>
+    <string name="quick_setup_account_title">നിങ്ങളുടെ പാട്ടുകൾ ഒപ്പം കൊണ്ടുവരൂ</string>
+    <string name="quick_setup_account_desc">നിങ്ങളുടെ YouTube Music ലൈബ്രറി സമന്വയിപ്പിക്കാനും നിങ്ങൾക്കായി നിർദേശിച്ച പാട്ടുകൾ കാണാനും Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
+    <string name="quick_setup_sign_in">Google ഉപയോഗിച്ച് തുടരുക</string>
+    <string name="quick_setup_skip_sign_in">സൈൻ ഇൻ ചെയ്യാതെ കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക</string>
+    <string name="quick_setup_open_home">കേട്ടുതുടങ്ങുക</string>
+    <string name="quick_setup_nickname">നിങ്ങളുടെ പേര് (നിർബന്ധമില്ല)</string>
+    <string name="quick_setup_skip">സജ്ജീകരണം ഒഴിവാക്കുക</string>
+    <string name="quick_setup_artists_title">പ്രിയപ്പെട്ട കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക</string>
+    <string name="quick_setup_artists_desc">ഹോമിലെ മിക്സ് നിങ്ങളുടെ ഇഷ്ടത്തിനനുസരിച്ച് ഒരുക്കാൻ പ്രിയപ്പെട്ട കലാകാരന്മാരുടെ പേരിൽ ടാപ്പ് ചെയ്യുക.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d കലാകാരനെ തിരഞ്ഞെടുത്തു</item>
+        <item quantity="other">%1$d കലാകാരന്മാരെ തിരഞ്ഞെടുത്തു</item>
+    </plurals>
+    <string name="quick_setup_search">കലാകാരന്മാരെ തിരയുക</string>
+    <string name="quick_setup_remove">%1$s നീക്കം ചെയ്യുക</string>
+    <string name="quick_setup_loading">കലാകാരന്മാരെ തിരയുന്നു…</string>
+    <string name="quick_setup_empty">കലാകാരന്മാരെ കണ്ടെത്തിയില്ല. മറ്റൊരു പേര് ഉപയോഗിച്ച് തിരയുക.</string>
+    <string name="quick_setup_error">കലാകാരന്മാരുടെ പട്ടിക ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക അല്ലെങ്കിൽ പിന്നീട് ക്രമീകരണങ്ങളിൽ നിന്ന് കലാകാരന്മാരെ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="quick_setup_offline">കലാകാരന്മാരെ കണ്ടെത്താൻ ഓഫ്‌ലൈൻ മോഡ് ഓഫാക്കുക. പിന്നീട് ക്രമീകരണങ്ങളിൽ നിന്നും അവരെ ചേർക്കാം.</string>
+    <string name="quick_setup_save_error">മാറ്റങ്ങൾ സംരക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

@@ -1471,4 +1471,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s deskargatzeko prest dago.</string>
 
     <string name="youtube_playlist_fallback">YouTube erreprodukzio-zerrenda</string>
+    <string name="quick_setup">Konfigurazio azkarra</string>
+    <string name="quick_setup_desc">Zure izena Entzun Batera ataleko geletan eta gogoko artistak hasierako orrian</string>
+    <string name="quick_setup_name_title">Nola deitzea nahi duzu?</string>
+    <string name="quick_setup_name_desc">Izen horrekin agurtuko zaitugu hasierako orrian. Lagunek Entzun Batera ataleko geletan ikusiko dute.</string>
+    <string name="quick_setup_account_title">Eraman musika zurekin</string>
+    <string name="quick_setup_account_desc">Hasi saioa Google kontuarekin YouTube Music-eko liburutegia sinkronizatzeko eta gomendioak ikusteko.</string>
+    <string name="quick_setup_sign_in">Jarraitu Google kontuarekin</string>
+    <string name="quick_setup_skip_sign_in">Saltatu eta aukeratu artistak</string>
+    <string name="quick_setup_open_home">Hasi entzuten</string>
+    <string name="quick_setup_nickname">Zure izena (aukerakoa)</string>
+    <string name="quick_setup_skip">Saltatu konfigurazioa</string>
+    <string name="quick_setup_artists_title">Aukeratu zure artistak</string>
+    <string name="quick_setup_artists_desc">Sakatu gogoko artistak hasierako orriko nahasketa pertsonalizatzeko.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Artista %1$d hautatuta</item>
+        <item quantity="other">%1$d artista hautatuta</item>
+    </plurals>
+    <string name="quick_setup_search">Bilatu artistak</string>
+    <string name="quick_setup_remove">Kendu %1$s</string>
+    <string name="quick_setup_loading">Artistak bilatzen…</string>
+    <string name="quick_setup_empty">Ez da artistarik aurkitu. Probatu beste izen batekin.</string>
+    <string name="quick_setup_error">Ezin izan dira artistak kargatu. Egiaztatu konexioa edo aukeratu artistak gero ezarpenetan.</string>
+    <string name="quick_setup_offline">Desaktibatu lineaz kanpoko modua artistak aurkitzeko. Gero ere gehi ditzakezu ezarpenetan.</string>
+    <string name="quick_setup_save_error">Ezin izan dira aldaketak gorde. Saiatu berriro.</string>
 </resources>

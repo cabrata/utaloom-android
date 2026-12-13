@@ -1225,4 +1225,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s siap diunduh.</string>
 
     <string name="youtube_playlist_fallback">Playlist YouTube</string>
+    <string name="quick_setup">Penyiapan cepat</string>
+    <string name="quick_setup_desc">Nama Anda di Dengar bersama dan artis favorit di Beranda</string>
+    <string name="quick_setup_name_title">Anda ingin dipanggil apa?</string>
+    <string name="quick_setup_name_desc">Kami akan menyapa Anda dengan nama ini di Beranda. Teman Anda akan melihatnya di ruang Dengar bersama.</string>
+    <string name="quick_setup_account_title">Bawa musik Anda ke sini</string>
+    <string name="quick_setup_account_desc">Login dengan Google untuk menyinkronkan koleksi YouTube Music dan melihat rekomendasi untuk Anda.</string>
+    <string name="quick_setup_sign_in">Lanjutkan dengan Google</string>
+    <string name="quick_setup_skip_sign_in">Lewati dan pilih artis</string>
+    <string name="quick_setup_open_home">Mulai dengarkan musik</string>
+    <string name="quick_setup_nickname">Nama Anda (opsional)</string>
+    <string name="quick_setup_skip">Lewati penyiapan</string>
+    <string name="quick_setup_artists_title">Pilih artis favorit Anda</string>
+    <string name="quick_setup_artists_desc">Ketuk artis favorit untuk menyesuaikan mix di Beranda.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">%1$d artis dipilih</item>
+    </plurals>
+    <string name="quick_setup_search">Cari artis</string>
+    <string name="quick_setup_remove">Hapus %1$s</string>
+    <string name="quick_setup_loading">Mencari artis…</string>
+    <string name="quick_setup_empty">Artis tidak ditemukan. Coba nama lain.</string>
+    <string name="quick_setup_error">Gagal memuat artis. Periksa koneksi Anda atau pilih artis nanti di Setelan.</string>
+    <string name="quick_setup_offline">Nonaktifkan mode offline untuk mencari artis. Anda bisa menambahkannya nanti di Setelan.</string>
+    <string name="quick_setup_save_error">Gagal menyimpan perubahan. Coba lagi.</string>
 </resources>

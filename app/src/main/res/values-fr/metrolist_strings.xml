@@ -1245,4 +1245,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s est prêt à être téléchargé.</string>
 
     <string name="youtube_playlist_fallback">Playlist YouTube</string>
+    <string name="quick_setup">Configuration rapide</string>
+    <string name="quick_setup_desc">Votre nom dans Écouter ensemble et vos artistes préférés sur l’écran d’accueil</string>
+    <string name="quick_setup_name_title">Comment souhaitez-vous qu’on vous appelle ?</string>
+    <string name="quick_setup_name_desc">Nous vous saluerons par ce nom sur l’écran d’accueil. Vos amis le verront dans les salons d’Écouter ensemble.</string>
+    <string name="quick_setup_account_title">Emportez votre musique partout</string>
+    <string name="quick_setup_account_desc">Connectez-vous avec Google pour synchroniser votre bibliothèque YouTube Music et voir vos recommandations.</string>
+    <string name="quick_setup_sign_in">Continuer avec Google</string>
+    <string name="quick_setup_skip_sign_in">Passer et choisir des artistes</string>
+    <string name="quick_setup_open_home">Commencer l’écoute</string>
+    <string name="quick_setup_nickname">Votre nom (facultatif)</string>
+    <string name="quick_setup_skip">Passer la configuration</string>
+    <string name="quick_setup_artists_title">Choisissez vos artistes</string>
+    <string name="quick_setup_artists_desc">Appuyez sur vos favoris pour personnaliser le mix de l’écran d’accueil.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artiste sélectionné</item>
+        <item quantity="many">%1$d d’artistes sélectionnés</item>
+        <item quantity="other">%1$d artistes sélectionnés</item>
+    </plurals>
+    <string name="quick_setup_search">Rechercher des artistes</string>
+    <string name="quick_setup_remove">Retirer %1$s</string>
+    <string name="quick_setup_loading">Recherche d’artistes…</string>
+    <string name="quick_setup_empty">Aucun artiste trouvé. Essayez un autre nom.</string>
+    <string name="quick_setup_error">Impossible de charger les artistes. Vérifiez votre connexion ou choisissez-les plus tard dans les paramètres.</string>
+    <string name="quick_setup_offline">Désactivez le mode hors connexion pour rechercher des artistes. Vous pourrez les ajouter plus tard dans les paramètres.</string>
+    <string name="quick_setup_save_error">Impossible d’enregistrer vos modifications. Réessayez.</string>
 </resources>

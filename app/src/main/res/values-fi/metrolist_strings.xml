@@ -1210,4 +1210,28 @@
         <item>Laulu vuorossa</item>
         <item>Ensimmäiset nuotit</item>
     </string-array>
+    <string name="quick_setup">Pika-asetukset</string>
+    <string name="quick_setup_desc">Nimesi Kuuntele Yhdessä -huoneissa ja lempiartistisi etusivulla</string>
+    <string name="quick_setup_name_title">Millä nimellä kutsumme sinua?</string>
+    <string name="quick_setup_name_desc">Tervehdimme sinua tällä nimellä etusivulla. Ystäväsi näkevät sen Kuuntele Yhdessä -huoneissa.</string>
+    <string name="quick_setup_account_title">Ota musiikkisi mukaan</string>
+    <string name="quick_setup_account_desc">Kirjaudu Google-tililläsi, niin voit synkronoida YouTube Music ‑kirjastosi ja nähdä suosituksesi.</string>
+    <string name="quick_setup_sign_in">Jatka Google-tilillä</string>
+    <string name="quick_setup_skip_sign_in">Ohita ja valitse artistit</string>
+    <string name="quick_setup_open_home">Aloita kuuntelu</string>
+    <string name="quick_setup_nickname">Nimesi (valinnainen)</string>
+    <string name="quick_setup_skip">Ohita määritys</string>
+    <string name="quick_setup_artists_title">Valitse artistisi</string>
+    <string name="quick_setup_artists_desc">Muokkaa etusivun miksausta napauttamalla suosikkejasi.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artisti valittu</item>
+        <item quantity="other">%1$d artistia valittu</item>
+    </plurals>
+    <string name="quick_setup_search">Hae artisteja</string>
+    <string name="quick_setup_remove">Poista %1$s</string>
+    <string name="quick_setup_loading">Haetaan artisteja…</string>
+    <string name="quick_setup_empty">Artisteja ei löytynyt. Kokeile toista nimeä.</string>
+    <string name="quick_setup_error">Artistien lataaminen epäonnistui. Tarkista yhteytesi tai valitse artistit myöhemmin asetuksissa.</string>
+    <string name="quick_setup_offline">Poista offline-tila käytöstä, jotta voit hakea artisteja. Voit lisätä heidät myöhemmin asetuksissa.</string>
+    <string name="quick_setup_save_error">Muutosten tallentaminen epäonnistui. Yritä uudelleen.</string>
 </resources>

@@ -1237,4 +1237,28 @@
     <string name="utaloom_update_available_message">Handa nang i-download ang Utaloom Android %s.</string>
 
     <string name="youtube_playlist_fallback">Playlist ng YouTube</string>
+    <string name="quick_setup">Mabilisang pag-set up</string>
+    <string name="quick_setup_desc">Pangalan mo sa Listen Together at mga paborito mong artist sa Home</string>
+    <string name="quick_setup_name_title">Ano’ng gusto mong itawag namin sa iyo?</string>
+    <string name="quick_setup_name_desc">Ito ang pangalang gagamitin namin sa pagbati sa iyo sa Home. Makikita ito ng mga kaibigan mo sa mga kuwarto ng Listen Together.</string>
+    <string name="quick_setup_account_title">Dalhin ang musika mo rito</string>
+    <string name="quick_setup_account_desc">Mag-sign in gamit ang Google para i-sync ang library mo sa YouTube Music at makita ang mga rekomendasyon para sa iyo.</string>
+    <string name="quick_setup_sign_in">Magpatuloy gamit ang Google</string>
+    <string name="quick_setup_skip_sign_in">Laktawan at pumili ng mga artist</string>
+    <string name="quick_setup_open_home">Simulang makinig</string>
+    <string name="quick_setup_nickname">Pangalan mo (opsyonal)</string>
+    <string name="quick_setup_skip">Laktawan ang pag-set up</string>
+    <string name="quick_setup_artists_title">Piliin ang mga paborito mong artist</string>
+    <string name="quick_setup_artists_desc">I-tap ang mga paborito mong artist para bumagay sa panlasa mo ang mix sa Home.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artist ang napili</item>
+        <item quantity="other">%1$d na artist ang napili</item>
+    </plurals>
+    <string name="quick_setup_search">Maghanap ng mga artist</string>
+    <string name="quick_setup_remove">Alisin si %1$s</string>
+    <string name="quick_setup_loading">Naghahanap ng mga artist…</string>
+    <string name="quick_setup_empty">Walang nahanap na artist. Sumubok ng ibang pangalan.</string>
+    <string name="quick_setup_error">Hindi ma-load ang mga artist. Tingnan ang koneksyon mo o pumili ng mga artist sa ibang pagkakataon sa Mga Setting.</string>
+    <string name="quick_setup_offline">I-off ang offline mode para maghanap ng mga artist. Puwede kang magdagdag ng mga artist sa ibang pagkakataon sa Mga Setting.</string>
+    <string name="quick_setup_save_error">Hindi na-save ang mga pagbabago mo. Subukan ulit.</string>
 </resources>

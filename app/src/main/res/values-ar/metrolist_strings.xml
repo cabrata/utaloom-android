@@ -1272,4 +1272,32 @@
     <string name="utaloom_update_available_message">Utaloom Android %s جاهز للتنزيل.</string>
 
     <string name="youtube_playlist_fallback">قائمة تشغيل YouTube</string>
+    <string name="quick_setup">الإعداد السريع</string>
+    <string name="quick_setup_desc">اسمك في «الاستماع معًا» وفنانوك المفضلون في الصفحة الرئيسية</string>
+    <string name="quick_setup_name_title">بأي اسم نناديك؟</string>
+    <string name="quick_setup_name_desc">سنرحّب بك بهذا الاسم في الصفحة الرئيسية. وسيراه أصدقاؤك في غرف «الاستماع معًا».</string>
+    <string name="quick_setup_account_title">خذ موسيقاك معك</string>
+    <string name="quick_setup_account_desc">سجّل الدخول بحساب Google لمزامنة مكتبتك على YouTube Music والاطّلاع على اقتراحاتك المخصّصة.</string>
+    <string name="quick_setup_sign_in">المتابعة باستخدام Google</string>
+    <string name="quick_setup_skip_sign_in">تخطّي تسجيل الدخول واختيار الفنانين</string>
+    <string name="quick_setup_open_home">بدء الاستماع</string>
+    <string name="quick_setup_nickname">اسمك (اختياري)</string>
+    <string name="quick_setup_skip">تخطّي الإعداد</string>
+    <string name="quick_setup_artists_title">اختر فنانيك المفضلين</string>
+    <string name="quick_setup_artists_desc">انقر على فنانيك المفضلين لتخصيص المزيج في الصفحة الرئيسية.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="zero">عدد الفنانين المختارين: %1$d</item>
+        <item quantity="one">عدد الفنانين المختارين: %1$d</item>
+        <item quantity="two">عدد الفنانين المختارين: %1$d</item>
+        <item quantity="few">تم اختيار %1$d فنانين</item>
+        <item quantity="many">تم اختيار %1$d فنانًا</item>
+        <item quantity="other">تم اختيار %1$d فنان</item>
+    </plurals>
+    <string name="quick_setup_search">البحث عن فنانين</string>
+    <string name="quick_setup_remove">إزالة %1$s</string>
+    <string name="quick_setup_loading">جارٍ البحث عن فنانين…</string>
+    <string name="quick_setup_empty">لم نعثر على أي فنان. جرّب اسمًا آخر.</string>
+    <string name="quick_setup_error">تعذّر تحميل قائمة الفنانين. تحقّق من اتصالك أو اختر الفنانين لاحقًا من الإعدادات.</string>
+    <string name="quick_setup_offline">أوقِف وضع عدم الاتصال للبحث عن فنانين. يمكنك إضافتهم لاحقًا من الإعدادات.</string>
+    <string name="quick_setup_save_error">تعذّر حفظ التغييرات. حاوِل مرة أخرى.</string>
 </resources>

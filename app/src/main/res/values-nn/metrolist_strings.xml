@@ -1233,4 +1233,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s er klar til nedlasting.</string>
 
     <string name="youtube_playlist_fallback">YouTube-speleliste</string>
+    <string name="quick_setup">Snøggoppsett</string>
+    <string name="quick_setup_desc">Namnet ditt i Lytt Saman og favorittartistane dine på startsida</string>
+    <string name="quick_setup_name_title">Kva skal vi kalle deg?</string>
+    <string name="quick_setup_name_desc">Vi helsar på deg med dette namnet på startsida. Venene dine ser det i romma i Lytt Saman.</string>
+    <string name="quick_setup_account_title">Ta med deg musikken din</string>
+    <string name="quick_setup_account_desc">Logg inn med Google for å synkronisere YouTube Music-biblioteket ditt og sjå tilrådingane dine.</string>
+    <string name="quick_setup_sign_in">Hald fram med Google</string>
+    <string name="quick_setup_skip_sign_in">Hopp over og vel artistar</string>
+    <string name="quick_setup_open_home">Byrj å lytte</string>
+    <string name="quick_setup_nickname">Namnet ditt (valfritt)</string>
+    <string name="quick_setup_skip">Hopp over oppsettet</string>
+    <string name="quick_setup_artists_title">Vel artistane dine</string>
+    <string name="quick_setup_artists_desc">Trykk på favorittane dine for å tilpasse miksen på startsida.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artist vald</item>
+        <item quantity="other">%1$d artistar valde</item>
+    </plurals>
+    <string name="quick_setup_search">Søk etter artistar</string>
+    <string name="quick_setup_remove">Fjern %1$s</string>
+    <string name="quick_setup_loading">Søkjer etter artistar…</string>
+    <string name="quick_setup_empty">Fann ingen artistar. Prøv eit anna namn.</string>
+    <string name="quick_setup_error">Klarte ikkje å laste inn artistar. Sjekk tilkoplinga eller vel artistar seinare i Innstillingar.</string>
+    <string name="quick_setup_offline">Slå av fråkopla modus for å finne artistar. Du kan leggje dei til seinare i Innstillingar.</string>
+    <string name="quick_setup_save_error">Klarte ikkje å lagre endringane dine. Prøv på nytt.</string>
 </resources>

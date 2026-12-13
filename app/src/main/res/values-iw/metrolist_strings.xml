@@ -1243,4 +1243,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s מוכן להורדה.</string>
 
     <string name="youtube_playlist_fallback">רשימת השמעה של YouTube</string>
+    <string name="quick_setup">הגדרה מהירה</string>
+    <string name="quick_setup_desc">השם שלך ב״האזנה משותפת״ והאמנים האהובים עליך בדף הבית</string>
+    <string name="quick_setup_name_title">איך לקרוא לך?</string>
+    <string name="quick_setup_name_desc">בדף הבית נברך אותך בשם הזה. החברים שלך יראו אותו בחדרי ההאזנה המשותפת.</string>
+    <string name="quick_setup_account_title">המוזיקה שלך באה איתך</string>
+    <string name="quick_setup_account_desc">כדי לסנכרן את ספריית YouTube Music שלך ולראות המלצות אישיות, יש להיכנס עם חשבון Google.</string>
+    <string name="quick_setup_sign_in">המשך עם Google</string>
+    <string name="quick_setup_skip_sign_in">דילוג לבחירת אמנים</string>
+    <string name="quick_setup_open_home">התחלת ההאזנה</string>
+    <string name="quick_setup_nickname">השם שלך (לא חובה)</string>
+    <string name="quick_setup_skip">דילוג על ההגדרה</string>
+    <string name="quick_setup_artists_title">בחירת האמנים שלך</string>
+    <string name="quick_setup_artists_desc">כדי להתאים את המיקס בדף הבית לטעמך, אפשר להקיש על האמנים האהובים עליך.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">נבחר אמן %1$d</item>
+        <item quantity="two">נבחרו %1$d אמנים</item>
+        <item quantity="other">נבחרו %1$d אמנים</item>
+    </plurals>
+    <string name="quick_setup_search">חיפוש אמנים</string>
+    <string name="quick_setup_remove">הסרת %1$s</string>
+    <string name="quick_setup_loading">מחפש אמנים…</string>
+    <string name="quick_setup_empty">לא נמצאו אמנים. אפשר לנסות שם אחר.</string>
+    <string name="quick_setup_error">לא ניתן לטעון את רשימת האמנים. כדאי לבדוק את החיבור לאינטרנט או לבחור אמנים בהמשך בהגדרות.</string>
+    <string name="quick_setup_offline">כדי למצוא אמנים, צריך לכבות את מצב אופליין. אפשר להוסיף אותם בהמשך בהגדרות.</string>
+    <string name="quick_setup_save_error">לא ניתן לשמור את השינויים. כדאי לנסות שוב.</string>
 </resources>

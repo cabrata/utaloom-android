@@ -1250,4 +1250,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s آماده دانلود است.</string>
 
     <string name="youtube_playlist_fallback">لیست پخش یوتیوب</string>
+    <string name="quick_setup">راه‌اندازی سریع</string>
+    <string name="quick_setup_desc">نامتان در «با هم گوش کنیم» و هنرمندان موردعلاقه‌تان در صفحهٔ اصلی</string>
+    <string name="quick_setup_name_title">شما را چه صدا کنیم؟</string>
+    <string name="quick_setup_name_desc">در صفحهٔ اصلی با این نام به شما خوشامد می‌گوییم. دوستانتان هم این نام را در اتاق‌های «با هم گوش کنیم» می‌بینند.</string>
+    <string name="quick_setup_account_title">موسیقی‌تان را با خود بیاورید</string>
+    <string name="quick_setup_account_desc">با حساب Google وارد شوید تا کتابخانهٔ YouTube Music خود را همگام‌سازی کنید و پیشنهادهای ویژهٔ خود را ببینید.</string>
+    <string name="quick_setup_sign_in">ادامه با Google</string>
+    <string name="quick_setup_skip_sign_in">انتخاب هنرمندان بدون ورود به حساب</string>
+    <string name="quick_setup_open_home">شروع گوش دادن</string>
+    <string name="quick_setup_nickname">نام شما (اختیاری)</string>
+    <string name="quick_setup_skip">رد کردن راه‌اندازی</string>
+    <string name="quick_setup_artists_title">هنرمندان موردعلاقه‌تان را انتخاب کنید</string>
+    <string name="quick_setup_artists_desc">روی هنرمندان موردعلاقه‌تان بزنید تا میکس صفحهٔ اصلی با سلیقه‌تان هماهنگ شود.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d هنرمند انتخاب شد</item>
+        <item quantity="other">%1$d هنرمند انتخاب شد</item>
+    </plurals>
+    <string name="quick_setup_search">جستجوی هنرمندان</string>
+    <string name="quick_setup_remove">حذف %1$s</string>
+    <string name="quick_setup_loading">در حال جستجوی هنرمندان…</string>
+    <string name="quick_setup_empty">هنرمندی پیدا نشد. نام دیگری را امتحان کنید.</string>
+    <string name="quick_setup_error">فهرست هنرمندان بارگیری نشد. اتصالتان را بررسی کنید یا بعداً هنرمندان را در تنظیمات انتخاب کنید.</string>
+    <string name="quick_setup_offline">برای پیدا کردن هنرمندان، حالت آفلاین را خاموش کنید. می‌توانید بعداً آن‌ها را در تنظیمات اضافه کنید.</string>
+    <string name="quick_setup_save_error">تغییرات ذخیره نشد. دوباره امتحان کنید.</string>
 </resources>

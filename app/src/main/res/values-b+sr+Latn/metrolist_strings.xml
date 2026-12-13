@@ -1248,4 +1248,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s je spreman za preuzimanje.</string>
 
     <string name="youtube_playlist_fallback">YouTube plejlista</string>
+    <string name="quick_setup">Brzo podešavanje</string>
+    <string name="quick_setup_desc">Tvoje ime u sobama „Slušaj zajedno“ i omiljeni izvođači na početnoj stranici</string>
+    <string name="quick_setup_name_title">Kako da te zovemo?</string>
+    <string name="quick_setup_name_desc">Ovim imenom ćemo te pozdraviti na početnoj stranici. Prijatelji će ga videti u sobama „Slušaj zajedno“.</string>
+    <string name="quick_setup_account_title">Ponesi svoju muziku sa sobom</string>
+    <string name="quick_setup_account_desc">Prijavi se preko Google naloga da sinhronizuješ biblioteku sa YouTube Music-a i vidiš preporuke za sebe.</string>
+    <string name="quick_setup_sign_in">Nastavi preko Google naloga</string>
+    <string name="quick_setup_skip_sign_in">Preskoči i izaberi izvođače</string>
+    <string name="quick_setup_open_home">Počni da slušaš</string>
+    <string name="quick_setup_nickname">Tvoje ime (opciono)</string>
+    <string name="quick_setup_skip">Preskoči podešavanje</string>
+    <string name="quick_setup_artists_title">Izaberi izvođače</string>
+    <string name="quick_setup_artists_desc">Dodirni omiljene izvođače da prilagodiš miks na početnoj stranici.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Izabran je %1$d izvođač</item>
+        <item quantity="few">Izabrana su %1$d izvođača</item>
+        <item quantity="other">Izabrano je %1$d izvođača</item>
+    </plurals>
+    <string name="quick_setup_search">Pretraži izvođače</string>
+    <string name="quick_setup_remove">Ukloni %1$s</string>
+    <string name="quick_setup_loading">Tražimo izvođače…</string>
+    <string name="quick_setup_empty">Nema pronađenih izvođača. Pokušaj sa drugim imenom.</string>
+    <string name="quick_setup_error">Učitavanje izvođača nije uspelo. Proveri vezu ili ih izaberi kasnije u podešavanjima.</string>
+    <string name="quick_setup_offline">Isključi režim van mreže da pronađeš izvođače. Možeš da ih dodaš kasnije u podešavanjima.</string>
+    <string name="quick_setup_save_error">Čuvanje izmena nije uspelo. Pokušaj ponovo.</string>
 </resources>

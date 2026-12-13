@@ -1255,4 +1255,30 @@
     <string name="utaloom_update_available_message">Utaloom Android %s готов к загрузке.</string>
 
     <string name="youtube_playlist_fallback">Плейлист YouTube</string>
+    <string name="quick_setup">Быстрая настройка</string>
+    <string name="quick_setup_desc">Ваше имя в Listen Together и любимые исполнители на главной</string>
+    <string name="quick_setup_name_title">Как к вам обращаться?</string>
+    <string name="quick_setup_name_desc">На главной мы будем приветствовать вас по имени. Друзья увидят это имя в комнатах Listen Together.</string>
+    <string name="quick_setup_account_title">Ваша музыка всегда с вами</string>
+    <string name="quick_setup_account_desc">Войдите через Google, чтобы синхронизировать фонотеку YouTube Music и увидеть свои рекомендации.</string>
+    <string name="quick_setup_sign_in">Продолжить с Google</string>
+    <string name="quick_setup_skip_sign_in">Пропустить и выбрать исполнителей</string>
+    <string name="quick_setup_open_home">Начать слушать</string>
+    <string name="quick_setup_nickname">Ваше имя (необязательно)</string>
+    <string name="quick_setup_skip">Пропустить настройку</string>
+    <string name="quick_setup_artists_title">Выберите исполнителей</string>
+    <string name="quick_setup_artists_desc">Нажмите на любимых исполнителей, чтобы настроить микс на главной.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Выбран %1$d исполнитель</item>
+        <item quantity="few">Выбрано %1$d исполнителя</item>
+        <item quantity="many">Выбрано %1$d исполнителей</item>
+        <item quantity="other">Выбрано %1$d исполнителя</item>
+    </plurals>
+    <string name="quick_setup_search">Поиск исполнителей</string>
+    <string name="quick_setup_remove">Убрать %1$s</string>
+    <string name="quick_setup_loading">Ищем исполнителей…</string>
+    <string name="quick_setup_empty">Исполнители не найдены. Попробуйте другое имя.</string>
+    <string name="quick_setup_error">Не удалось загрузить список исполнителей. Проверьте подключение к интернету или выберите исполнителей позже в настройках.</string>
+    <string name="quick_setup_offline">Для поиска исполнителей отключите офлайн-режим. Добавить их можно и позже в настройках.</string>
+    <string name="quick_setup_save_error">Не удалось сохранить изменения. Попробуйте ещё раз.</string>
 </resources>

@@ -1374,4 +1374,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s yükləməyə hazırdır.</string>
 
     <string name="youtube_playlist_fallback">YouTube pleylisti</string>
+    <string name="quick_setup">Sürətli quraşdırma</string>
+    <string name="quick_setup_desc">«Birlikdə dinlə» bölməsində adınız və əsas səhifədə sevimli ifaçılarınız</string>
+    <string name="quick_setup_name_title">Sizə necə müraciət edək?</string>
+    <string name="quick_setup_name_desc">Əsas səhifədə sizi bu adla salamlayacağıq. Dostlarınız bu adı «Birlikdə dinlə» otaqlarında görəcəklər.</string>
+    <string name="quick_setup_account_title">Musiqiniz yanınızda olsun</string>
+    <string name="quick_setup_account_desc">YouTube Music kitabxananızı sinxronlaşdırmaq və sizə özəl tövsiyələri görmək üçün Google hesabınızla daxil olun.</string>
+    <string name="quick_setup_sign_in">Google ilə davam et</string>
+    <string name="quick_setup_skip_sign_in">Daxil olmadan ifaçıları seç</string>
+    <string name="quick_setup_open_home">Dinləməyə başla</string>
+    <string name="quick_setup_nickname">Adınız (istəyə bağlı)</string>
+    <string name="quick_setup_skip">Quraşdırmanı keç</string>
+    <string name="quick_setup_artists_title">İfaçılarınızı seçin</string>
+    <string name="quick_setup_artists_desc">Əsas səhifədəki miksi zövqünüzə uyğunlaşdırmaq üçün sevimli ifaçılarınıza toxunun.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d ifaçı seçildi</item>
+        <item quantity="other">%1$d ifaçı seçildi</item>
+    </plurals>
+    <string name="quick_setup_search">İfaçı axtar</string>
+    <string name="quick_setup_remove">%1$s adlı ifaçını sil</string>
+    <string name="quick_setup_loading">İfaçılar axtarılır…</string>
+    <string name="quick_setup_empty">İfaçı tapılmadı. Başqa ad sınayın.</string>
+    <string name="quick_setup_error">İfaçıları yükləmək mümkün olmadı. Bağlantınızı yoxlayın və ya ifaçıları daha sonra Ayarlardan seçin.</string>
+    <string name="quick_setup_offline">İfaçıları tapmaq üçün oflayn rejimi söndürün. Onları daha sonra Ayarlardan əlavə edə bilərsiniz.</string>
+    <string name="quick_setup_save_error">Dəyişiklikləri yadda saxlamaq mümkün olmadı. Yenidən cəhd edin.</string>
 </resources>

@@ -1305,4 +1305,30 @@
     <string name="utaloom_update_available_message">Utaloom Android %s гатовы да спампоўкі.</string>
 
     <string name="youtube_playlist_fallback">Плэйліст YouTube</string>
+    <string name="quick_setup">Хуткая наладка</string>
+    <string name="quick_setup_desc">Ваша імя ў рэжыме «Слухаць разам» і любімыя выканаўцы на галоўнай старонцы</string>
+    <string name="quick_setup_name_title">Як да вас звяртацца?</string>
+    <string name="quick_setup_name_desc">На галоўнай старонцы мы будзем вітаць вас па імені. Сябры ўбачаць гэтае імя ў пакоях для сумеснага праслухоўвання.</string>
+    <string name="quick_setup_account_title">Ваша музыка заўсёды з вамі</string>
+    <string name="quick_setup_account_desc">Увайдзіце праз Google, каб сінхранізаваць фанатэку YouTube Music і паглядзець свае рэкамендацыі.</string>
+    <string name="quick_setup_sign_in">Працягнуць з Google</string>
+    <string name="quick_setup_skip_sign_in">Прапусціць і выбраць выканаўцаў</string>
+    <string name="quick_setup_open_home">Пачаць слухаць</string>
+    <string name="quick_setup_nickname">Ваша імя (неабавязкова)</string>
+    <string name="quick_setup_skip">Прапусціць наладку</string>
+    <string name="quick_setup_artists_title">Выберыце выканаўцаў</string>
+    <string name="quick_setup_artists_desc">Націсніце на любімых выканаўцаў, каб наладзіць мікс на галоўнай старонцы.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Выбраны %1$d выканаўца</item>
+        <item quantity="few">Выбраны %1$d выканаўцы</item>
+        <item quantity="many">Выбрана %1$d выканаўцаў</item>
+        <item quantity="other">Выбрана %1$d выканаўцы</item>
+    </plurals>
+    <string name="quick_setup_search">Пошук выканаўцаў</string>
+    <string name="quick_setup_remove">Прыбраць %1$s</string>
+    <string name="quick_setup_loading">Шукаем выканаўцаў…</string>
+    <string name="quick_setup_empty">Выканаўцаў не знойдзена. Паспрабуйце іншае імя.</string>
+    <string name="quick_setup_error">Не ўдалося загрузіць спіс выканаўцаў. Праверце злучэнне з інтэрнэтам або выберыце выканаўцаў пазней у наладах.</string>
+    <string name="quick_setup_offline">Каб знайсці выканаўцаў, выключыце аўтаномны рэжым. Іх можна дадаць пазней у наладах.</string>
+    <string name="quick_setup_save_error">Не ўдалося захаваць змены. Паспрабуйце яшчэ раз.</string>
 </resources>

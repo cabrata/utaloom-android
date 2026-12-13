@@ -1253,4 +1253,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s je pripravený na stiahnutie.</string>
 
     <string name="youtube_playlist_fallback">Zoznam skladieb YouTube</string>
+    <string name="quick_setup">Rýchle nastavenie</string>
+    <string name="quick_setup_desc">Vaše meno v režime Počúvajte spolu a obľúbení interpreti na domovskej obrazovke</string>
+    <string name="quick_setup_name_title">Ako vás máme oslovovať?</string>
+    <string name="quick_setup_name_desc">Týmto menom vás budeme zdraviť na domovskej obrazovke. Priatelia ho uvidia v miestnostiach na spoločné počúvanie.</string>
+    <string name="quick_setup_account_title">Vezmite si hudbu so sebou</string>
+    <string name="quick_setup_account_desc">Prihláste sa cez Google, aby ste synchronizovali knižnicu YouTube Music a videli svoje odporúčania.</string>
+    <string name="quick_setup_sign_in">Pokračovať cez Google</string>
+    <string name="quick_setup_skip_sign_in">Preskočiť a vybrať interpretov</string>
+    <string name="quick_setup_open_home">Začať počúvať</string>
+    <string name="quick_setup_nickname">Vaše meno (nepovinné)</string>
+    <string name="quick_setup_skip">Preskočiť nastavenie</string>
+    <string name="quick_setup_artists_title">Vyberte si interpretov</string>
+    <string name="quick_setup_artists_desc">Klepnutím na obľúbených interpretov si prispôsobíte mix na domovskej obrazovke.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Vybraný %1$d interpret</item>
+        <item quantity="few">Vybraní %1$d interpreti</item>
+        <item quantity="other">Vybraných %1$d interpretov</item>
+    </plurals>
+    <string name="quick_setup_search">Hľadať interpretov</string>
+    <string name="quick_setup_remove">Odstrániť %1$s</string>
+    <string name="quick_setup_loading">Hľadajú sa interpreti…</string>
+    <string name="quick_setup_empty">Nenašli sa žiadni interpreti. Skúste iné meno.</string>
+    <string name="quick_setup_error">Interpretov sa nepodarilo načítať. Skontrolujte pripojenie k internetu alebo si ich vyberte neskôr v nastaveniach.</string>
+    <string name="quick_setup_offline">Ak chcete vyhľadať interpretov, vypnite režim offline. Môžete ich pridať aj neskôr v nastaveniach.</string>
+    <string name="quick_setup_save_error">Zmeny sa nepodarilo uložiť. Skúste to znova.</string>
 </resources>

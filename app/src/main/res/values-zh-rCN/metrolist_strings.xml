@@ -1223,4 +1223,27 @@
     <string name="utaloom_update_available_message">Utaloom Android %s 已可下载。</string>
 
     <string name="youtube_playlist_fallback">YouTube 播放列表</string>
+    <string name="quick_setup">快速设置</string>
+    <string name="quick_setup_desc">你在“一起听”中的昵称和首页上喜欢的艺人</string>
+    <string name="quick_setup_name_title">怎么称呼你？</string>
+    <string name="quick_setup_name_desc">我们会在首页用这个名字向你问好。好友也会在“一起听”房间里看到这个名字。</string>
+    <string name="quick_setup_account_title">把你的音乐带过来</string>
+    <string name="quick_setup_account_desc">使用 Google 账号登录，即可同步 YouTube Music 音乐库并查看为你推荐的内容。</string>
+    <string name="quick_setup_sign_in">使用 Google 账号继续</string>
+    <string name="quick_setup_skip_sign_in">跳过并选择艺人</string>
+    <string name="quick_setup_open_home">开始听歌</string>
+    <string name="quick_setup_nickname">你的名字（选填）</string>
+    <string name="quick_setup_skip">跳过设置</string>
+    <string name="quick_setup_artists_title">选择你喜欢的艺人</string>
+    <string name="quick_setup_artists_desc">点按你喜欢的艺人，让首页的混合歌单更合你的口味。</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="other">已选择 %1$d 位艺人</item>
+    </plurals>
+    <string name="quick_setup_search">搜索艺人</string>
+    <string name="quick_setup_remove">移除%1$s</string>
+    <string name="quick_setup_loading">正在查找艺人…</string>
+    <string name="quick_setup_empty">未找到艺人，请换个名字试试。</string>
+    <string name="quick_setup_error">无法加载艺人列表。请检查网络连接，或稍后在“设置”中选择艺人。</string>
+    <string name="quick_setup_offline">请关闭离线模式以查找艺人。你也可以稍后在“设置”中添加艺人。</string>
+    <string name="quick_setup_save_error">无法保存更改，请重试。</string>
 </resources>

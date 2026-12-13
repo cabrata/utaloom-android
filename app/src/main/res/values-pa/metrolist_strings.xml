@@ -1203,4 +1203,28 @@
     <string name="listen_together_server_error">ਗੜਬੜ: %1$s</string>
     <string name="unknown_podcast">ਅਣਜਾਣ ਪੋਡਕਾਸਟ</string>
     <string name="youtube_playlist_fallback">YouTube ਪਲੇਲਿਸਟ</string>
+    <string name="quick_setup">ਫਟਾਫਟ ਸੈੱਟਅੱਪ</string>
+    <string name="quick_setup_desc">‘ਇਕੱਠੇ ਸੁਣੋ’ ਵਿੱਚ ਤੁਹਾਡਾ ਨਾਮ ਅਤੇ ਹੋਮ ’ਤੇ ਤੁਹਾਡੇ ਮਨਪਸੰਦ ਕਲਾਕਾਰ</string>
+    <string name="quick_setup_name_title">ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਿਸ ਨਾਮ ਨਾਲ ਬੁਲਾਈਏ?</string>
+    <string name="quick_setup_name_desc">ਹੋਮ ’ਤੇ ਅਸੀਂ ਇਸੇ ਨਾਮ ਨਾਲ ਤੁਹਾਡਾ ਸਵਾਗਤ ਕਰਾਂਗੇ। ‘ਇਕੱਠੇ ਸੁਣੋ’ ਦੇ ਰੂਮਾਂ ਵਿੱਚ ਦੋਸਤਾਂ ਨੂੰ ਇਹੀ ਨਾਮ ਦਿਸੇਗਾ।</string>
+    <string name="quick_setup_account_title">ਆਪਣੇ ਗੀਤ ਨਾਲ ਲਿਆਓ</string>
+    <string name="quick_setup_account_desc">ਆਪਣੀ YouTube Music ਲਾਇਬ੍ਰੇਰੀ ਸਿੰਕ ਕਰਨ ਅਤੇ ਤੁਹਾਡੇ ਲਈ ਸੁਝਾਏ ਗੀਤ ਦੇਖਣ ਲਈ Google ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
+    <string name="quick_setup_sign_in">Google ਨਾਲ ਅੱਗੇ ਵਧੋ</string>
+    <string name="quick_setup_skip_sign_in">ਸਾਈਨ ਇਨ ਕੀਤੇ ਬਿਨਾਂ ਕਲਾਕਾਰ ਚੁਣੋ</string>
+    <string name="quick_setup_open_home">ਸੁਣਨਾ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="quick_setup_nickname">ਤੁਹਾਡਾ ਨਾਮ (ਲਾਜ਼ਮੀ ਨਹੀਂ)</string>
+    <string name="quick_setup_skip">ਸੈੱਟਅੱਪ ਛੱਡੋ</string>
+    <string name="quick_setup_artists_title">ਆਪਣੇ ਮਨਪਸੰਦ ਕਲਾਕਾਰ ਚੁਣੋ</string>
+    <string name="quick_setup_artists_desc">ਹੋਮ ’ਤੇ ਆਪਣੀ ਪਸੰਦ ਦਾ ਮਿਕਸ ਬਣਾਉਣ ਲਈ ਮਨਪਸੰਦ ਕਲਾਕਾਰਾਂ ’ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d ਕਲਾਕਾਰ ਚੁਣਿਆ ਗਿਆ</item>
+        <item quantity="other">%1$d ਕਲਾਕਾਰ ਚੁਣੇ ਗਏ</item>
+    </plurals>
+    <string name="quick_setup_search">ਕਲਾਕਾਰ ਖੋਜੋ</string>
+    <string name="quick_setup_remove">%1$s ਨੂੰ ਹਟਾਓ</string>
+    <string name="quick_setup_loading">ਕਲਾਕਾਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…</string>
+    <string name="quick_setup_empty">ਕੋਈ ਕਲਾਕਾਰ ਨਹੀਂ ਮਿਲਿਆ। ਕਿਸੇ ਹੋਰ ਨਾਮ ਨਾਲ ਖੋਜੋ।</string>
+    <string name="quick_setup_error">ਕਲਾਕਾਰਾਂ ਦੀ ਸੂਚੀ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਜਾਂ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਕਲਾਕਾਰ ਚੁਣੋ।</string>
+    <string name="quick_setup_offline">ਕਲਾਕਾਰ ਲੱਭਣ ਲਈ ਆਫ਼ਲਾਈਨ ਮੋਡ ਬੰਦ ਕਰੋ। ਤੁਸੀਂ ਬਾਅਦ ਵਿੱਚ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਵੀ ਕਲਾਕਾਰ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
+    <string name="quick_setup_save_error">ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਖਿਅਤ ਨਹੀਂ ਹੋ ਸਕੀਆਂ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

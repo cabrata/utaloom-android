@@ -1292,4 +1292,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s डाउनलोड के लिए तैयार है।</string>
 
     <string name="youtube_playlist_fallback">YouTube प्लेलिस्ट</string>
+    <string name="quick_setup">झटपट सेटअप</string>
+    <string name="quick_setup_desc">‘एक साथ सुनें’ में आपका नाम और होम पर आपके पसंदीदा कलाकार</string>
+    <string name="quick_setup_name_title">हम आपको किस नाम से बुलाएँ?</string>
+    <string name="quick_setup_name_desc">होम पर हम इसी नाम से आपका स्वागत करेंगे। ‘एक साथ सुनें’ के रूम में दोस्तों को यही नाम दिखेगा।</string>
+    <string name="quick_setup_account_title">अपने गाने साथ लाएँ</string>
+    <string name="quick_setup_account_desc">अपनी YouTube Music लाइब्रेरी सिंक करने और अपने लिए सुझाए गए गाने देखने के लिए Google से साइन इन करें।</string>
+    <string name="quick_setup_sign_in">Google से आगे बढ़ें</string>
+    <string name="quick_setup_skip_sign_in">साइन इन किए बिना कलाकार चुनें</string>
+    <string name="quick_setup_open_home">सुनना शुरू करें</string>
+    <string name="quick_setup_nickname">आपका नाम (ज़रूरी नहीं)</string>
+    <string name="quick_setup_skip">सेटअप छोड़ें</string>
+    <string name="quick_setup_artists_title">अपने पसंदीदा कलाकार चुनें</string>
+    <string name="quick_setup_artists_desc">होम पर अपनी पसंद का मिक्स पाने के लिए पसंदीदा कलाकारों पर टैप करें।</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d कलाकार चुना गया</item>
+        <item quantity="other">%1$d कलाकार चुने गए</item>
+    </plurals>
+    <string name="quick_setup_search">कलाकार खोजें</string>
+    <string name="quick_setup_remove">%1$s को हटाएँ</string>
+    <string name="quick_setup_loading">कलाकार खोजे जा रहे हैं…</string>
+    <string name="quick_setup_empty">कोई कलाकार नहीं मिला। किसी और नाम से खोजें।</string>
+    <string name="quick_setup_error">कलाकारों की सूची लोड नहीं हो सकी। अपना इंटरनेट कनेक्शन जाँचें या बाद में सेटिंग में जाकर कलाकार चुनें।</string>
+    <string name="quick_setup_offline">कलाकार खोजने के लिए ऑफ़लाइन मोड बंद करें। आप बाद में सेटिंग में जाकर भी कलाकार जोड़ सकते हैं।</string>
+    <string name="quick_setup_save_error">आपके बदलाव सेव नहीं हो सके। फिर से कोशिश करें।</string>
 </resources>

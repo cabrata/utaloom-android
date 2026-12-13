@@ -1191,4 +1191,28 @@
     <string name="utaloom_update_available_message">Το Utaloom Android %s είναι έτοιμο για λήψη.</string>
 
     <string name="youtube_playlist_fallback">Λίστα αναπαραγωγής YouTube</string>
+    <string name="quick_setup">Γρήγορη ρύθμιση</string>
+    <string name="quick_setup_desc">Το όνομά σου στην «Ακρόαση μαζί» και οι αγαπημένοι σου καλλιτέχνες στην Αρχική</string>
+    <string name="quick_setup_name_title">Πώς να σε φωνάζουμε;</string>
+    <string name="quick_setup_name_desc">Θα σε καλωσορίζουμε με αυτό το όνομα στην Αρχική. Οι φίλοι σου θα το βλέπουν στα δωμάτια της λειτουργίας «Ακρόαση μαζί».</string>
+    <string name="quick_setup_account_title">Πάρε τη μουσική σου μαζί σου</string>
+    <string name="quick_setup_account_desc">Συνδέσου με Google για να συγχρονίσεις τη βιβλιοθήκη σου στο YouTube Music και να δεις προτάσεις για σένα.</string>
+    <string name="quick_setup_sign_in">Συνέχεια με Google</string>
+    <string name="quick_setup_skip_sign_in">Παράλειψη και επιλογή καλλιτεχνών</string>
+    <string name="quick_setup_open_home">Ξεκίνα την ακρόαση</string>
+    <string name="quick_setup_nickname">Το όνομά σου (προαιρετικό)</string>
+    <string name="quick_setup_skip">Παράλειψη ρύθμισης</string>
+    <string name="quick_setup_artists_title">Διάλεξε καλλιτέχνες</string>
+    <string name="quick_setup_artists_desc">Πάτησε στους αγαπημένους σου καλλιτέχνες για να προσαρμόσεις τη μίξη στην Αρχική.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">Επιλέχθηκε %1$d καλλιτέχνης</item>
+        <item quantity="other">Επιλέχθηκαν %1$d καλλιτέχνες</item>
+    </plurals>
+    <string name="quick_setup_search">Αναζήτηση καλλιτεχνών</string>
+    <string name="quick_setup_remove">Αφαίρεση: %1$s</string>
+    <string name="quick_setup_loading">Αναζήτηση καλλιτεχνών…</string>
+    <string name="quick_setup_empty">Δεν βρέθηκαν καλλιτέχνες. Δοκίμασε άλλο όνομα.</string>
+    <string name="quick_setup_error">Δεν ήταν δυνατή η φόρτωση των καλλιτεχνών. Έλεγξε τη σύνδεσή σου ή διάλεξέ τους αργότερα στις Ρυθμίσεις.</string>
+    <string name="quick_setup_offline">Απενεργοποίησε τη λειτουργία εκτός σύνδεσης για να βρεις καλλιτέχνες. Μπορείς να τους προσθέσεις αργότερα στις Ρυθμίσεις.</string>
+    <string name="quick_setup_save_error">Δεν ήταν δυνατή η αποθήκευση των αλλαγών σου. Δοκίμασε ξανά.</string>
 </resources>

@@ -1233,4 +1233,28 @@
     <string name="utaloom_update_available_message">Utaloom Android %s is klaar om te downloaden.</string>
 
     <string name="youtube_playlist_fallback">YouTube-afspeellijst</string>
+    <string name="quick_setup">Snel instellen</string>
+    <string name="quick_setup_desc">Je naam in Samen luisteren en je favoriete artiesten op de startpagina</string>
+    <string name="quick_setup_name_title">Hoe mogen we je noemen?</string>
+    <string name="quick_setup_name_desc">Op de startpagina begroeten we je met deze naam. Je vrienden zien hem in de kamers van Samen luisteren.</string>
+    <string name="quick_setup_account_title">Neem je muziek mee</string>
+    <string name="quick_setup_account_desc">Log in met Google om je YouTube Music-bibliotheek te synchroniseren en je aanbevelingen te bekijken.</string>
+    <string name="quick_setup_sign_in">Doorgaan met Google</string>
+    <string name="quick_setup_skip_sign_in">Overslaan en artiesten kiezen</string>
+    <string name="quick_setup_open_home">Beginnen met luisteren</string>
+    <string name="quick_setup_nickname">Je naam (optioneel)</string>
+    <string name="quick_setup_skip">Instellen overslaan</string>
+    <string name="quick_setup_artists_title">Kies je artiesten</string>
+    <string name="quick_setup_artists_desc">Tik op je favorieten om je mix op de startpagina aan te passen.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artiest geselecteerd</item>
+        <item quantity="other">%1$d artiesten geselecteerd</item>
+    </plurals>
+    <string name="quick_setup_search">Artiesten zoeken</string>
+    <string name="quick_setup_remove">%1$s verwijderen</string>
+    <string name="quick_setup_loading">Artiesten zoeken…</string>
+    <string name="quick_setup_empty">Geen artiesten gevonden. Probeer een andere naam.</string>
+    <string name="quick_setup_error">Kan artiesten niet laden. Controleer je verbinding of kies ze later in de instellingen.</string>
+    <string name="quick_setup_offline">Schakel de offlinemodus uit om artiesten te vinden. Je kunt ze later toevoegen in de instellingen.</string>
+    <string name="quick_setup_save_error">Kan je wijzigingen niet opslaan. Probeer het opnieuw.</string>
 </resources>

@@ -1245,4 +1245,29 @@
     <string name="utaloom_update_available_message">Utaloom Android %s este gata de descărcat.</string>
 
     <string name="youtube_playlist_fallback">Playlist YouTube</string>
+    <string name="quick_setup">Configurare rapidă</string>
+    <string name="quick_setup_desc">Numele tău în Ascultă împreună și artiștii tăi preferați pe pagina Acasă</string>
+    <string name="quick_setup_name_title">Cum vrei să îți spunem?</string>
+    <string name="quick_setup_name_desc">Te vom saluta cu acest nume pe pagina Acasă. Prietenii tăi îl vor vedea în camerele din Ascultă împreună.</string>
+    <string name="quick_setup_account_title">Ia muzica ta cu tine</string>
+    <string name="quick_setup_account_desc">Conectează-te cu Google pentru a sincroniza biblioteca YouTube Music și a vedea recomandările tale.</string>
+    <string name="quick_setup_sign_in">Continuă cu Google</string>
+    <string name="quick_setup_skip_sign_in">Sari peste pas și alege artiști</string>
+    <string name="quick_setup_open_home">Începe să asculți</string>
+    <string name="quick_setup_nickname">Numele tău (opțional)</string>
+    <string name="quick_setup_skip">Omite configurarea</string>
+    <string name="quick_setup_artists_title">Alege artiștii preferați</string>
+    <string name="quick_setup_artists_desc">Atinge artiștii preferați pentru a personaliza mixul de pe pagina Acasă.</string>
+    <plurals name="quick_setup_selected">
+        <item quantity="one">%1$d artist selectat</item>
+        <item quantity="few">%1$d artiști selectați</item>
+        <item quantity="other">%1$d de artiști selectați</item>
+    </plurals>
+    <string name="quick_setup_search">Caută artiști</string>
+    <string name="quick_setup_remove">Elimină %1$s</string>
+    <string name="quick_setup_loading">Se caută artiști…</string>
+    <string name="quick_setup_empty">Nu s-au găsit artiști. Încearcă alt nume.</string>
+    <string name="quick_setup_error">Nu s-au putut încărca artiștii. Verifică conexiunea sau alege-i mai târziu din Setări.</string>
+    <string name="quick_setup_offline">Dezactivează modul offline pentru a căuta artiști. Îi poți adăuga mai târziu din Setări.</string>
+    <string name="quick_setup_save_error">Nu s-au putut salva modificările. Încearcă din nou.</string>
 </resources>
